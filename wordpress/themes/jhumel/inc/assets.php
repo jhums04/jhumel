@@ -22,6 +22,7 @@ function jhumel_enqueue_assets(): void {
 		jhumel_enqueue_style( 'jhumel-sample', 'assets/css/sample.css' );
 		jhumel_enqueue_style( "jhumel-sample-{$sample}", "assets/css/sample-{$sample}.css" );
 		jhumel_enqueue_script( 'jhumel-sample-quote', 'assets/js/sample-quote.js' );
+		jhumel_enqueue_script( "jhumel-sample-{$sample}", "assets/js/sample-{$sample}.js" );
 		return;
 	}
 

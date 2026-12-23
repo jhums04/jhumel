@@ -27,7 +27,7 @@ function jhumel_samples(): array {
 			'company'     => 'Brightstone Pressure Washing',
 			'name'        => __( 'Pressure washing', 'jhumel' ),
 			'open_label'  => __( 'Open the pressure washing site', 'jhumel' ),
-			'feature'     => __( 'Customers drag a line across a wall to see before and after.', 'jhumel' ),
+			'feature'     => __( 'Customers drag a line across a driveway to see before and after.', 'jhumel' ),
 			'font'        => 'albert-sans',
 			'desktop_alt' => __( 'The sample pressure washing site on a computer: a round surface cleaner lifting dirt off concrete.', 'jhumel' ),
 			'phone_alt'   => __( 'The sample pressure washing site on a phone, with a call button at the bottom.', 'jhumel' ),
@@ -62,16 +62,43 @@ function jhumel_sample_image( string $trade, string $device ): string {
 }
 
 /**
+ * Address of the free plan form, with the trade of the sample the visitor is looking at already picked.
+ */
+function jhumel_sample_free_plan_url(): string {
+	return add_query_arg( 'trade', jhumel_current_sample(), home_url( '/local-business/' ) ) . '#free-plan';
+}
+
+/**
  * Prints the bar that says the company is not real and leads back to this site.
  */
 function jhumel_print_sample_bar(): void {
 	?>
 	<aside class="sample-bar" aria-label="<?php esc_attr_e( 'About this sample', 'jhumel' ); ?>">
-		<a href="<?php echo esc_url( home_url( '/local-business/#sample' ) ); ?>"><span aria-hidden="true">←</span>&nbsp;<?php esc_html_e( 'Jhumel Builds', 'jhumel' ); ?></a>
-		<p><?php esc_html_e( 'Not a real company', 'jhumel' ); ?></p>
-		<a href="<?php echo esc_url( home_url( '/local-business/#free-plan' ) ); ?>"><?php esc_html_e( 'Get one like this', 'jhumel' ); ?></a>
+		<a href="<?php echo esc_url( home_url( '/local-business/#sample' ) ); ?>"><span aria-hidden="true">←</span>&nbsp;<?php esc_html_e( 'All samples', 'jhumel' ); ?></a>
+		<p><?php esc_html_e( 'Sample site, not a real company', 'jhumel' ); ?></p>
+		<a href="<?php echo esc_url( jhumel_sample_free_plan_url() ); ?>"><?php esc_html_e( 'Get one like this', 'jhumel' ); ?></a>
 	</aside>
 	<?php
+}
+
+/**
+ * Prints the call button that stays at the bottom of a phone's screen.
+ */
+function jhumel_print_sample_call_bar(): void {
+	?>
+	<aside class="call-bar" aria-label="<?php esc_attr_e( 'Call us', 'jhumel' ); ?>">
+		<a href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
+	</aside>
+	<?php
+}
+
+/**
+ * Prints a short note to the business owner looking at the sample, where their own proof would go.
+ *
+ * @param string $text What belongs there.
+ */
+function jhumel_print_sample_note( string $text ): void {
+	printf( '<p class="sample-note"><strong>%1$s</strong> %2$s</p>', esc_html__( 'On your site:', 'jhumel' ), esc_html( $text ) );
 }
 
 /**
@@ -102,14 +129,14 @@ function jhumel_print_sample_photo( string $name, string $alt, array $size, int 
  * Prints the quote form: two questions with choices, a name, then a phone with the alert the owner would get. It runs
  * only in the browser (assets/js/sample-quote.js) and sends nothing.
  *
- * @param array{intro: string, questions: array<string, string[]>, from: string, summary: string} $quote The questions
+ * @param array{title: string, intro: string, questions: array<string, string[]>, from: string, summary: string} $quote The questions
  *        with their choices, who the alert is from, and the alert's text (1: name, 2 and 3: the two answers).
  */
 function jhumel_print_sample_quote_form( array $quote ): void {
 	?>
 	<section id="quote" class="quote" data-quote>
 		<div class="quote__intro">
-			<h2><?php esc_html_e( 'Get a free quote', 'jhumel' ); ?></h2>
+			<h2><?php echo esc_html( $quote['title'] ); ?></h2>
 			<p><?php echo esc_html( $quote['intro'] ); ?></p>
 			<p class="quote__safe"><?php esc_html_e( 'This is a sample form. It runs only in your browser: nothing is sent and nothing is saved.', 'jhumel' ); ?></p>
 		</div>
@@ -151,7 +178,7 @@ function jhumel_print_sample_quote_form( array $quote ): void {
 				<div>
 					<h3><?php esc_html_e( 'This is what the owner sees', 'jhumel' ); ?></h3>
 					<p><?php esc_html_e( 'On a real site, this alert reaches your phone seconds after a customer taps send. Nothing was sent just now.', 'jhumel' ); ?></p>
-					<a class="btn" href="<?php echo esc_url( home_url( '/local-business/#free-plan' ) ); ?>"><?php esc_html_e( 'Get a site like this', 'jhumel' ); ?></a>
+					<a class="btn" href="<?php echo esc_url( jhumel_sample_free_plan_url() ); ?>"><?php esc_html_e( 'Get one like this', 'jhumel' ); ?></a>
 					<button type="button" class="back" data-role="again"><?php esc_html_e( 'Try it again', 'jhumel' ); ?></button>
 				</div>
 			</div>
