@@ -34,7 +34,7 @@
 	function open( event ) {
 		event.preventDefault();
 		galleryLinks = Array.from(
-			event.currentTarget.closest( '[data-gallery]' ).querySelectorAll( '.gallery__item' )
+			event.currentTarget.closest( '[data-gallery]' ).querySelectorAll( '[data-caption]' )
 		);
 		show( galleryLinks.indexOf( event.currentTarget ) );
 		lightbox.showModal();
@@ -71,7 +71,7 @@
 		}
 	}
 
-	document.querySelectorAll( '[data-gallery] .gallery__item' ).forEach( ( link ) => link.addEventListener( 'click', open ) );
+	document.querySelectorAll( '[data-gallery] [data-caption]' ).forEach( ( link ) => link.addEventListener( 'click', open ) );
 	lightbox.querySelector( '[data-role="close"]' ).addEventListener( 'click', () => lightbox.close() );
 	lightbox.querySelector( '[data-role="previous"]' ).addEventListener( 'click', () => show( currentIndex - 1 ) );
 	lightbox.querySelector( '[data-role="next"]' ).addEventListener( 'click', () => show( currentIndex + 1 ) );

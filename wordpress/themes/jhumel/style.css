@@ -1,111 +1,95 @@
 /*
 Theme Name: Jhumel
-Author: Jhumel Bonganciso
-Description: Block theme for the Jhumel Builds portfolio site.
+Author: Jhumel Builds
+Description: Block theme for the Jhumel Builds site.
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.4.0
+Version: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: jhumel
 */
 
 /*
- * Only what theme.json and block settings cannot express lives here:
- * hover and focus states, decorative pieces (the hero illustration, numerals, pills), and small-screen fixes.
+ * Shared by every page of this site: the header and footer, buttons and links, the window light, the phone, and
+ * the forms. Page-only styles are in assets/css/. Colors, type, and spacing come from theme.json.
  */
 
-/* The quote form plugin reads these so its button, focus ring, and checkboxes match the theme. */
 :root {
+	--ink: var(--wp--preset--color--black);
+	--soft: var(--wp--preset--color--gray-600);
+	--line: var(--wp--preset--color--gray-200);
+	--pale: var(--wp--preset--color--gray-50);
+	--stone: var(--wp--preset--color--stone);
+	--accent: var(--wp--preset--color--accent);
+	--brass: var(--wp--preset--color--brass);
+	--shadow: var(--wp--preset--shadow--soft);
+	--radius: 8px;
+
+	/* The quote form plugin reads these so its buttons and focus rings match the theme. */
 	--quote-form-accent: var(--wp--preset--color--accent);
 	--quote-form-accent-hover: var(--wp--preset--color--accent-dark);
 	--quote-form-accent-hover-text: var(--wp--preset--color--white);
-	--quote-form-button-radius: 999px;
+	--quote-form-button-radius: var(--radius);
 }
 
-/* theme.json styles focus only for links and buttons; the menu toggles need it too. */
-.wp-block-navigation__responsive-container-open:focus-visible,
-.wp-block-navigation__responsive-container-close:focus-visible {
-	outline: 2px solid var(--wp--preset--color--black);
-	outline-offset: 2px;
+html {
+	scroll-padding-top: 5.5rem;
+	-webkit-text-size-adjust: 100%;
 }
 
-/* Links in running text: oxblood with a thin underline that thickens on hover. theme.json cannot style the underline. */
-main :is(p, li) a:not(.wp-element-button),
-footer p a {
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
+body {
+	overflow-x: clip;
 }
 
-main :is(p, li) a:not(.wp-element-button):hover,
-footer p a:hover {
-	text-decoration-thickness: 2px;
-}
-
-/*
- * Buttons share one hover language, the brief's Next button included. Primary: oxblood deepens, lifts 1px, and
- * its arrow slides forward. Outline: fills with warm stone and turns deep oxblood. theme.json sets the primary colours; it cannot animate,
- * add the arrow, or give the outline variation its own hover.
- */
-.wp-element-button,
-.quote-form__submit,
-.quote-form__next {
-	transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.wp-block-button:not(.is-style-outline) > .wp-block-button__link::after,
-.quote-form__submit::after,
-.quote-form__next::after {
-	content: "→";
-	display: inline-block;
-	margin-inline-start: 0.5em;
-	transition: transform 0.18s ease;
-}
-
-.wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(:hover, :focus-visible),
-.quote-form__submit:is(:hover, :focus-visible),
-.quote-form__next:is(:hover, :focus-visible) {
-	transform: translateY(-1px);
-	box-shadow: 0 10px 24px -12px rgba(140, 47, 43, 0.45);
-}
-
-.wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(:hover, :focus-visible)::after,
-.quote-form__submit:is(:hover, :focus-visible)::after,
-.quote-form__next:is(:hover, :focus-visible)::after {
-	transform: translateX(4px);
-}
-
-.wp-block-button.is-style-outline > .wp-block-button__link:is(:hover, :focus-visible) {
-	border-color: var(--wp--preset--color--accent-dark);
-	background-color: var(--wp--preset--color--accent-tint);
-	color: var(--wp--preset--color--accent-dark);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.wp-element-button,
-	.quote-form__submit,
-	.quote-form__next,
-	.wp-block-button__link::after,
-	.quote-form__submit::after,
-	.quote-form__next::after {
-		transition: none;
-	}
-
-	.wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(:hover, :focus-visible),
-	.quote-form__submit:is(:hover, :focus-visible),
-	.quote-form__next:is(:hover, :focus-visible) {
-		transform: none;
-	}
-
-	.wp-block-button__link:is(:hover, :focus-visible)::after,
-	.quote-form__submit:is(:hover, :focus-visible)::after,
-	.quote-form__next:is(:hover, :focus-visible)::after {
-		transform: none;
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
 	}
 }
 
-/* Short pages like the 404 keep the footer at the bottom of the screen instead of halfway up it. */
+h1,
+h2,
+h3,
+.wordmark {
+	/* Commissioner's flared strokes, for headings only. */
+	font-variation-settings: "FLAR" 100, "VOLM" 100;
+	text-wrap: balance;
+}
+
+p,
+li,
+dd {
+	text-wrap: pretty;
+}
+
+.wrap {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1240px;
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+
+.section {
+	position: relative;
+	padding-block: clamp(4.5rem, 9vw, 7rem);
+}
+
+/* :where() keeps this reset weak, so any class can set its own margin. */
+:where(.section, .hero) :where(h1, h2, h3, p, ul, ol, dl, figure) {
+	margin-block: 0;
+}
+
+.section__intro {
+	max-width: 38ch;
+	color: var(--soft);
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+/* Short pages like the 404 keep the footer at the bottom of the screen. */
 .wp-site-blocks {
 	display: flex;
 	flex-direction: column;
@@ -113,1008 +97,1028 @@ footer p a:hover {
 	min-height: 100dvh;
 }
 
+.wp-site-blocks > * {
+	margin-block: 0;
+}
+
 .wp-site-blocks > main {
 	flex: 1 0 auto;
 }
 
-/*
- * The header: a warm ink bar that stays at the top, so it never looks like one of the page's sections. Once the
- * page scrolls, assets/js/header.js adds .is-compact: less padding, a smaller name, and a soft shadow.
- * On phones the open menu is a cream overlay, so its links go back to ink.
- */
+/* Only for people who move through the page with a keyboard. */
+.skip-link,
+.wp-site-blocks > .skip-link,
+body > .skip-link:not(header *) {
+	position: absolute;
+	z-index: 60;
+	top: 0;
+	left: 0;
+	padding: 0.75rem 1rem;
+	background: var(--ink);
+	color: var(--wp--preset--color--white);
+	transform: translateY(-110%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Controls that only work with JavaScript are left out without it. */
+html:not(.js) [data-needs-script] {
+	display: none;
+}
+
+/* Links and buttons */
+
+main :is(p, li, dd) a:not(.button, .link),
+.site-footer a {
+	text-decoration-color: var(--brass);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.25em;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	box-sizing: border-box;
+	min-height: 3.375rem;
+	padding: 0.5rem 1.625rem;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--wp--preset--color--white);
+	font: inherit;
+	font-weight: 650;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.18s ease;
+}
+
+.button:is(:hover, :focus-visible) {
+	background: var(--wp--preset--color--accent-dark);
+	color: var(--wp--preset--color--white);
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--ink);
+	font: inherit;
+	font-weight: 620;
+	text-decoration: underline;
+	text-decoration-color: var(--brass);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
+	cursor: pointer;
+}
+
+.link:hover {
+	color: var(--accent);
+	text-decoration-color: currentColor;
+}
+
+:is(a, button, summary, input, textarea, select):focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.625rem;
+}
+
+.arrow {
+	flex: none;
+	color: var(--accent);
+	transition: transform 0.18s ease;
+}
+
+a:hover > .arrow {
+	transform: translateX(4px);
+}
+
+/* Header and footer */
+
 header.wp-block-template-part {
 	position: sticky;
-	top: 0;
 	z-index: 50;
-	background: var(--wp--preset--color--black);
-	transition: box-shadow 0.2s ease;
-}
-
-.site-header {
-	padding-block: var(--wp--preset--spacing--30);
-	transition: padding 0.2s ease;
-}
-
-header.is-compact {
-	box-shadow: 0 10px 30px -18px rgba(31, 26, 23, 0.6);
-}
-
-header.is-compact .site-header {
-	padding-block: 0.625rem;
-}
-
-header .wp-block-site-title {
-	transition: font-size 0.2s ease;
-}
-
-header.is-compact .wp-block-site-title {
-	font-size: 1.0625rem;
-}
-
-header .wp-block-site-title a,
-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation-item__content,
-header .wp-block-navigation__responsive-container-open {
-	color: var(--wp--preset--color--paper);
-}
-
-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation-item__content:hover {
-	color: var(--wp--preset--color--accent-light);
-	text-decoration: none;
-}
-
-header .wp-block-navigation__responsive-container.is-menu-open {
-	color: var(--wp--preset--color--black);
-}
-
-header :focus-visible,
-header .wp-block-navigation__responsive-container-open:focus-visible {
-	outline-color: var(--wp--preset--color--paper);
-}
-
-header .wp-block-navigation__responsive-container.is-menu-open :focus-visible {
-	outline-color: var(--wp--preset--color--black);
-}
-
-/* The header's button is cream on the ink bar, the one light thing in it, so it reads as the main action. */
-header .wp-block-button:not(.is-style-outline) > .wp-block-button__link {
-	background: var(--wp--preset--color--paper);
-	color: var(--wp--preset--color--black);
-}
-
-header .wp-block-button:not(.is-style-outline) > .wp-block-button__link:is(:hover, :focus-visible) {
-	background: var(--wp--preset--color--accent-tint);
-	color: var(--wp--preset--color--accent-dark);
-	box-shadow: none;
-}
-
-header.is-compact .wp-block-button__link {
-	padding-block: 0.55rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	header.wp-block-template-part,
-	.site-header,
-	header .wp-block-site-title {
-		transition: none;
-	}
-}
-
-html {
-	scroll-padding-top: 5.5rem;
+	top: 0;
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 1px 0 rgba(33, 25, 21, 0.1);
 }
 
 .admin-bar header.wp-block-template-part {
 	top: var(--wp-admin--admin-bar--height, 32px);
 }
 
-/* On phones the admin bar scrolls away with the page, so the header sticks to the very top again. */
 @media (max-width: 600px) {
 	.admin-bar header.wp-block-template-part {
 		top: 0;
 	}
 }
 
-/* The divider above the footer; the footer is a template part, which has no border support. */
-footer.wp-block-template-part {
-	border-top: 1px solid var(--wp--preset--color--gray-200);
-}
-
-/* Even line lengths in headings, so a headline never ends on a lone word or splits "follow-up" at the hyphen. */
-h1,
-h2,
-h3 {
-	text-wrap: balance;
-}
-
-/* One emphasised phrase per headline: the serif's italic in oxblood, the way an editor would mark it. */
-.accent-underline {
-	color: var(--wp--preset--color--accent);
-	font-style: italic;
-}
-
-/* Hero proof row: three short facts, each with its own dot so the row wraps cleanly on phones. */
-.trust-row {
+.site-header {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.375rem 1.25rem;
-}
-
-.trust-row span {
-	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
-}
-
-.trust-row span::before {
-	content: "";
-	width: 0.4rem;
-	height: 0.4rem;
-	border-radius: 999px;
-	background: var(--wp--preset--color--accent);
-}
-
-/*
- * Hero showcase: real screenshots of both live projects, the Lead Engine pipeline in a desktop frame with the
- * ServiceOps phone view overlapping its corner. Each is labelled so a visitor sees two projects at a glance.
- */
-.hero-showcase {
-	position: relative;
-	padding-block-end: 3rem;
-	padding-inline-end: 2rem;
-}
-
-.hero-showcase figure {
-	position: relative;
-	margin: 0;
-}
-
-.hero-showcase img {
-	display: block;
-	width: 100%;
-	height: auto;
-}
-
-.hero-showcase__desktop img {
-	border: 1px solid var(--wp--preset--color--gray-200);
-	border-radius: 14px;
-	box-shadow: var(--wp--preset--shadow--soft);
-}
-
-.hero-showcase .hero-showcase__phone {
-	position: absolute;
-	inset-inline-end: 0;
-	inset-block-end: 0;
-	width: 26%;
-}
-
-.hero-showcase__phone img {
-	border: 6px solid var(--wp--preset--color--black);
-	border-radius: 24px;
-	box-shadow: 0 24px 48px -20px rgba(31, 26, 23, 0.45);
-}
-
-.hero-showcase figcaption {
-	position: absolute;
-	inset-block-start: 0.75rem;
-	inset-inline-start: 0.75rem;
-	padding: 0.2rem 0.65rem;
-	border-radius: 999px;
-	background: var(--wp--preset--color--black);
-	color: var(--wp--preset--color--white);
-	font-size: 0.75rem;
-	font-weight: 600;
-}
-
-.hero-showcase__phone figcaption {
-	inset-block-start: auto;
-	inset-block-end: -0.875rem;
-	inset-inline-start: 50%;
-	white-space: nowrap;
-	transform: translateX(-50%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.hero-showcase__phone {
-		animation: hero-phone-arrive 0.7s 0.3s ease-out both;
-	}
-}
-
-@keyframes hero-phone-arrive {
-	from {
-		opacity: 0;
-		transform: translateY(16px);
-	}
-}
-
-/* Cards that respond to the pointer, a small lift so the grid feels alive without moving on its own. */
-.lift-card {
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.lift-card:hover {
-	transform: translateY(-3px);
-	box-shadow: var(--wp--preset--shadow--soft);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.lift-card {
-		transition: none;
-	}
-
-	.lift-card:hover {
-		transform: none;
-	}
-}
-
-/*
- * Service cards: white with a hairline border on the cream band, the index number in italic serif oxblood,
- * the way a well-set book numbers its chapters.
- */
-.service-card {
-	border: 1px solid var(--wp--preset--color--gray-200);
-	background: var(--wp--preset--color--white);
-}
-
-.service-card:hover {
-	border-color: var(--wp--preset--color--accent-tint);
-}
-
-.card-index {
-	margin: 0;
-	color: var(--wp--preset--color--accent);
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: var(--wp--preset--font-size--medium);
-	font-style: italic;
-	font-weight: 600;
-}
-
-/* Every service card ends with the same link to its proof, pinned to the bottom so the six line up. */
-.service-card {
-	display: flex;
-	flex-direction: column;
-}
-
-.service-card .card-link {
-	margin-block-start: auto;
-	padding-block-start: var(--wp--preset--spacing--20);
-	font-weight: 600;
-}
-
-.service-card .card-link a {
-	text-decoration: none;
-}
-
-.service-card .card-link a:hover {
-	text-decoration: underline;
-}
-
-/*
- * Contact: the whole section sits in one warm stone panel, with the white brief card on it. Warm and inviting,
- * and as readable as the rest of the page.
- */
-.contact-panel {
-	padding: var(--wp--preset--spacing--50);
-	border-radius: 28px;
-	background: var(--wp--preset--color--accent-tint);
-}
-
-@media (max-width: 599px) {
-	.contact-panel {
-		padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--20);
-		border-radius: 20px;
-	}
-}
-
-/*
- * How we'd work together: four steps in a row (two on tablets, one on phones), each under an ink rule with a
- * two-digit number, ending with the one thing the client walks away with. Then the three promises on a stone strip.
- */
-.process-steps {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
-	margin-block: var(--wp--preset--spacing--50) 0;
-	padding: 0;
-	list-style: none;
-	counter-reset: process-step;
-}
-
-.process-steps__item {
-	display: grid;
-	align-content: start;
-	gap: 0.75rem;
-	padding-block-start: var(--wp--preset--spacing--30);
-	border-top: 2px solid var(--wp--preset--color--black);
-	counter-increment: process-step;
-}
-
-.process-steps__item::before {
-	content: counter(process-step, decimal-leading-zero);
-	color: var(--wp--preset--color--accent);
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: 600;
-	line-height: 1;
-}
-
-.process-steps__title,
-.process-steps__text,
-.process-steps__outcome {
-	margin: 0;
-}
-
-.process-steps__title {
-	font-size: var(--wp--preset--font-size--medium);
-}
-
-.process-steps__text {
-	color: var(--wp--preset--color--gray-600);
-}
-
-.process-steps__outcome {
-	position: relative;
-	padding-inline-start: 1.625rem;
-	font-weight: 600;
-}
-
-.process-steps__outcome::before {
-	content: "";
-	position: absolute;
-	inset-inline-start: 0.125rem;
-	inset-block-start: 0.45em;
-	width: 0.7rem;
-	height: 0.4rem;
-	border-inline-start: 2px solid var(--wp--preset--color--accent-dark);
-	border-block-end: 2px solid var(--wp--preset--color--accent-dark);
-	transform: rotate(-45deg);
-}
-
-.promise-strip {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem 2.5rem;
-	margin-block: var(--wp--preset--spacing--50) 0;
-	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
-	border-radius: 16px;
-	background: var(--wp--preset--color--accent-tint);
-	color: var(--wp--preset--color--accent-dark);
-	font-weight: 600;
-	list-style: none;
-}
-
-.promise-strip li {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.625rem;
-}
-
-.promise-strip li::before {
-	content: "";
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 999px;
-	background: var(--wp--preset--color--accent);
-}
-
-@media (max-width: 1023px) {
-	.process-steps {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (max-width: 599px) {
-	.process-steps {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* About: three quick facts under the story, and the stack beside it. */
-.fact-row {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1rem;
-	margin-block: var(--wp--preset--spacing--40) 0;
-	padding-block-start: var(--wp--preset--spacing--30);
-	border-top: 1px solid var(--wp--preset--color--gray-200);
-}
-
-.fact-row dt {
-	color: var(--wp--preset--color--gray-600);
-	font-size: var(--wp--preset--font-size--small);
-}
-
-.fact-row dd {
-	margin: 0;
-	font-weight: 600;
-	line-height: 1.4;
-}
-
-.tool-groups__heading {
-	margin-block: 0 var(--wp--preset--spacing--30);
-}
-
-.tool-groups {
-	display: grid;
-	gap: 1rem;
-}
-
-.tool-groups__name {
-	margin: 0 0 0.375rem;
-	color: var(--wp--preset--color--gray-600);
-	font-size: var(--wp--preset--font-size--small);
-}
-
-.tool-groups .tool-tags {
-	margin: 0;
-}
-
-@media (max-width: 599px) {
-	.fact-row {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* Small outlined tags naming the tools behind each project and in About. */
-.tool-tags {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.375rem;
-}
-
-.tool-tags span {
-	padding: 0.2rem 0.625rem;
-	border: 1px solid var(--wp--preset--color--gray-200);
-	border-radius: 999px;
-	background: var(--wp--preset--color--white);
-	color: var(--wp--preset--color--gray-600);
-	font-size: var(--wp--preset--font-size--small);
-}
-
-/* Fact lists with check marks: the case studies and Work with me. */
-.check-list {
-	display: grid;
-	gap: 0.625rem;
-	margin-inline: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.check-list li {
-	position: relative;
-	padding-inline-start: 1.625rem;
-}
-
-.check-list li::before {
-	content: "";
-	position: absolute;
-	inset-inline-start: 0.125rem;
-	inset-block-start: 0.45em;
-	width: 0.7rem;
-	height: 0.4rem;
-	border-inline-start: 2px solid var(--wp--preset--color--accent-dark);
-	border-block-end: 2px solid var(--wp--preset--color--accent-dark);
-	transform: rotate(-45deg);
-}
-
-/*
- * Work: each project is a white card on the grey band, so the section heading clearly owns both. The card's
- * header (name, one-line summary, status pills) sits above a text column and the screenshots; Lead Engine's
- * card also holds its demo panel.
- */
-.project-card {
-	margin-block-start: var(--wp--preset--spacing--50);
-	padding: var(--wp--preset--spacing--40);
-	border: 1px solid var(--wp--preset--color--gray-200);
-	border-radius: 20px;
-	background: var(--wp--preset--color--white);
-}
-
-.project-card + .project-card {
-	margin-block-start: var(--wp--preset--spacing--40);
-}
-
-.project-card__header {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
 	justify-content: space-between;
-	gap: 1rem 2rem;
-	margin-block-end: var(--wp--preset--spacing--40);
-	padding-block-end: var(--wp--preset--spacing--30);
-	border-bottom: 1px solid var(--wp--preset--color--gray-200);
+	min-height: 4rem;
 }
 
-.project-card__title {
-	margin: 0;
-	font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-}
-
-.project-card__summary {
-	margin: 0.25rem 0 0;
-	color: var(--wp--preset--color--gray-600);
-}
-
-.project-card__meta {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin: 0;
-}
-
-.project-card__meta span {
+.wordmark {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4rem;
-	padding: 0.2rem 0.7rem;
-	border: 1px solid var(--wp--preset--color--gray-200);
-	border-radius: 999px;
-	color: var(--wp--preset--color--gray-600);
-	font-size: var(--wp--preset--font-size--small);
-}
-
-.project-card__meta .project-card__live {
-	color: var(--wp--preset--color--black);
-	font-weight: 600;
-}
-
-.project-card__live::before {
-	content: "";
-	width: 0.45rem;
-	height: 0.45rem;
-	border-radius: 999px;
-	background: var(--wp--preset--color--success);
-}
-
-@media (max-width: 599px) {
-	.project-card {
-		padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--20);
-		border-radius: 16px;
-	}
-}
-
-/*
- * Galleries: every screenshot is a card linking to its full-size image. Two layouts: showcase (one large, then a
- * row of thumbnails cropped to the top of the screen) and stack (full screenshots one under another).
- */
-.gallery {
-	display: grid;
-	gap: 0.75rem;
-}
-
-.gallery__item {
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	border-radius: 12px;
-	background: var(--wp--preset--color--white);
-	box-shadow: var(--wp--preset--shadow--soft);
-	color: var(--wp--preset--color--black);
+	min-height: 2.75rem;
+	margin: 0;
+	color: var(--ink);
+	font-size: 1.375rem;
+	font-weight: 680;
+	letter-spacing: -0.01em;
 	text-decoration: none;
-	cursor: zoom-in;
-	transition: transform 0.2s ease;
 }
 
-.gallery__item img {
-	display: block;
-	width: 100%;
-	height: auto;
-	object-fit: cover;
-	object-position: top;
+.wordmark:is(a):hover {
+	color: var(--accent);
 }
 
-.gallery__label {
-	display: block;
-	padding: 0.5rem 0.625rem;
-	border-top: 1px solid var(--wp--preset--color--gray-200);
-	font-size: var(--wp--preset--font-size--small);
-	font-weight: 600;
-}
-
-.gallery__item:hover {
-	transform: translateY(-3px);
-}
-
-.gallery__item:focus-visible {
-	outline: 2px solid var(--wp--preset--color--black);
-	outline-offset: 3px;
-}
-
-.gallery--showcase {
-	grid-template-columns: repeat(4, 1fr);
-}
-
-.gallery--showcase .gallery__item:first-child {
-	grid-column: 1 / -1;
-}
-
-.gallery--showcase .gallery__item:not(:first-child) img {
-	aspect-ratio: 4 / 3;
-}
-
-.gallery__hint {
-	margin-block-start: var(--wp--preset--spacing--30);
-}
-
-@media (max-width: 599px) {
-	.gallery--showcase {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-/*
- * Lead Engine's demo panel: opened by Try it live, inside the project card. The steps and the demo login on the
- * left follow the visitor (current step ink, done step ticked); the demo form is on the right.
- */
-.demo-panel {
-	margin-block-start: var(--wp--preset--spacing--40);
-	padding: var(--wp--preset--spacing--40);
-	border: 1px solid var(--wp--preset--color--gray-200);
-	border-radius: 16px;
-	background: var(--wp--preset--color--gray-50);
-	scroll-margin-block-start: var(--wp--preset--spacing--30);
-}
-
-.demo-panel[hidden] {
+.site-nav {
 	display: none;
 }
 
-.demo-panel:focus {
-	outline: none;
+.site-nav a:not(.button),
+.site-menu nav a:not(.button) {
+	color: var(--ink);
+	font-weight: 580;
+	text-decoration: none;
 }
 
-.demo-panel__header {
+.site-nav a:not(.button):hover {
+	text-decoration: underline;
+	text-decoration-color: var(--brass);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.4em;
+}
+
+.site-nav [aria-current] {
+	box-shadow: 0 3px 0 var(--accent);
+}
+
+.site-menu [aria-current] {
+	box-shadow: inset 4px 0 0 var(--accent);
+	padding-inline-start: 1rem;
+}
+
+.site-menu summary {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem 1rem;
-	margin-block-end: var(--wp--preset--spacing--30);
+	min-height: 2.75rem;
+	padding-inline: 0.75rem;
+	margin-inline-end: -0.75rem;
+	font-weight: 620;
+	list-style: none;
+	cursor: pointer;
 }
 
-.demo-panel__title {
-	margin: 0;
+.site-menu summary::-webkit-details-marker {
+	display: none;
+}
+
+.site-menu[open] summary {
+	color: var(--accent);
+}
+
+.site-menu nav {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	display: grid;
+	padding: 0.5rem 1.25rem 1.5rem;
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 30px 40px -20px rgba(52, 32, 20, 0.4);
+}
+
+.site-menu nav a:not(.button) {
+	padding-block: 0.875rem;
+	border-bottom: 1px solid var(--line);
 	font-size: var(--wp--preset--font-size--medium);
 }
 
-.demo-panel__columns {
+.site-menu nav .button {
+	margin-top: 1.25rem;
+}
+
+.site-footer {
 	display: grid;
-	grid-template-columns: 2fr 3fr;
-	gap: var(--wp--preset--spacing--50);
-	align-items: start;
+	gap: 0.5rem 2.5rem;
+	padding-block: 2.5rem;
 }
 
-.demo-panel__guide > p {
-	margin-block: var(--wp--preset--spacing--20) 0;
-}
-
-@media (max-width: 781px) {
-	.demo-panel__columns {
-		grid-template-columns: 1fr;
-		gap: var(--wp--preset--spacing--40);
-	}
-}
-
-.demo-steps {
-	display: grid;
-	gap: var(--wp--preset--spacing--30);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	counter-reset: demo-step;
-}
-
-.demo-steps li {
-	position: relative;
-	padding-inline-start: 2.75rem;
-	color: var(--wp--preset--color--gray-600);
-	counter-increment: demo-step;
-}
-
-.demo-steps li strong {
-	color: var(--wp--preset--color--black);
-}
-
-.demo-steps li::before {
-	content: counter(demo-step);
-	position: absolute;
-	inset-inline-start: 0;
-	top: -0.125rem;
-	display: grid;
-	place-items: center;
-	box-sizing: border-box;
-	width: 2rem;
-	height: 2rem;
-	border: 2px solid var(--wp--preset--color--gray-200);
-	border-radius: 999px;
+footer.wp-block-template-part {
+	border-top: 1px solid var(--line);
 	background: var(--wp--preset--color--white);
-	color: var(--wp--preset--color--gray-600);
-	font-family: var(--wp--preset--font-family--heading);
-	font-weight: 600;
-	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.demo-steps li.is-current {
-	color: var(--wp--preset--color--black);
-}
-
-.demo-steps li.is-current::before {
-	border-color: var(--wp--preset--color--black);
-	background: var(--wp--preset--color--black);
-	color: var(--wp--preset--color--white);
-}
-
-.demo-steps li.is-done::before {
-	content: "✓";
-	border-color: var(--wp--preset--color--success);
-	background: var(--wp--preset--color--success-background);
-	color: var(--wp--preset--color--success);
-	font-family: inherit;
-}
-
-.demo-login {
-	display: block;
-	margin-block: 0.75rem;
-	padding: 0.75rem 1rem;
-	border: 1px solid var(--wp--preset--color--gray-200);
-	border-radius: 12px;
-	background: var(--wp--preset--color--paper);
-	color: var(--wp--preset--color--black);
-}
-
-.demo-steps .wp-block-button {
-	display: inline-block;
-}
-
-/* A quiet secondary action, where a second filled or outlined button would compete. */
-.text-button {
-	min-height: 44px;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--wp--preset--color--black);
-	font: inherit;
-	font-weight: 600;
-	text-decoration: underline;
-	text-decoration-color: var(--wp--preset--color--accent);
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
-	cursor: pointer;
-}
-
-.text-button:hover {
-	text-decoration-color: currentColor;
-}
-
-/* The page behind the screenshot viewer stops scrolling while it is open. */
-html:has(dialog[open]) {
-	overflow: hidden;
-}
-
-/*
- * The screenshot viewer: a full-screen modal dialog on a near-black backdrop, the image as large as the screen
- * allows, the caption under it, and Previous and Next on either side (under the image on phones).
- */
-.lightbox {
-	box-sizing: border-box;
-	width: 100%;
-	max-width: none;
-	height: 100%;
-	max-height: none;
+.site-footer p {
 	margin: 0;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: var(--wp--preset--color--on-dark);
 }
 
-.lightbox::backdrop {
-	background: rgba(34, 28, 24, 0.96);
-}
-
-.lightbox[open] {
-	display: grid;
-	grid-template-columns: auto 1fr auto;
-	grid-template-rows: auto 1fr;
-	align-items: center;
-	gap: 1rem;
-	padding: 1rem;
-}
-
-.lightbox__bar {
+.site-footer nav {
 	display: flex;
-	grid-column: 1 / -1;
-	align-items: center;
-	justify-content: space-between;
+	flex-wrap: wrap;
+	column-gap: 1.5rem;
 }
 
-.lightbox__counter {
-	margin: 0;
+.site-footer a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--ink);
+}
+
+.site-footer a:hover {
+	color: var(--accent);
+}
+
+.site-footer__small {
+	color: var(--soft);
 	font-size: var(--wp--preset--font-size--small);
 }
 
-.lightbox__figure {
-	display: grid;
-	grid-column: 2;
-	grid-row: 2;
-	justify-items: center;
-	gap: 0.875rem;
-	min-height: 0;
+@media (min-width: 64rem) {
+	.wrap {
+		padding-inline: 2.5rem;
+	}
+
+	.site-header {
+		min-height: 5rem;
+	}
+
+	.site-header .wordmark {
+		font-size: 1.625rem;
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 2.5vw, 2rem);
+		white-space: nowrap;
+	}
+
+	.site-nav a:not(.button) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	.site-nav .button {
+		min-height: 3rem;
+		padding-inline: 1.25rem;
+	}
+
+	.site-menu {
+		display: none;
+	}
+
+	.site-footer {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+
+	.site-footer > :nth-child(even) {
+		justify-self: end;
+	}
+}
+
+/*
+ * The window light: a stone wall with sunlight falling through a window. The light is one small image, so phones do
+ * not have to draw the blur. .is-lit brightens it for a moment when a request arrives.
+ */
+.window-light {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: linear-gradient(100deg, #d2c6b4, #dfd6c8 45%, #cdbfab);
+}
+
+.window-light__panes {
+	position: absolute;
+	inset: 0;
+	background: url("assets/images/window-light.webp") right center / cover no-repeat;
+	opacity: 0.78;
+}
+
+.window-light + * {
+	position: relative;
+}
+
+/*
+ * A phone. Everything on it is sized from --phone-width, so one drawing works at every size. Text on the screen is
+ * part of a picture; the same words are given to screen readers beside it.
+ */
+.phone {
+	--phone-width: 16.375rem;
+
+	position: relative;
+	box-sizing: border-box;
+	width: var(--phone-width);
+	aspect-ratio: 300 / 618;
+	padding: calc(var(--phone-width) * 0.036);
+	border-radius: calc(var(--phone-width) * 0.165);
+	background: linear-gradient(115deg, #8d8276, #2b2521 9%, #1a1512 50%, #2b2521 91%, #a3978a);
+	box-shadow: 0 2px 3px rgba(33, 25, 21, 0.4), 24px 40px 60px -12px rgba(52, 32, 20, 0.5), 6px 12px 18px rgba(52, 32, 20, 0.25);
+}
+
+.phone__screen {
+	position: relative;
 	height: 100%;
-	margin: 0;
-	align-content: center;
+	overflow: hidden;
+	border-radius: calc(var(--phone-width) * 0.13);
+	background: var(--wp--preset--color--white);
+	font-size: calc(var(--phone-width) * 0.049);
 }
 
-.lightbox__image {
-	max-width: 100%;
-	max-height: calc(100dvh - 10rem);
-	border-radius: 10px;
-	touch-action: pan-y;
-	user-select: none;
+.phone__screen > img {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding-top: 9%;
 }
 
-.lightbox__caption {
-	max-width: 44rem;
+.phone__screen--lock {
+	background: #4a1614 url("assets/images/phone-wallpaper.webp") center / cover;
 	color: var(--wp--preset--color--white);
+}
+
+.phone__screen p {
+	margin: 0;
+}
+
+.phone__camera {
+	position: absolute;
+	z-index: 3;
+	top: 2.2%;
+	left: 50%;
+	width: 30%;
+	height: 4.4%;
+	border-radius: 99px;
+	background: #0d0a08;
+	transform: translateX(-50%);
+}
+
+.phone__clock {
+	position: absolute;
+	top: 10.5%;
+	width: 100%;
+	font-weight: 560;
+	line-height: 1.05;
 	text-align: center;
 }
 
-.lightbox__button {
-	min-height: 44px;
-	padding: 0.5rem 1rem;
-	border: 1px solid rgba(255, 255, 255, 0.3);
-	border-radius: 999px;
-	background: transparent;
-	color: var(--wp--preset--color--white);
-	font: inherit;
+.phone__clock span {
+	font-size: 1.15em;
+}
+
+.phone__clock b {
+	display: block;
+	font-size: 4.7em;
+	font-weight: 560;
+	letter-spacing: -0.03em;
+}
+
+.phone-alert {
+	box-sizing: border-box;
+	padding: 0.95em 1em;
+	border-radius: 1.5em;
+	background: #f6f1e9;
+	box-shadow: 0 10px 24px rgba(20, 5, 3, 0.35);
+	color: var(--ink);
+	line-height: 1.36;
+}
+
+.phone__screen .phone-alert {
+	position: absolute;
+	z-index: 2;
+	top: 39%;
+	right: 3.5%;
+	left: 3.5%;
+}
+
+.phone-alert p {
+	margin: 0;
+}
+
+.phone-alert__from {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	color: var(--soft);
+	font-size: 0.93em;
 	font-weight: 600;
-	cursor: pointer;
-	transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.lightbox__button:hover {
-	border-color: var(--wp--preset--color--accent-light);
-	background: rgba(255, 255, 255, 0.08);
+/* The website's icon: four window panes. */
+.phone-alert__from i {
+	width: 1.75em;
+	height: 1.75em;
+	border-radius: 0.45em;
+	background:
+		linear-gradient(var(--accent), var(--accent)) center / 100% 0.16em no-repeat,
+		linear-gradient(var(--accent), var(--accent)) center / 0.16em 100% no-repeat,
+		linear-gradient(#f3d9a9, #e0b36c) center / 1em 1em no-repeat,
+		var(--accent);
 }
 
-.lightbox__button:focus-visible {
-	outline: 2px solid var(--wp--preset--color--accent-light);
-	outline-offset: 2px;
+.phone-alert__from em {
+	margin-inline-start: auto;
+	font-style: normal;
+	font-weight: 500;
 }
 
-.lightbox__nav--previous {
-	grid-column: 1;
-	grid-row: 2;
+.phone-alert .phone-alert__title {
+	margin-top: 0.55em;
+	font-size: 1.16em;
+	font-weight: 680;
 }
 
-.lightbox__nav--next {
-	grid-column: 3;
-	grid-row: 2;
+.phone-alert .phone-alert__action {
+	margin-top: 0.8em;
+	padding-top: 0.7em;
+	border-top: 1px solid #d9cebe;
+	color: var(--accent);
+	font-weight: 680;
 }
 
-@media (max-width: 781px) {
-	.lightbox[open] {
-		grid-template-columns: 1fr 1fr;
-		grid-template-rows: auto 1fr auto;
-	}
-
-	.lightbox__figure {
-		grid-column: 1 / -1;
-	}
-
-	.lightbox__nav--previous,
-	.lightbox__nav--next {
-		grid-row: 3;
-	}
-
-	.lightbox__nav--previous {
-		justify-self: start;
-	}
-
-	.lightbox__nav--next {
-		grid-column: 2;
-		justify-self: end;
-	}
-
-	.lightbox__image {
-		max-height: calc(100dvh - 13rem);
-	}
-}
-
-/* The viewer fades in briefly; under reduced motion it simply appears, and nothing in it moves. */
 @media (prefers-reduced-motion: no-preference) {
-	.lightbox[open] {
-		animation: dialog-fade-in 0.15s ease-out;
+	.is-arriving [data-phone-alert] {
+		animation: alert-arrives 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
 	}
-}
 
-@keyframes dialog-fade-in {
-	from {
-		opacity: 0;
+	.is-arriving .window-light__panes {
+		animation: light-brightens 1.6s ease 0.35s;
+	}
+
+	@keyframes alert-arrives {
+		from {
+			opacity: 0;
+			transform: translateY(-2.25rem) scale(0.96);
+		}
+	}
+
+	@keyframes light-brightens {
+		35% {
+			filter: brightness(1.12);
+			opacity: 1;
+		}
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.gallery__item,
-	.lightbox__button,
-	.demo-steps li::before {
+	.button,
+	.arrow {
 		transition: none;
 	}
+}
 
-	.gallery__item:hover {
-		transform: none;
+/*
+ * The top of every page is one frame: the headline, the card, and the phone keep their place and size from page to
+ * page, so moving around the site changes what is in the frame and not the frame.
+ */
+.hero {
+	position: relative;
+	overflow: hidden;
+}
+
+.hero__copy {
+	padding-top: 1.875rem;
+}
+
+.hero__lead {
+	max-width: 32ch;
+	margin-top: 0.875rem;
+	font-size: 1.1875rem;
+}
+
+.hero__copy .actions {
+	margin-top: 1.5rem;
+}
+
+.hero__note {
+	max-width: 34ch;
+	margin-top: 1rem;
+}
+
+.stage {
+	margin-top: 1.625rem;
+	height: 40rem;
+}
+
+.stage__card {
+	padding: 1.125rem;
+	border-radius: 14px;
+	background: var(--wp--preset--color--white);
+	box-shadow: var(--shadow);
+	line-height: 1.35;
+}
+
+.stage__title {
+	font-size: 1.25rem;
+	font-weight: 650;
+}
+
+.stage__note {
+	margin-top: 0.75rem;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.stage .phone {
+	margin: 1.25rem auto 0;
+}
+
+@media (min-width: 60rem) {
+	.hero > .wrap {
+		display: grid;
+		grid-template-columns: 1fr 38.5rem;
+		column-gap: 2.5rem;
+		min-height: 45rem;
+	}
+
+	.hero__copy {
+		padding-top: 5.25rem;
+	}
+
+	.hero__lead {
+		margin-top: 1.25rem;
+		font-size: 1.3125rem;
+	}
+
+	.stage {
+		position: relative;
+		height: auto;
+		margin: 0;
+	}
+
+	.stage__side {
+		position: absolute;
+		top: 11.25rem;
+		left: 0;
+		width: 18rem;
+	}
+
+	.stage__card {
+		padding: 1.5rem;
+	}
+
+	.stage__note {
+		margin-top: 1.5rem;
+	}
+
+	.stage .phone {
+		--phone-width: 19.375rem;
+
+		position: absolute;
+		top: 2.75rem;
+		right: 0;
+		margin: 0;
 	}
 }
 
-/* Contact section: on wide screens the text column stays in view beside the brief. Block supports cannot make a column sticky. */
-@media (min-width: 782px) {
-	.sticky-intro {
-		position: sticky;
-		top: var(--wp--preset--spacing--40);
-		align-self: flex-start;
+@media (min-width: 60rem) and (max-width: 77rem) {
+	.hero > .wrap {
+		grid-template-columns: 1fr 33rem;
+	}
+
+	.hero h1 {
+		font-size: 3rem;
+	}
+
+	.stage__side {
+		width: 15rem;
+	}
+
+	.stage .phone {
+		--phone-width: 17rem;
 	}
 }
 
-/* Phones: the name, menu button, and the header button share one row, and the two hero buttons fit side by side. */
-@media (max-width: 599px) {
-	.site-header__actions {
-		gap: var(--wp--preset--spacing--20);
+/*
+ * Moving between pages: the header and the light stay still, the phone and the card carry over, and the rest fades.
+ * Browsers without view transitions simply load the page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
 	}
 
-	.wp-block-site-title,
-	.wp-block-button__link {
-		white-space: nowrap;
+	header.wp-block-template-part {
+		view-transition-name: site-header;
 	}
 
-	.wp-block-button__link {
-		padding-inline: 1rem;
+	.hero > .window-light {
+		view-transition-name: hero-light;
 	}
 
-	.site-header__actions .wp-block-button__link {
-		padding: 0.6rem 0.875rem;
-		font-size: var(--wp--preset--font-size--small);
+	.hero__copy {
+		view-transition-name: hero-copy;
 	}
 
-	.site-header__actions .wp-block-button__link::after {
-		content: none;
+	::view-transition-group(*) {
+		animation-duration: 0.32s;
+		animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 
-	.wp-block-buttons {
-		gap: 0.75rem;
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation-duration: 0.22s;
 	}
 
-	.form-card {
-		padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--20) !important;
+	/* The words swap instead of overlapping: the old ones leave before the new ones arrive. */
+	::view-transition-old(hero-copy) {
+		animation-duration: 0.1s;
+	}
+
+	::view-transition-new(hero-copy) {
+		animation-delay: 0.1s;
 	}
 }
 
-/* The mobile menu overlay: large tap targets and the site's own type instead of the core defaults.
-   The desktop menu is right-aligned; the open overlay reads better left-aligned, like the rest of the page. */
-.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
-.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
-	align-items: flex-start;
+/* Only wide screens show the whole phone and card, and a cropped phone cannot be carried over cleanly. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+	.hero .phone {
+		view-transition-name: hero-phone;
+	}
+
+	.hero :is(.stage__card, .inbox, .stage > .frame) {
+		view-transition-name: hero-card;
+	}
+
+	/* Cards differ in size. The frame grows or shrinks, and the words inside keep their size. */
+	::view-transition-old(hero-card),
+	::view-transition-new(hero-card) {
+		height: 100%;
+		object-fit: none;
+		object-position: left top;
+	}
 }
 
-.wp-block-navigation__responsive-container.is-menu-open {
-	padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
-	background-color: var(--wp--preset--color--paper);
-}
-
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
-	align-items: flex-start;
-	padding-top: var(--wp--preset--spacing--50);
-}
-
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+/* A screenshot standing in front of the page. */
+.frame {
 	display: block;
-	padding: var(--wp--preset--spacing--10) 0;
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: 600;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 0 0 1px rgba(33, 25, 21, 0.12), 20px 36px 70px -20px rgba(52, 32, 20, 0.45);
 }
 
-.wp-block-navigation__responsive-container-open,
-.wp-block-navigation__responsive-container-close {
-	min-width: 44px;
-	min-height: 44px;
-	justify-content: center;
+.frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* The white card every form sits on. */
+.form-card {
+	box-sizing: border-box;
+	padding: 1.5rem 1.25rem;
+	border-radius: 14px;
+	background: var(--wp--preset--color--white);
+	box-shadow: var(--shadow);
+}
+
+.quote-form__input,
+.quote-form__option {
+	border-color: #8f8171;
+	border-radius: var(--radius);
+}
+
+.quote-form__input {
+	min-height: 3.25rem;
+}
+
+.quote-form__submit,
+.quote-form__next {
+	min-height: 3.375rem;
+	padding-inline: 1.625rem;
+	font-weight: 650;
+}
+
+.quote-form__chip span {
+	border-color: #8f8171;
+	border-radius: var(--radius);
+}
+
+.quote-form__back,
+.quote-form__again {
+	min-height: 2.75rem;
+}
+
+@media (min-width: 48rem) {
+	.form-card {
+		padding: 2.25rem;
+	}
+}
+
+/* Each automation reads as one line of steps, joined like stops on a route. */
+
+.flow {
+	padding-block: 1.75rem;
+	border-top: 1px solid var(--line);
+}
+
+.flow h3 {
+	font-size: 1.5rem;
+}
+
+.flow ol {
+	display: grid;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.flow li {
+	position: relative;
+	padding: 0 0 1.25rem 2.25rem;
+	line-height: 1.45;
+}
+
+.flow li:last-child {
+	padding-bottom: 0;
+	font-weight: 650;
+}
+
+.flow li::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: 0.3rem;
+	left: 0;
+	box-sizing: border-box;
+	width: 1rem;
+	height: 1rem;
+	border: 3px solid var(--accent);
+	border-radius: 50%;
+	background: var(--wp--preset--color--white);
+}
+
+.flow li:last-child::before {
+	background: var(--accent);
+}
+
+.flow li:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 0.8rem;
+	bottom: -0.3rem;
+	left: 0.4375rem;
+	width: 2px;
+	background: var(--brass);
+}
+
+@media (min-width: 60rem) {
+	.flows--wide .flow {
+		display: grid;
+		grid-template-columns: 2fr 10fr;
+		gap: 2.5rem;
+		padding-block: 2.25rem;
+	}
+
+	.flows--wide .flow ol {
+		grid-template-columns: repeat(4, 1fr);
+		margin-top: 0.4rem;
+	}
+
+	.flows--wide .flow li,
+	.flows--wide .flow li:last-child {
+		padding: 2rem 1.75rem 0 0;
+	}
+
+	.flows--wide .flow li:not(:last-child)::after {
+		top: 0.7375rem;
+		right: 0;
+		bottom: auto;
+		left: 0.5rem;
+		width: 100%;
+		height: 2px;
+	}
+}
+
+/* Questions */
+
+.questions > .wrap > div {
+	margin-top: 1.5rem;
+}
+
+.questions details {
+	border-top: 1px solid var(--line);
+}
+
+.questions details:last-child {
+	border-bottom: 1px solid var(--line);
+}
+
+.questions summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	min-height: 4rem;
+	padding-block: 0.625rem;
+	box-sizing: border-box;
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 620;
+	line-height: 1.3;
+	list-style: none;
+	cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+	display: none;
+}
+
+.questions summary::after {
+	content: "+";
+	color: var(--accent);
+	font-size: 1.75rem;
+	font-weight: 400;
+}
+
+.questions [open] summary::after {
+	content: "\2212";
+}
+
+.questions details p {
+	max-width: 56ch;
+	padding-bottom: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+	.questions > .wrap {
+		display: grid;
+		grid-template-columns: 4fr 8fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.questions > .wrap > div {
+		margin-top: 0;
+	}
+}
+
+/* The project brief form */
+
+.contact {
+	overflow: hidden;
+}
+
+.contact__text .section__intro {
+	margin-top: 1rem;
+	color: var(--ink);
+}
+
+.contact .form-card {
+	margin-top: 2rem;
+}
+
+.contact__details {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+	.contact > .wrap {
+		display: grid;
+		grid-template-columns: 5fr 6fr;
+		gap: 5rem;
+		align-items: start;
+	}
+
+	.contact .form-card {
+		margin-top: 0;
+	}
+}
+
+/* Prices */
+
+.packages {
+	display: grid;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.package {
+	padding: 1.75rem 1.5rem;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+}
+
+.package__price {
+	margin-block: 0.25rem 0.75rem;
+	font-size: 3rem;
+	font-weight: 680;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.package__price span {
+	font-size: 1.125rem;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.package ul {
+	padding: 0;
+	margin-top: 1.25rem;
+	list-style: none;
+}
+
+.package li {
+	padding-block: 0.625rem;
+	border-top: 1px solid var(--line);
+	font-weight: 560;
+}
+
+.package--main {
+	border-color: var(--accent);
+	background: var(--accent);
+	box-shadow: var(--shadow);
+	color: var(--wp--preset--color--white);
+}
+
+.package--main li {
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+.package--main .button {
+	width: 100%;
+	margin-top: 1.25rem;
+	background: var(--wp--preset--color--white);
+	color: var(--accent);
+}
+
+.package--main .button:is(:hover, :focus-visible) {
+	background: var(--wp--preset--color--brass-light);
+	color: var(--wp--preset--color--accent-dark);
+}
+
+.package--main .button:focus-visible {
+	outline-color: var(--wp--preset--color--white);
+}
+
+.terms {
+	display: grid;
+	gap: 1.25rem;
+	margin-top: 2.5rem;
+}
+
+.terms dt {
+	font-weight: 680;
+}
+
+.terms dd {
+	max-width: 34ch;
+	margin: 0.25rem 0 0;
+}
+
+@media (min-width: 48rem) {
+	.terms {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2.5rem;
+	}
+
+	.packages {
+		grid-template-columns: 1fr 1.2fr 1fr;
+		margin-top: 2.5rem;
+	}
+
+	/* The main package stands taller than its neighbors. */
+	.package:not(.package--main) {
+		margin-block: 2.5rem;
+	}
+
+	.package--main {
+		padding: 2.75rem 2rem;
+	}
+
+	.package--main .package__price {
+		font-size: 4rem;
+	}
 }

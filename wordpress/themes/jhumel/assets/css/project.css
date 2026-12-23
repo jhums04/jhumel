@@ -1,0 +1,335 @@
+/* The project pages: Lead Engine and ServiceOps. Shared styles are in style.css. */
+
+/* Hero: the shared frame, with the way back above the headline */
+
+.project-hero .hero__copy {
+	padding-top: 1rem;
+}
+
+.trail ol {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trail li {
+	display: flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+.trail li:not(:last-child)::after {
+	content: "/";
+	margin-inline: 0.625rem;
+	color: var(--soft);
+}
+
+.trail a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--ink);
+}
+
+.project-hero h1 {
+	margin-top: 0.75rem;
+}
+
+.project-hero .stage {
+	height: auto;
+	padding-bottom: 3rem;
+}
+
+@media (max-width: 59.99rem) {
+	/* Lead Engine's alert repeats the homepage, so phones skip it. */
+	.project-hero .stage[aria-hidden] {
+		display: none;
+	}
+
+	.project-hero .hero__copy {
+		padding-bottom: 2rem;
+	}
+}
+
+/* The problem, and what was built */
+
+.brief > .wrap {
+	display: grid;
+	gap: 2.5rem;
+}
+
+.brief h2,
+.details h2 {
+	font-size: clamp(1.75rem, 3vw, 2.375rem);
+}
+
+.brief p {
+	max-width: 46ch;
+	margin-top: 0.875rem;
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.walk h3,
+.job h3 {
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+}
+
+.walk p,
+.job p {
+	max-width: 42ch;
+	margin-top: 0.5rem;
+}
+
+/* Lead Engine: numbered steps with a large picture for each */
+
+.walk {
+	padding-top: 0;
+}
+
+.walk ol {
+	display: grid;
+	gap: 3.5rem;
+	margin-top: 2.5rem;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.walk li {
+	display: grid;
+	gap: 1.25rem;
+	counter-increment: step;
+}
+
+.walk h3::before {
+	content: counter(step) ". ";
+	color: var(--accent);
+}
+
+/* What if something goes wrong? */
+
+.safeguards {
+	background: var(--pale);
+}
+
+.safeguards dl {
+	margin-top: 2rem;
+}
+
+.safeguards dl div {
+	padding-block: 1.25rem;
+	border-top: 1px solid var(--line);
+}
+
+.safeguards dt {
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 640;
+	line-height: 1.3;
+}
+
+.safeguards dd {
+	max-width: 52ch;
+	margin: 0.375rem 0 0;
+}
+
+/* ServiceOps: office, then the two phones, then the office again */
+
+.job {
+	padding-top: 0;
+}
+
+.job__office {
+	display: grid;
+	gap: 1.5rem;
+	margin-top: 2.5rem;
+}
+
+.job__phones {
+	display: grid;
+	gap: 3.5rem;
+	margin-top: 4rem;
+	padding: 2.5rem 1.25rem;
+	border-radius: 14px;
+	background: var(--stone);
+}
+
+.job__phones .phone {
+	margin: 0 auto 2rem;
+}
+
+/* On a phone screen the picture is the screen itself, so it has no frame of its own. */
+.job__phones .frame {
+	height: 100%;
+	box-sizing: border-box;
+	padding-top: 9%;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.job__office--after {
+	margin-top: 4rem;
+}
+
+/* Technical details */
+
+.details > .wrap {
+	display: grid;
+	gap: 3rem;
+}
+
+.details dl,
+.details ul {
+	margin-top: 1.5rem;
+}
+
+.details dl div {
+	padding-block: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.details dt {
+	font-weight: 680;
+}
+
+.details dd {
+	max-width: 56ch;
+	margin: 0.25rem 0 0;
+}
+
+.details ul {
+	padding: 0;
+	list-style: none;
+}
+
+.details li {
+	padding-block: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+/* The end of the page */
+
+.project-end .section__intro {
+	max-width: 46ch;
+	margin-top: 1rem;
+	color: var(--ink);
+}
+
+.project-end .actions {
+	margin-top: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+	.brief > .wrap {
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+	}
+
+	.job__phones {
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+		padding: 3.5rem 3rem;
+	}
+
+	.details dl div {
+		display: grid;
+		grid-template-columns: 7rem 1fr;
+		gap: 1.5rem;
+	}
+
+	.details dd {
+		margin-top: 0;
+	}
+}
+
+@media (min-width: 60rem) {
+	/* The trail takes the space above the headline, which stays where it is on every page. */
+	.project-hero .hero__copy {
+		padding-top: 1.5rem;
+	}
+
+	.project-hero h1 {
+		margin-top: 1rem;
+	}
+
+	/* Runs off the right edge: it is there to be recognized, and the demo is one click away. */
+	.project-hero .frame {
+		position: absolute;
+		top: 5.25rem;
+		left: 0;
+		width: 52rem;
+	}
+
+	.walk ol {
+		gap: 5rem;
+		margin-top: 3.5rem;
+	}
+
+	.walk li {
+		grid-template-columns: 4fr 8fr;
+		gap: 4rem;
+		align-items: center;
+	}
+
+	.safeguards > .wrap,
+	.details > .wrap {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 4rem;
+	}
+
+	.safeguards dl {
+		margin-top: 0;
+	}
+
+	.safeguards dl div:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.details > .wrap {
+		grid-template-columns: 7fr 4fr;
+		gap: 5rem;
+	}
+
+	.job__office {
+		grid-template-columns: 8fr 4fr;
+		gap: 3.5rem;
+		align-items: end;
+		margin-top: 3.5rem;
+	}
+
+	/* Beside each phone, its words sit at the foot of the picture. */
+	.job__phones {
+		margin-top: 5rem;
+		padding: 4rem;
+	}
+
+	.job__phones > div {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-rows: 1fr auto;
+		column-gap: 2rem;
+	}
+
+	.job__phones .phone {
+		--phone-width: 14rem;
+
+		grid-row: span 2;
+		margin: 0;
+	}
+
+	.job__phones h3 {
+		align-self: end;
+	}
+
+	.job__office--after {
+		grid-template-columns: 4fr 8fr;
+		margin-top: 5rem;
+	}
+
+	.job__office--after .frame {
+		order: 1;
+	}
+}

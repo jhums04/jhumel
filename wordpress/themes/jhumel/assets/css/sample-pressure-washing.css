@@ -1,0 +1,262 @@
+/*
+ * Brightstone Pressure Washing, a sample client site: plain white, wet-concrete teal, one very wide photo, and soft
+ * corners. Shared parts are in sample.css.
+ */
+
+@font-face {
+	font-family: "Albert Sans";
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/albert-sans.woff2") format("woff2");
+}
+
+:root {
+	--ink: #0b3a45;
+	--text: #3a4f56;
+	--link: #0a6677;
+	--tint: #e9f1f2;
+	--line: #c5d5d9;
+	--field: #73929a;
+	--accent: #c8e85a;
+	--accent-hover: #d6f07a;
+	--on-accent: #0b2a32;
+	--wallpaper: linear-gradient(170deg, #5fa7b3, #14606f 60%, #0b3a45);
+	--font: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+	--radius: 10px;
+	--radius-large: 14px;
+	--radius-button: 10px;
+}
+
+body {
+	font-weight: 420;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 660;
+}
+
+.logo {
+	letter-spacing: -0.02em;
+}
+
+/* Words first, then the photo from edge to edge. */
+
+.hero__text {
+	padding: 1.5rem 1.25rem 2rem;
+}
+
+.hero h1 {
+	max-width: 11ch;
+	font-size: clamp(3rem, 8vw, 7rem);
+	letter-spacing: -0.05em;
+	line-height: 0.96;
+}
+
+.hero p {
+	max-width: 30ch;
+	margin-top: 1rem;
+	font-size: 1.25rem;
+	line-height: 1.4;
+}
+
+.hero__buttons {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+.hero__photo img {
+	display: block;
+	width: 100%;
+	height: 19rem;
+	object-fit: cover;
+	object-position: 58% 100%;
+}
+
+.intro {
+	max-width: 52ch;
+	margin-top: 1rem;
+	font-size: 1.1875rem;
+}
+
+/* On a phone each row becomes a small block, since three columns do not fit. */
+
+.surfaces table {
+	display: block;
+	width: 100%;
+	margin-top: 2rem;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.surfaces thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.surfaces tbody,
+.surfaces tr,
+.surfaces tbody th,
+.surfaces td {
+	display: block;
+}
+
+.surfaces tr {
+	padding-block: 1.125rem;
+	border-top: 1px solid var(--line);
+}
+
+.surfaces tbody th {
+	color: var(--ink);
+	font-size: 1.375rem;
+	font-weight: 650;
+	letter-spacing: -0.025em;
+}
+
+.surfaces td:nth-child(2) {
+	color: var(--link);
+	font-weight: 600;
+}
+
+.photos > div {
+	display: grid;
+	gap: 1.75rem;
+	margin-top: 2rem;
+}
+
+.photos img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-large);
+}
+
+.photos figcaption {
+	margin-top: 0.625rem;
+	color: var(--ink);
+	font-weight: 600;
+}
+
+.ready dl {
+	display: grid;
+	gap: 1.5rem;
+	margin-top: 1.75rem;
+}
+
+.ready dt {
+	color: var(--ink);
+	font-size: 1.25rem;
+	font-weight: 640;
+	letter-spacing: -0.02em;
+}
+
+.faq details {
+	border-top-width: 1px;
+}
+
+@media (min-width: 48rem) {
+	.hero__text {
+		display: grid;
+		grid-template-columns: 7fr 5fr;
+		gap: 2.5rem;
+		align-items: end;
+		padding: 2.5rem 2.5rem 3rem;
+	}
+
+	.hero p {
+		margin-top: 0;
+	}
+
+	.hero__buttons {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.hero__photo {
+		padding-inline: 1.25rem;
+	}
+
+	.hero__photo img {
+		height: clamp(24rem, 46vw, 42rem);
+		border-radius: var(--radius-large);
+		object-position: 50% 80%;
+	}
+
+	.surfaces table {
+		display: table;
+		margin-top: 3rem;
+	}
+
+	.surfaces thead {
+		position: static;
+		clip-path: none;
+	}
+
+	.surfaces thead tr {
+		border-top: 0;
+	}
+
+	.surfaces thead th {
+		padding-bottom: 0.75rem;
+		font-weight: 500;
+	}
+
+	.surfaces tbody {
+		display: table-row-group;
+	}
+
+	.surfaces tr {
+		display: table-row;
+	}
+
+	.surfaces tbody th,
+	.surfaces td {
+		display: table-cell;
+		padding: 1.375rem 1.5rem 1.375rem 0;
+		vertical-align: baseline;
+	}
+
+	/* The tall photo stands beside the two wide ones. */
+	.photos > div {
+		grid-template-columns: 7fr 5fr;
+		gap: 1.75rem;
+		align-items: start;
+		margin-top: 2.5rem;
+	}
+
+	.photos figure:nth-child(2) {
+		display: flex;
+		flex-direction: column;
+		grid-area: 1 / 2 / 3 / 3;
+		height: 100%;
+	}
+
+	.photos figure:nth-child(2) img {
+		flex: 1;
+		min-height: 0;
+		object-fit: cover;
+		object-position: 92% 50%;
+	}
+
+	.ready dl {
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem 3rem;
+	}
+}
+
+@media (min-width: 64rem) {
+	.ready {
+		display: grid;
+		grid-template-columns: 4fr 8fr;
+		gap: 4rem;
+	}
+
+	.ready dl {
+		margin-top: 0;
+	}
+}

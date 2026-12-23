@@ -6,7 +6,7 @@ set -euo pipefail
 wp option update timezone_string 'Asia/Manila'
 wp rewrite structure '/%postname%/' --hard
 wp option update blogname 'Jhumel Builds'
-wp option update blogdescription 'I build the systems that answer your leads while you sleep.'
+wp option update blogdescription 'Websites and automations for small businesses.'
 
 hello_world_ids=$(wp post list --post_type=post --name=hello-world --post_status=any --format=ids)
 if [ -n "$hello_world_ids" ]; then
@@ -34,6 +34,7 @@ wp option update wp_page_for_privacy_policy "$privacy_page_id"
 wp option update blog_public 0
 
 wp theme activate jhumel
+wp eval-file "$(dirname "$0")/create-pages.php"
 wp plugin activate quote-form
 
 # Local only: WordPress re-reads theme patterns on every request instead of caching them until the theme version changes.

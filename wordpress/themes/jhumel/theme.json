@@ -14,27 +14,32 @@
 				{
 					"slug": "black",
 					"name": "Ink",
-					"color": "#1F1A17"
+					"color": "#211915"
 				},
 				{
 					"slug": "gray-600",
 					"name": "Taupe",
-					"color": "#6B6259"
+					"color": "#574A40"
 				},
 				{
 					"slug": "gray-200",
 					"name": "Line",
-					"color": "#E6DED2"
+					"color": "#CBBEAB"
 				},
 				{
 					"slug": "gray-50",
-					"name": "Sand",
-					"color": "#F3ECE1"
+					"name": "Pale Stone",
+					"color": "#F3EEE6"
+				},
+				{
+					"slug": "stone",
+					"name": "Stone",
+					"color": "#DCD2C3"
 				},
 				{
 					"slug": "paper",
-					"name": "Cream",
-					"color": "#FBF7F0"
+					"name": "Paper",
+					"color": "#FFFFFF"
 				},
 				{
 					"slug": "white",
@@ -42,34 +47,24 @@
 					"color": "#FFFFFF"
 				},
 				{
-					"slug": "charcoal",
-					"name": "Wine",
-					"color": "#5A231F"
-				},
-				{
-					"slug": "on-dark",
-					"name": "Text on Wine",
-					"color": "#F3E3DB"
-				},
-				{
 					"slug": "accent",
 					"name": "Oxblood",
-					"color": "#8C2F2B"
+					"color": "#7B2522"
 				},
 				{
 					"slug": "accent-dark",
 					"name": "Oxblood Deep",
-					"color": "#6E2420"
+					"color": "#5E1A18"
 				},
 				{
-					"slug": "accent-tint",
-					"name": "Stone",
-					"color": "#E8E1D3"
-				},
-				{
-					"slug": "accent-light",
+					"slug": "brass",
 					"name": "Brass",
-					"color": "#D6BE94"
+					"color": "#A87D3F"
+				},
+				{
+					"slug": "brass-light",
+					"name": "Brass Light",
+					"color": "#E0C08E"
 				},
 				{
 					"slug": "error",
@@ -95,7 +90,7 @@
 		},
 		"layout": {
 			"contentSize": "720px",
-			"wideSize": "1120px"
+			"wideSize": "1160px"
 		},
 		"shadow": {
 			"defaultPresets": false,
@@ -103,7 +98,7 @@
 				{
 					"slug": "soft",
 					"name": "Soft",
-					"shadow": "0 1px 2px rgba(31, 26, 23, 0.05), 0 16px 40px -16px rgba(31, 26, 23, 0.22)"
+					"shadow": "0 1px 2px rgba(52, 32, 20, 0.25), 16px 28px 50px -14px rgba(52, 32, 20, 0.42)"
 				}
 			]
 		},
@@ -153,31 +148,17 @@
 			"fluid": true,
 			"fontFamilies": [
 				{
-					"slug": "system",
-					"name": "System",
-					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
-				},
-				{
-					"slug": "heading",
-					"name": "Fraunces",
-					"fontFamily": "Fraunces, Georgia, \"Times New Roman\", serif",
+					"slug": "body",
+					"name": "Commissioner",
+					"fontFamily": "Commissioner, \"Segoe UI\", Helvetica, Arial, sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "Fraunces",
-							"fontWeight": "600",
+							"fontFamily": "Commissioner",
+							"fontWeight": "100 900",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/fraunces-600-normal.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fraunces",
-							"fontWeight": "600",
-							"fontStyle": "italic",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/fraunces-600-italic.woff2"
+								"file:./assets/fonts/commissioner.woff2"
 							]
 						}
 					]
@@ -192,37 +173,37 @@
 				{
 					"slug": "small",
 					"name": "Small",
-					"size": "0.875rem",
+					"size": "0.9375rem",
 					"fluid": false
 				},
 				{
 					"slug": "base",
 					"name": "Base",
-					"size": "1.0625rem",
+					"size": "1.125rem",
 					"fluid": false
 				},
 				{
 					"slug": "medium",
 					"name": "Medium",
-					"size": "1.25rem",
+					"size": "1.3125rem",
 					"fluid": false
 				},
 				{
 					"slug": "large",
 					"name": "Large",
-					"size": "2rem",
+					"size": "3.25rem",
 					"fluid": {
-						"min": "1.625rem",
-						"max": "2.25rem"
+						"min": "2.25rem",
+						"max": "3.25rem"
 					}
 				},
 				{
 					"slug": "x-large",
 					"name": "Extra Large",
-					"size": "3.75rem",
+					"size": "3.875rem",
 					"fluid": {
 						"min": "2.375rem",
-						"max": "3.75rem"
+						"max": "3.875rem"
 					}
 				}
 			]
@@ -240,9 +221,10 @@
 			}
 		},
 		"typography": {
-			"fontFamily": "var:preset|font-family|system",
+			"fontFamily": "var:preset|font-family|body",
 			"fontSize": "var:preset|font-size|base",
-			"lineHeight": "1.65"
+			"fontWeight": "450",
+			"lineHeight": "1.55"
 		},
 		"elements": {
 			"link": {
@@ -257,25 +239,23 @@
 				":focus": {
 					"outline": {
 						"color": "var:preset|color|black",
-						"offset": "2px",
+						"offset": "3px",
 						"style": "solid",
-						"width": "2px"
+						"width": "3px"
 					}
 				}
 			},
 			"heading": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|heading",
-					"fontWeight": "600",
-					"lineHeight": "1.12",
-					"letterSpacing": "-0.015em"
+					"fontWeight": "560",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.022em"
 				}
 			},
 			"h1": {
 				"typography": {
 					"fontSize": "var:preset|font-size|x-large",
-					"lineHeight": "1.04",
-					"letterSpacing": "-0.025em"
+					"lineHeight": "1.06"
 				}
 			},
 			"h2": {
@@ -309,18 +289,18 @@
 					"text": "var:preset|color|white"
 				},
 				"border": {
-					"radius": "999px"
+					"radius": "8px"
 				},
 				"spacing": {
 					"padding": {
-						"top": "0.8rem",
-						"bottom": "0.8rem",
-						"left": "1.5rem",
-						"right": "1.5rem"
+						"top": "0.9rem",
+						"bottom": "0.9rem",
+						"left": "1.6rem",
+						"right": "1.6rem"
 					}
 				},
 				"typography": {
-					"fontWeight": "600"
+					"fontWeight": "650"
 				},
 				":hover": {
 					"color": {
@@ -331,66 +311,17 @@
 				":focus": {
 					"outline": {
 						"color": "var:preset|color|black",
-						"offset": "2px",
+						"offset": "3px",
 						"style": "solid",
-						"width": "2px"
+						"width": "3px"
 					}
 				}
 			}
 		},
 		"blocks": {
-			"core/button": {
-				"variations": {
-					"outline": {
-						"color": {
-							"background": "transparent",
-							"text": "var:preset|color|black"
-						},
-						"border": {
-							"color": "var:preset|color|black",
-							"width": "1px",
-							"style": "solid"
-						}
-					}
-				}
-			},
 			"core/separator": {
 				"color": {
 					"text": "var:preset|color|gray-200"
-				}
-			},
-			"core/site-title": {
-				"typography": {
-					"fontFamily": "var:preset|font-family|heading",
-					"fontSize": "var:preset|font-size|medium",
-					"fontWeight": "600"
-				},
-				"elements": {
-					"link": {
-						"color": {
-							"text": "var:preset|color|black"
-						},
-						"typography": {
-							"textDecoration": "none"
-						}
-					}
-				}
-			},
-			"core/navigation": {
-				"elements": {
-					"link": {
-						"color": {
-							"text": "var:preset|color|black"
-						},
-						"typography": {
-							"textDecoration": "none"
-						},
-						":hover": {
-							"typography": {
-								"textDecoration": "underline"
-							}
-						}
-					}
 				}
 			}
 		}
