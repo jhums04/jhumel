@@ -146,9 +146,10 @@ h3 {
 	margin-top: 0.25rem;
 }
 
+/* The roof check: tick what you see on the left, get advice on the right. */
+
 main > section.signs {
 	max-width: none;
-	margin-top: 4.5rem;
 	padding: 3.5rem 1.25rem;
 	background: var(--tint);
 }
@@ -158,23 +159,64 @@ main > section.signs {
 	margin-inline: auto;
 }
 
-.signs ul {
+.check fieldset {
+	margin: 1rem 0 0;
 	padding: 0;
-	margin: 1.5rem 0;
-	list-style: none;
+	border: 0;
 }
 
-.signs li {
-	padding-block: 0.875rem;
+.check legend {
+	margin-bottom: 0.75rem;
+	padding: 0;
+	color: var(--text);
+	font-size: 1.1875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.45;
+}
+
+.check label {
+	display: flex;
+	gap: 0.875rem;
+	align-items: center;
+	min-height: 3.5rem;
 	border-bottom: 1px solid var(--line);
 	color: var(--ink);
-	font-size: clamp(1.1875rem, 2.2vw, 1.5rem);
+	font-size: clamp(1.125rem, 2vw, 1.375rem);
 	font-weight: 600;
 	letter-spacing: -0.015em;
 	line-height: 1.3;
+	cursor: pointer;
 }
 
-.signs .btn {
+.check input {
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin: 0;
+	accent-color: var(--link);
+}
+
+.check__advice {
+	margin-top: 1.75rem;
+	padding: 1.5rem;
+	border-left: 6px solid var(--link);
+	background: #fff;
+}
+
+.check__advice.is-urgent {
+	border-color: var(--accent);
+}
+
+.check__advice h3 {
+	font-size: 1.75rem;
+}
+
+.check__advice p {
+	margin-top: 0.5rem;
+}
+
+.check__advice .btn {
 	margin-top: 1.25rem;
 }
 
@@ -209,11 +251,6 @@ main > section.signs {
 .how p {
 	max-width: 52ch;
 	margin-top: 0.25rem;
-}
-
-.reviews--two {
-	display: grid;
-	gap: 1rem;
 }
 
 .area ul {
@@ -271,12 +308,7 @@ main > section.quote {
 	}
 
 	main > section.signs {
-		margin-top: 7rem;
 		padding: 5.5rem 2.5rem;
-	}
-
-	.reviews--two {
-		grid-template-columns: 2fr 1fr;
 	}
 
 	.area,
@@ -320,21 +352,17 @@ main > section.quote {
 
 	.signs > div {
 		display: grid;
-		grid-template-columns: 5fr 7fr;
+		grid-template-columns: 7fr 5fr;
 		column-gap: 4rem;
-		align-content: start;
+		align-items: center;
 	}
 
-	.signs ul {
-		grid-area: 1 / 2 / 5 / 3;
-		margin: 0;
+	.signs h2 {
+		grid-column: 1 / -1;
 	}
 
-	.signs p {
-		margin-top: 1.25rem;
-	}
-
-	.signs .btn {
-		justify-self: start;
+	/* One answer per line, like a form on a clipboard. */
+	.choices {
+		grid-template-columns: 1fr;
 	}
 }

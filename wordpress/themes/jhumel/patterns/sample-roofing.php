@@ -16,12 +16,18 @@ $jhumel_other_work = array(
 	__( 'Gutters and flashing', 'jhumel' )  => __( 'The metal and seals around chimneys, walls, and edges, where most leaks begin.', 'jhumel' ),
 	__( 'Roof inspections', 'jhumel' )      => __( 'For buying, selling, or peace of mind. You get photos and a plain-English report.', 'jhumel' ),
 );
+// Each sign, and how soon it should be looked at.
 $jhumel_signs      = array(
-	__( 'A brown stain on a ceiling or wall', 'jhumel' ),
-	__( 'Shingles in the yard after a storm', 'jhumel' ),
-	__( 'Shingle edges that curl or crack', 'jhumel' ),
-	__( 'Dark grit collecting in the gutters', 'jhumel' ),
-	__( 'Daylight showing in the attic', 'jhumel' ),
+	__( 'A brown stain on a ceiling or wall', 'jhumel' ) => 'now',
+	__( 'Daylight showing in the attic', 'jhumel' )      => 'now',
+	__( 'Shingles in the yard after a storm', 'jhumel' ) => 'soon',
+	__( 'Shingle edges that curl or crack', 'jhumel' )   => 'soon',
+	__( 'Dark grit collecting in the gutters', 'jhumel' ) => 'soon',
+);
+$jhumel_advice     = array(
+	'none' => array( __( 'Nothing on the list?', 'jhumel' ), __( 'If something still worries you, book a look anyway. The inspection is free.', 'jhumel' ) ),
+	'soon' => array( __( 'Worth a look soon', 'jhumel' ), __( 'It may not be leaking yet. Small problems are cheaper to fix early, and the inspection is free.', 'jhumel' ) ),
+	'now'  => array( __( 'Call us today', 'jhumel' ), __( 'Water may already be getting in. Put a bucket under any drip, and please stay off the roof.', 'jhumel' ) ),
 );
 $jhumel_steps      = array(
 	__( 'We look', 'jhumel' )                 => __( 'We go up, check the roof, and show you photos of what we found.', 'jhumel' ),
@@ -42,8 +48,8 @@ $jhumel_faq        = array(
 <header class="top">
 	<a class="logo" href="#home"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" d="M2 20 20 5l18 15"/><path fill="none" stroke="#d9642b" stroke-width="5" d="M9 28l11-9 11 9"/></svg><span>Tallpine <small>Roofing</small></span></a>
 	<nav aria-label="<?php esc_attr_e( 'Main', 'jhumel' ); ?>">
+		<a href="#signs"><?php esc_html_e( 'Check your roof', 'jhumel' ); ?></a>
 		<a href="#services"><?php esc_html_e( 'Services', 'jhumel' ); ?></a>
-		<a href="#signs"><?php esc_html_e( 'Warning signs', 'jhumel' ); ?></a>
 		<a href="#how"><?php esc_html_e( 'How it works', 'jhumel' ); ?></a>
 		<a href="#faq"><?php esc_html_e( 'Questions', 'jhumel' ); ?></a>
 	</nav>
@@ -54,13 +60,38 @@ $jhumel_faq        = array(
 	<section class="hero">
 		<div class="hero__text">
 			<h1><?php esc_html_e( 'Leaking roof? Let’s get it fixed.', 'jhumel' ); ?></h1>
-			<p><?php esc_html_e( 'Roof repairs and new roofs for homes in Your City. The inspection is free, and so is the quote.', 'jhumel' ); ?></p>
+			<p><?php esc_html_e( 'Roof repairs and new roofs for homes in Fernwick and nearby. The inspection is free, and so is the quote.', 'jhumel' ); ?></p>
 			<div class="hero__buttons">
 				<a class="btn" href="#quote"><?php esc_html_e( 'Book a free inspection', 'jhumel' ); ?></a>
 				<a class="btn btn--outline" href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
 			</div>
 		</div>
 		<div class="hero__photo"><?php jhumel_print_sample_photo( 'roofing-nailing', __( 'A roofer kneeling on a brick home’s roof, nailing down the edge of a new layer.', 'jhumel' ), array( 1600, 893 ), 800, '(min-width: 64rem) 60vw, 100vw', true ); ?></div>
+	</section>
+
+	<section id="signs" class="signs">
+		<div>
+			<h2><?php esc_html_e( 'What have you noticed?', 'jhumel' ); ?></h2>
+			<form class="check" data-roof-check>
+				<fieldset>
+					<legend><?php esc_html_e( 'Tick what you see, and we’ll tell you how soon to call.', 'jhumel' ); ?></legend>
+					<?php foreach ( $jhumel_signs as $jhumel_sign => $jhumel_urgency ) : ?>
+						<label><input type="checkbox" name="sign" value="<?php echo esc_attr( $jhumel_urgency ); ?>"> <span><?php echo esc_html( $jhumel_sign ); ?></span></label>
+					<?php endforeach; ?>
+				</fieldset>
+			</form>
+			<div class="check__advice" data-role="advice">
+				<div role="status">
+					<?php foreach ( $jhumel_advice as $jhumel_urgency => $jhumel_words ) : ?>
+						<div data-advice="<?php echo esc_attr( $jhumel_urgency ); ?>"<?php echo 'none' === $jhumel_urgency ? '' : ' hidden'; ?>>
+							<h3><?php echo esc_html( $jhumel_words[0] ); ?></h3>
+							<p><?php echo esc_html( $jhumel_words[1] ); ?></p>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<a class="btn" href="#quote"><?php esc_html_e( 'Book a free inspection', 'jhumel' ); ?></a>
+			</div>
+		</div>
 	</section>
 
 	<section id="services" class="services">
@@ -82,19 +113,7 @@ $jhumel_faq        = array(
 				<div><dt><?php echo esc_html( $jhumel_name ); ?></dt><dd><?php echo esc_html( $jhumel_text ); ?></dd></div>
 			<?php endforeach; ?>
 		</dl>
-	</section>
-
-	<section id="signs" class="signs">
-		<div>
-			<h2><?php esc_html_e( 'Five signs your roof needs a look', 'jhumel' ); ?></h2>
-			<ul>
-				<?php foreach ( $jhumel_signs as $jhumel_sign ) : ?>
-					<li><?php echo esc_html( $jhumel_sign ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-			<p><?php esc_html_e( 'Seen one of these? Small leaks are cheaper to fix early.', 'jhumel' ); ?></p>
-			<a class="btn" href="#quote"><?php esc_html_e( 'Book a free inspection', 'jhumel' ); ?></a>
-		</div>
+		<?php jhumel_print_sample_note( __( 'your real reviews, license number, and insurance go here.', 'jhumel' ) ); ?>
 	</section>
 
 	<section id="how" class="how">
@@ -106,18 +125,14 @@ $jhumel_faq        = array(
 		</ol>
 	</section>
 
-	<section id="reviews" class="reviews reviews--two">
-		<p><?php esc_html_e( 'Your customer reviews go here', 'jhumel' ); ?></p>
-		<p><?php esc_html_e( 'Your license and insurance details go here', 'jhumel' ); ?></p>
-	</section>
-
 	<section id="area" class="area">
-		<h2><?php esc_html_e( 'Roofing in Your City and nearby', 'jhumel' ); ?></h2>
+		<h2><?php esc_html_e( 'Roofing in Fernwick and nearby', 'jhumel' ); ?></h2>
 		<div>
 			<ul>
-				<li><?php esc_html_e( 'Your City', 'jhumel' ); ?></li>
-				<li><?php esc_html_e( 'The next town over', 'jhumel' ); ?></li>
-				<li><?php esc_html_e( 'The towns you drive to', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Fernwick', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Alder Mill', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Pine Hollow', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Stonebrook', 'jhumel' ); ?></li>
 			</ul>
 			<p><?php esc_html_e( 'Not sure if we reach you?', 'jhumel' ); ?> <a href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a></p>
 		</div>
@@ -135,6 +150,7 @@ $jhumel_faq        = array(
 	<?php
 	jhumel_print_sample_quote_form(
 		array(
+			'title'     => __( 'Book a free inspection', 'jhumel' ),
 			'intro'     => __( 'Three quick questions, and then we call you to set a time for your free inspection.', 'jhumel' ),
 			'questions' => array(
 				__( 'What’s going on with your roof?', 'jhumel' ) => array( __( 'It’s leaking', 'jhumel' ), __( 'Storm damage', 'jhumel' ), __( 'It’s old, I want a new one', 'jhumel' ), __( 'I need an inspection', 'jhumel' ) ),
@@ -149,8 +165,8 @@ $jhumel_faq        = array(
 </main>
 
 <footer class="bottom">
-	<p><strong>Tallpine Roofing</strong> <?php esc_html_e( 'Your City', 'jhumel' ); ?></p>
-	<p><?php esc_html_e( 'A made-up company on a sample site by Jhumel Builds. Photos: Patsy Lynch for FEMA, and rawpixel. Public domain, no endorsement implied.', 'jhumel' ); ?></p>
+	<p><strong>Tallpine Roofing</strong> <?php esc_html_e( 'Serving Fernwick and nearby towns', 'jhumel' ); ?></p>
+	<p><?php esc_html_e( 'A sample site by Jhumel Builds. The company and its towns are made up. Photos: Patsy Lynch for FEMA, and rawpixel. Public domain, no endorsement implied.', 'jhumel' ); ?></p>
 </footer>
-<a class="call-bar" href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
+<?php jhumel_print_sample_call_bar(); ?>
 <!-- /wp:html -->
