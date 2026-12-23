@@ -1,5 +1,6 @@
 /**
- * Quote form and project brief: live price estimate (quote form only), steps (brief only), validation, and sending.
+ * Quote form, project brief, and free plan request: live price estimate (quote form only), steps (brief only),
+ * validation, and sending.
  *
  * The estimate here is display only. The server recalculates it with PriceEstimator.
  */
@@ -40,6 +41,7 @@
 	function initializeQuoteForm( form ) {
 		const config = JSON.parse( form.dataset.config );
 		const isBrief = config.formType === 'brief';
+		const isPlan = config.formType === 'plan';
 		const wrapper = form.closest( '.quote-form-wrapper' );
 		const estimateOutput = form.querySelector( '[data-role="estimate"]' );
 		const statusOutput = form.querySelector( '[data-role="status"]' );
@@ -123,7 +125,7 @@
 		}
 
 		function clearErrors() {
-			[ 'services', 'full_name', 'email', 'message' ].forEach( clearFieldError );
+			[ 'services', 'full_name', 'company', 'email', 'message' ].forEach( clearFieldError );
 			statusOutput.hidden = true;
 			statusOutput.textContent = '';
 		}
@@ -179,11 +181,15 @@
 		function validate() {
 			const errors = {};
 
-			if ( selectedServiceKeys().length === 0 ) {
+			// The free plan request has no service list; the server fills it in.
+			if ( ! isPlan && selectedServiceKeys().length === 0 ) {
 				errors.services = isBrief ? config.messages.needsRequired : config.messages.servicesRequired;
 			}
 			if ( fieldValue( 'full_name' ) === '' ) {
 				errors.full_name = config.messages.nameRequired;
+			}
+			if ( isPlan && fieldValue( 'company' ) === '' ) {
+				errors.company = config.messages.companyRequired;
 			}
 			if ( ! EMAIL_PATTERN.test( fieldValue( 'email' ) ) ) {
 				errors.email = config.messages.emailInvalid;

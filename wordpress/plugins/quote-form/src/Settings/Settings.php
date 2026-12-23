@@ -34,7 +34,7 @@ final class Settings {
 				array(
 					'key'   => 'lead_system',
 					'label' => 'Full lead-to-CRM system',
-					'price' => 2000,
+					'price' => 2500,
 				),
 				array(
 					'key'   => 'supabase_app',

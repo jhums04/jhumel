@@ -25,7 +25,7 @@ $field_id = static fn( string $field ): string => $form['id'] . '-' . $field;
 						<span class="quote-form__option-label"><?php echo esc_html( $service['label'] ); ?></span>
 						<span class="quote-form__option-price">
 							<?php
-							/* translators: %s: starting price of a service, such as 2,000. */
+							/* translators: %s: starting price of a service, such as 2,500. */
 							echo esc_html( sprintf( __( 'from $%s', 'quote-form' ), number_format_i18n( $service['price'] ) ) );
 							?>
 						</span>
