@@ -1,18 +1,19 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","anchor":"content","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<main id="content" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)">
-	<!-- wp:group {"align":"wide","layout":{"type":"constrained","justifyContent":"left"}} -->
-	<div class="wp-block-group alignwide">
-		<!-- wp:heading {"level":1} -->
-		<h1 class="wp-block-heading">This page doesn't exist</h1>
-		<!-- /wp:heading -->
-
-		<!-- wp:paragraph {"fontSize":"medium"} -->
-		<p class="has-medium-font-size">It may have moved, or the link has a typo. <a href="/">Go to the homepage</a>.</p>
-		<!-- /wp:paragraph -->
-	</div>
-	<!-- /wp:group -->
+<!-- wp:group {"tagName":"main","anchor":"content","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main id="content" class="wp-block-group">
+	<!-- wp:html -->
+	<div class="section"><div class="wrap">
+		<h1>This page doesn’t exist</h1>
+		<p class="section__intro">It may have moved, or the link has a typo. One of these may be what you were looking for.</p>
+		<ul class="link-list">
+			<li><a class="link" href="/local-business/">Websites for local businesses</a></li>
+			<li><a class="link" href="/local-business/#sample">Sample sites</a></li>
+			<li><a class="link" href="/automation/">Automation for small businesses</a></li>
+			<li><a class="link" href="/">Homepage</a></li>
+		</ul>
+	</div></div>
+	<!-- /wp:html -->
 </main>
 <!-- /wp:group -->
 
