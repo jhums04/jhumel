@@ -36,6 +36,7 @@ $jhumel_faq      = array(
 <header class="top">
 	<a class="logo" href="#home"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M7 20c3-3 6-3 9 0s6 3 9 0M7 13c3-3 6-3 9 0s6 3 9 0"/></svg><span>Brightstone <small><?php esc_html_e( 'Pressure Washing', 'jhumel' ); ?></small></span></a>
 	<nav aria-label="<?php esc_attr_e( 'Main', 'jhumel' ); ?>">
+		<a href="#results"><?php esc_html_e( 'Before and after', 'jhumel' ); ?></a>
 		<a href="#surfaces"><?php esc_html_e( 'What we wash', 'jhumel' ); ?></a>
 		<a href="#ready"><?php esc_html_e( 'Before we arrive', 'jhumel' ); ?></a>
 		<a href="#faq"><?php esc_html_e( 'Questions', 'jhumel' ); ?></a>
@@ -48,7 +49,7 @@ $jhumel_faq      = array(
 		<div class="hero__text">
 			<h1><?php esc_html_e( 'Get the clean concrete back.', 'jhumel' ); ?></h1>
 			<div>
-				<p><?php esc_html_e( 'Pressure washing for driveways, houses, and shops in Your City.', 'jhumel' ); ?></p>
+				<p><?php esc_html_e( 'Pressure washing for driveways, houses, and shops around Sandry Point.', 'jhumel' ); ?></p>
 				<div class="hero__buttons">
 					<a class="btn" href="#quote"><?php esc_html_e( 'Get a free quote', 'jhumel' ); ?></a>
 					<a class="btn btn--light" href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
@@ -56,6 +57,20 @@ $jhumel_faq      = array(
 			</div>
 		</div>
 		<div class="hero__photo"><?php jhumel_print_sample_photo( 'washing-concrete', __( 'A round surface cleaner lifting brown dirt off a concrete path, with clean wet concrete behind it.', 'jhumel' ), array( 1600, 880 ), 800, '100vw', true ); ?></div>
+	</section>
+
+	<section id="results" class="results">
+		<h2><?php esc_html_e( 'Drag to wash this driveway', 'jhumel' ); ?></h2>
+		<div class="compare" data-compare>
+			<?php jhumel_print_sample_photo( 'driveway-after', __( 'The same driveway after washing: pale, even concrete.', 'jhumel' ), array( 1200, 750 ), 700, '(min-width: 48rem) 90vw, 100vw' ); ?>
+			<div class="compare__before"><?php jhumel_print_sample_photo( 'driveway-before', __( 'A driveway with black buildup, tire marks, an oil stain, and moss in the joints.', 'jhumel' ), array( 1200, 750 ), 700, '(min-width: 48rem) 90vw, 100vw' ); ?></div>
+			<span class="compare__label" aria-hidden="true"><?php esc_html_e( 'Before', 'jhumel' ); ?></span>
+			<span class="compare__label compare__label--after" aria-hidden="true"><?php esc_html_e( 'After', 'jhumel' ); ?></span>
+			<span class="compare__handle" aria-hidden="true"></span>
+			<?php /* translators: %s: how much of the driveway is washed, from 0 to 100. */ ?>
+			<input type="range" min="0" max="100" value="45" step="1" aria-label="<?php esc_attr_e( 'How much of the driveway is washed', 'jhumel' ); ?>" data-template="<?php esc_attr_e( '%s percent washed', 'jhumel' ); ?>" data-needs-script>
+		</div>
+		<?php jhumel_print_sample_note( __( 'this drawing becomes a before and after photo of your own work, beside your real reviews.', 'jhumel' ) ); ?>
 	</section>
 
 	<section id="surfaces" class="surfaces">
@@ -70,6 +85,22 @@ $jhumel_faq      = array(
 			</tbody>
 		</table>
 	</section>
+
+	<?php
+	jhumel_print_sample_quote_form(
+		array(
+			'title'     => __( 'Get a free quote', 'jhumel' ),
+			'intro'     => __( 'Three quick questions, and then we call you with a price.', 'jhumel' ),
+			'questions' => array(
+				__( 'What needs washing?', 'jhumel' ) => array( __( 'Driveway', 'jhumel' ), __( 'House siding', 'jhumel' ), __( 'Deck or fence', 'jhumel' ), __( 'Shop or parking lot', 'jhumel' ) ),
+				__( 'How big is it?', 'jhumel' )      => array( __( 'Small', 'jhumel' ), __( 'Medium', 'jhumel' ), __( 'Large', 'jhumel' ), __( 'Not sure', 'jhumel' ) ),
+			),
+			'from'      => __( 'Brightstone website', 'jhumel' ),
+			/* translators: 1: customer's name, 2: what needs washing, 3: its size. */
+			'summary'   => __( '%1$s. %2$s, size: %3$s.', 'jhumel' ),
+		)
+	);
+	?>
 
 	<section id="work" class="photos">
 		<h2><?php esc_html_e( 'Homes, shops, and everything outside them', 'jhumel' ); ?></h2>
@@ -89,8 +120,17 @@ $jhumel_faq      = array(
 		</dl>
 	</section>
 
-	<section id="reviews" class="reviews">
-		<p><?php esc_html_e( 'Your customer reviews and your own before and after photos go here', 'jhumel' ); ?></p>
+	<section id="area" class="area">
+		<h2><?php esc_html_e( 'Sandry Point and the coast around it', 'jhumel' ); ?></h2>
+		<div>
+			<ul>
+				<li><?php esc_html_e( 'Sandry Point', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Coral Flats', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Port Ellery', 'jhumel' ); ?></li>
+				<li><?php esc_html_e( 'Gulfmere', 'jhumel' ); ?></li>
+			</ul>
+			<p><?php esc_html_e( 'Not sure if we reach you?', 'jhumel' ); ?> <a href="tel:+15555550100"><?php esc_html_e( 'Call and ask', 'jhumel' ); ?></a></p>
+		</div>
 	</section>
 
 	<section id="faq" class="faq">
@@ -101,26 +141,11 @@ $jhumel_faq      = array(
 			<?php endforeach; ?>
 		</div>
 	</section>
-
-	<?php
-	jhumel_print_sample_quote_form(
-		array(
-			'intro'     => __( 'Three quick questions, and then we call you with a price.', 'jhumel' ),
-			'questions' => array(
-				__( 'What needs washing?', 'jhumel' ) => array( __( 'Driveway', 'jhumel' ), __( 'House siding', 'jhumel' ), __( 'Deck or fence', 'jhumel' ), __( 'Shop or parking lot', 'jhumel' ) ),
-				__( 'How big is it?', 'jhumel' )      => array( __( 'Small', 'jhumel' ), __( 'Medium', 'jhumel' ), __( 'Large', 'jhumel' ), __( 'Not sure', 'jhumel' ) ),
-			),
-			'from'      => __( 'Brightstone website', 'jhumel' ),
-			/* translators: 1: customer's name, 2: what needs washing, 3: its size. */
-			'summary'   => __( '%1$s. %2$s, size: %3$s.', 'jhumel' ),
-		)
-	);
-	?>
 </main>
 
 <footer class="bottom">
-	<p><strong>Brightstone Pressure Washing</strong> <?php esc_html_e( 'Serving Your City and nearby towns', 'jhumel' ); ?></p>
-	<p><?php esc_html_e( 'A made-up company on a sample site by Jhumel Builds. Public domain photos: U.S. Space Force, U.S. Army, and DVIDS. Their use does not imply endorsement by the Department of Defense.', 'jhumel' ); ?></p>
+	<p><strong>Brightstone Pressure Washing</strong> <?php esc_html_e( 'Serving Sandry Point and nearby towns', 'jhumel' ); ?></p>
+	<p><?php esc_html_e( 'A sample site by Jhumel Builds. The company and its towns are made up. Public domain photos: U.S. Space Force, U.S. Army, and DVIDS. Their use does not imply endorsement by the Department of Defense.', 'jhumel' ); ?></p>
 </footer>
-<a class="call-bar" href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
+<?php jhumel_print_sample_call_bar(); ?>
 <!-- /wp:html -->
