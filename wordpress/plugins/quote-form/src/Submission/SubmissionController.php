@@ -113,8 +113,9 @@ final class SubmissionController {
 				'services'          => $values['services'],
 				'timeline'          => $values['timeline'],
 				'message'           => $values['message'],
-				// The brief has no price list: scope and price are agreed on the call.
-				'estimated_price'   => $values['is_brief'] ? null : $estimator->estimate( $values['services'], $values['timeline'] ),
+				// Only the quote form has a price list; for the others, price is agreed on the call.
+				'estimated_price'   => $values['has_price'] ? $estimator->estimate( $values['services'], $values['timeline'] ) : null,
+				'source'            => $values['source'],
 				'submitted_at'      => gmdate( 'c' ),
 			)
 		);

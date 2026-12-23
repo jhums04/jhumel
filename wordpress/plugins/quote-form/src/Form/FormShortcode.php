@@ -53,7 +53,8 @@ final class FormShortcode {
 
 	/**
 	 * Renders [quote_form organization="demo" require_message="yes" success_message="..."], or the project brief
-	 * with type="brief": what they need, a timeline, and a description, with no price calculator.
+	 * with type="brief": what they need, a timeline, and a description, with no price calculator. type="plan" renders
+	 * the short free plan request for local businesses.
 	 *
 	 * @param array<string, string>|string $attributes Shortcode attributes; WordPress passes '' when there are none.
 	 */
@@ -83,9 +84,20 @@ final class FormShortcode {
 		wp_enqueue_script( self::ASSET_HANDLE );
 
 		$is_brief = ProjectBrief::FORM_TYPE === $attributes['type'];
+		$is_plan  = FreePlan::FORM_TYPE === $attributes['type'];
+		$form_id  = 'quote-form-';
+		$template = 'form.php';
+
+		if ( $is_brief ) {
+			$form_id  = 'project-brief-';
+			$template = 'brief.php';
+		} elseif ( $is_plan ) {
+			$form_id  = 'free-plan-';
+			$template = 'plan.php';
+		}
 
 		$form = array(
-			'id'                  => ( $is_brief ? 'project-brief-' : 'quote-form-' ) . $organization,
+			'id'                  => $form_id . $organization,
 			'organization'        => $organization,
 			'nonce'               => wp_create_nonce( 'quote_form_submit_' . $organization ),
 			'services'            => $settings['services'],
@@ -102,7 +114,7 @@ final class FormShortcode {
 				'turnstileScript'     => self::TURNSTILE_SCRIPT,
 				'prices'              => array_column( $settings['services'], 'price', 'key' ),
 				'timelinePercentages' => PriceEstimator::TIMELINE_PERCENTAGES,
-				'formType'            => $is_brief ? ProjectBrief::FORM_TYPE : 'quote',
+				'formType'            => $is_brief || $is_plan ? $attributes['type'] : 'quote',
 				'messages'            => $this->script_messages(),
 			),
 		);
@@ -110,11 +122,14 @@ final class FormShortcode {
 		if ( $is_brief ) {
 			$form['services']  = ProjectBrief::services();
 			$form['timelines'] = ProjectBrief::timelines();
+		}
+
+		if ( $is_brief || $is_plan ) {
 			unset( $form['config']['prices'], $form['config']['timelinePercentages'] );
 		}
 
 		ob_start();
-		require dirname( $this->plugin_file ) . '/templates/' . ( $is_brief ? 'brief.php' : 'form.php' );
+		require dirname( $this->plugin_file ) . '/templates/' . $template;
 		return (string) ob_get_clean();
 	}
 
@@ -140,13 +155,14 @@ final class FormShortcode {
 	 */
 	private function script_messages(): array {
 		return array(
-			/* translators: %s: formatted price, such as $2,400. */
+			/* translators: %s: formatted price, such as $2,900. */
 			'estimate'         => __( 'Starting at %s', 'quote-form' ),
 			'estimateEmpty'    => __( 'Select a service to see a starting price.', 'quote-form' ),
 			'servicesRequired' => __( 'Choose at least one service.', 'quote-form' ),
 			'needsRequired'    => __( 'Choose at least one thing you need help with.', 'quote-form' ),
 			'briefRequired'    => __( 'Tell me a little about the project.', 'quote-form' ),
 			'nameRequired'     => __( 'Enter your name.', 'quote-form' ),
+			'companyRequired'  => __( 'Enter your business name.', 'quote-form' ),
 			'emailInvalid'     => __( 'Enter an email address like name@example.com.', 'quote-form' ),
 			'messageRequired'  => __( 'Tell me a little about what you need.', 'quote-form' ),
 			'turnstilePending' => __( 'The spam check is still running. Wait a moment, then send again.', 'quote-form' ),

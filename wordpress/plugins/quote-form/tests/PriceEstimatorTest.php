@@ -23,7 +23,7 @@ final class PriceEstimatorTest extends TestCase {
 		return new PriceEstimator(
 			array(
 				'automation'  => 400,
-				'lead_system' => 2000,
+				'lead_system' => 2500,
 				'rescue'      => 300,
 				'odd_price'   => 301,
 				'free_call'   => 0,
@@ -32,17 +32,17 @@ final class PriceEstimatorTest extends TestCase {
 	}
 
 	/**
-	 * The example from the webhook contract: lead_system + automation = 2400.
+	 * The example from the webhook contract: lead_system + automation = 2900.
 	 */
 	public function test_sums_base_prices_on_a_standard_timeline(): void {
-		$this->assertSame( 2400.0, $this->make_estimator()->estimate( array( 'lead_system', 'automation' ), 'standard' ) );
+		$this->assertSame( 2900.0, $this->make_estimator()->estimate( array( 'lead_system', 'automation' ), 'standard' ) );
 	}
 
 	/**
 	 * Rush adds 25 percent.
 	 */
 	public function test_applies_25_percent_for_rush(): void {
-		$this->assertSame( 2500.0, $this->make_estimator()->estimate( array( 'lead_system' ), 'rush' ) );
+		$this->assertSame( 3125.0, $this->make_estimator()->estimate( array( 'lead_system' ), 'rush' ) );
 	}
 
 	/**
@@ -63,7 +63,7 @@ final class PriceEstimatorTest extends TestCase {
 	 * A tampered request cannot double the price by repeating a service.
 	 */
 	public function test_counts_a_repeated_service_once(): void {
-		$this->assertSame( 2000.0, $this->make_estimator()->estimate( array( 'lead_system', 'lead_system' ), 'standard' ) );
+		$this->assertSame( 2500.0, $this->make_estimator()->estimate( array( 'lead_system', 'lead_system' ), 'standard' ) );
 	}
 
 	/**

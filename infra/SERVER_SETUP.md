@@ -101,7 +101,11 @@ Then finish in the browser:
 1. `https://n8n.bongancisojhumel.com`: create the n8n owner account straight away.
 2. `https://bongancisojhumel.com/wp-admin/install.php`: install WordPress, then activate the Jhumel theme and the
    Quote Form plugin, and fill in the plugin settings (webhook URL, the same webhook secret, real Turnstile keys).
-3. Settings > Reading: untick "Discourage search engines". Appearance > Editor > Site Identity: add a site icon.
+3. On the server, create the site's pages (safe to run again after a deploy that adds pages):
+   `docker compose -f infra/docker-compose.prod.yml --env-file infra/.env.prod exec -T wordpress php < wordpress/create-pages.php`
+4. Settings > Reading: untick "Discourage search engines". Appearance > Editor > Site Identity: add a site icon.
+5. Google Search Console: put its HTML tag code in `GOOGLE_SITE_VERIFICATION` in `infra/.env.prod`, redeploy, verify,
+   then submit `/wp-sitemap.xml`.
 
 ## 8. Scheduled jobs
 

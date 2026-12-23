@@ -27,7 +27,7 @@ final class ProjectBrief {
 			'integrations'    => __( 'Integrations', 'quote-form' ),
 			'websites'        => __( 'Websites and web apps', 'quote-form' ),
 			'dashboards'      => __( 'Dashboards and reporting', 'quote-form' ),
-			'solution_design' => __( 'Solution design', 'quote-form' ),
+			'solution_design' => __( 'Planning and design', 'quote-form' ),
 			'other'           => __( 'Something else', 'quote-form' ),
 		);
 	}

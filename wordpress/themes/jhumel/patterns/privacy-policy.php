@@ -19,7 +19,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"textColor":"gray-600"} -->
-	<p class="has-gray-600-color has-text-color">Last updated 23 November 2026. Plain language, no legalese.</p>
+	<p class="has-gray-600-color has-text-color">Last updated 23 December 2026. Plain language, no legalese.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
@@ -27,7 +27,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>This site belongs to Jhumel Bonganciso, a software engineer based in Cavite, Philippines. If you have a question about your data, email <a href="mailto:jbonganciso04@gmail.com">jbonganciso04@gmail.com</a>.</p>
+	<p>This site belongs to Jhumel Builds, the freelance business of Jhumel, a software engineer in the Philippines. If you have a question about your data, email <?php jhumel_print_email_link(); ?>.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
@@ -35,7 +35,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>When you send either form, I receive what you type: your name, email, and, if you fill them in, your phone number, company, and message. I also receive the services and timeline you picked and the price estimate the form showed you.</p>
+	<p>When you send a form, I receive what you type: your name, email, and, if you fill them in, your phone number, company, and message. I also receive the services and timeline you picked and the price estimate the form showed you.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph -->

@@ -1,0 +1,216 @@
+/*
+ * Clearline Window Co., a sample client site: navy and yellow, round shapes, and a sunlit room behind the words.
+ * Shared parts are in sample.css.
+ */
+
+@font-face {
+	font-family: Lexend;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/lexend.woff2") format("woff2");
+}
+
+:root {
+	--ink: #06324f;
+	--text: #2c4a5c;
+	--link: #0b73b0;
+	--tint: #e6f5fd;
+	--line: #bcdbea;
+	--field: #7ba5ba;
+	--accent: #ffcf33;
+	--accent-hover: #ffdc66;
+	--on-accent: #06324f;
+	--wallpaper: linear-gradient(170deg, #3aa9e4, #0d5f95 60%, #06324f);
+	--font: Lexend, "Trebuchet MS", sans-serif;
+	--radius: 14px;
+	--radius-large: 20px;
+	--radius-button: 999px;
+}
+
+/* A white card stands on the lower edge of the photo. */
+
+.hero {
+	padding-inline: 0.5rem;
+}
+
+.hero__photo img {
+	display: block;
+	width: 100%;
+	height: 17rem;
+	border-radius: var(--radius-large);
+	object-fit: cover;
+	object-position: 78% 50%;
+}
+
+.hero__text {
+	position: relative;
+	margin: -3.5rem 0.5rem 0;
+	padding: 1.5rem 1.25rem 0;
+	border-radius: var(--radius-large);
+	background: #fff;
+}
+
+.hero h1 {
+	font-size: clamp(2.5rem, 5vw, 4.5rem);
+	font-weight: 620;
+	letter-spacing: -0.045em;
+	line-height: 1;
+}
+
+.hero p {
+	margin-top: 0.875rem;
+	font-size: 1.1875rem;
+	line-height: 1.45;
+}
+
+.hero__buttons {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+}
+
+.services,
+.price {
+	display: grid;
+	gap: 2rem;
+}
+
+.services__photo img,
+.price__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-large);
+}
+
+.services dl {
+	margin-top: 1rem;
+}
+
+.services dl div {
+	padding-block: 1.125rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.services dt {
+	color: var(--ink);
+	font-size: 1.25rem;
+	font-weight: 560;
+	letter-spacing: -0.02em;
+}
+
+.services dd {
+	margin-top: 0.25rem;
+}
+
+.price ul {
+	padding-left: 1.25rem;
+	margin: 1.25rem 0;
+}
+
+.price li {
+	padding: 0.375rem 0 0.375rem 0.25rem;
+	color: var(--ink);
+	font-size: 1.125rem;
+	font-weight: 450;
+}
+
+.price li::marker {
+	color: var(--link);
+}
+
+.how ol {
+	display: grid;
+	gap: 1.75rem;
+	margin-top: 2rem;
+	list-style: none;
+	counter-reset: how;
+}
+
+.how li {
+	counter-increment: how;
+}
+
+.how li::before {
+	content: counter(how);
+	color: var(--link);
+	font-size: 2.5rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.how p {
+	margin-top: 0.25rem;
+}
+
+.area h2 {
+	max-width: 22ch;
+}
+
+.area p {
+	margin-top: 1rem;
+	font-size: 1.125rem;
+}
+
+.area a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	font-weight: 600;
+}
+
+.faq details {
+	border-top-width: 1px;
+}
+
+@media (min-width: 48rem) {
+	.hero {
+		position: relative;
+		padding-inline: 1.25rem;
+	}
+
+	.hero__photo img {
+		height: min(41rem, 80vh);
+		min-height: 34rem;
+		object-position: 50% 60%;
+	}
+
+	.hero__text {
+		position: absolute;
+		bottom: 1.25rem;
+		left: 2.5rem;
+		width: min(33rem, 62%);
+		margin: 0;
+		padding: 2.25rem;
+	}
+
+	.hero__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		margin-top: 1.75rem;
+	}
+
+	.how ol {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2.5rem;
+	}
+}
+
+@media (min-width: 64rem) {
+	.services,
+	.price {
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: center;
+	}
+
+	.services__photo,
+	.services__photo img {
+		height: 100%;
+	}
+
+	.services__photo img {
+		object-fit: cover;
+		object-position: 35% 50%;
+	}
+}

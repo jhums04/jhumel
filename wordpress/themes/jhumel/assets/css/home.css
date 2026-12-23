@@ -1,0 +1,643 @@
+/* The homepage. */
+
+/* The two paths: who the visitor is decides where they go. */
+.paths {
+	margin-top: 1.25rem;
+	border-top: 1px solid #a89880;
+}
+
+.paths a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 3.625rem;
+	border-bottom: 1px solid #a89880;
+	color: var(--ink);
+	font-size: 1.1875rem;
+	font-weight: 640;
+	text-decoration: none;
+}
+
+@media (min-width: 60rem) {
+	.paths {
+		max-width: 27rem;
+		margin-top: 2.5rem;
+	}
+
+	.paths a {
+		min-height: 4.5rem;
+		font-size: 1.3125rem;
+	}
+}
+
+.paths a:hover {
+	color: var(--accent);
+}
+
+/* The example request: the answers are printed, not typed, so it never looks like the real form. */
+.stage__card dl {
+	display: grid;
+	grid-template-columns: 1fr 1.5fr 1.2fr;
+	gap: 0.5rem;
+	margin: 0.75rem 0 0;
+}
+
+.stage__card dl div {
+	padding: 0.5rem 0.625rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+.stage__card dt {
+	color: var(--soft);
+	font-size: 0.8125rem;
+}
+
+.stage__card dd {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.stage__card .button {
+	width: 100%;
+	margin-top: 0.875rem;
+}
+
+@media (min-width: 60rem) {
+	.stage__card dl {
+		grid-template-columns: 1fr;
+	}
+
+	.stage__card dl div {
+		padding: 0.5rem 0.75rem;
+	}
+
+	.stage__card dd {
+		font-size: 1rem;
+	}
+}
+
+/* Prices */
+
+.automation-price {
+	display: grid;
+	gap: 0.375rem;
+	justify-items: start;
+	margin-top: 3rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--line);
+}
+
+@media (min-width: 60rem) {
+	.automation-price {
+		grid-template-columns: 1fr 1.4fr auto;
+		gap: 2.5rem;
+		align-items: center;
+	}
+}
+
+/* Work */
+
+.work {
+	padding-bottom: 0;
+}
+
+.work__heading {
+	display: grid;
+	gap: 0.75rem;
+	margin-bottom: 2.25rem;
+}
+
+.project__title {
+	font-size: clamp(1.9375rem, 3.4vw, 2.625rem);
+}
+
+.project__benefit {
+	margin-top: 0.625rem;
+	font-size: clamp(1.25rem, 2vw, 1.4375rem);
+	line-height: 1.4;
+}
+
+.project__note {
+	margin-top: 0.875rem;
+	color: var(--soft);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.project .actions {
+	margin-top: 1.25rem;
+}
+
+/* The sample site: its picture on the left, with the phone standing in front of it. */
+
+.sample-site {
+	display: grid;
+	gap: 1.75rem;
+}
+
+.sample-site__screens {
+	position: relative;
+	padding-bottom: 3rem;
+}
+
+.sample-site__screens .frame {
+	width: 88%;
+}
+
+.sample-site__screens .phone {
+	--phone-width: 7.5rem;
+
+	position: absolute;
+	right: 0;
+	bottom: 0;
+}
+
+.sample-site + .project {
+	margin-top: 5rem;
+}
+
+.lead-engine__details {
+	display: grid;
+	gap: 0.25rem;
+	margin-top: 2rem;
+}
+
+.lead-engine {
+	margin-top: 2rem;
+}
+
+@media (max-width: 47.99rem) {
+	/* The big screenshot runs off the right edge, so its text stays readable. */
+	.lead-engine .frame {
+		width: 38.75rem;
+	}
+
+	.lead-engine {
+		overflow-x: clip;
+		padding-block-end: 0.25rem;
+	}
+}
+
+.serviceops {
+	position: relative;
+	overflow: hidden;
+	margin-top: 4.5rem;
+	padding-block: 3.5rem 4rem;
+}
+
+.serviceops__screens {
+	position: relative;
+	height: 27.5rem;
+	margin-bottom: 1.25rem;
+}
+
+.serviceops__screens .frame {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 32.5rem;
+}
+
+.serviceops__screens .phone {
+	--phone-width: 11rem;
+
+	position: absolute;
+	top: 1.75rem;
+	right: 0;
+}
+
+.serviceops .project__note {
+	color: var(--ink);
+}
+
+.lead-engine .frame img {
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	object-position: top;
+}
+
+.automations .work__heading {
+	margin-bottom: 2rem;
+}
+
+.automations .actions {
+	margin-top: 1rem;
+}
+
+@media (min-width: 60rem) {
+	.work__heading {
+		grid-template-columns: 1fr 1fr;
+		align-items: end;
+		margin-bottom: 3.5rem;
+	}
+
+	.work__heading h2 {
+		max-width: 14ch;
+	}
+
+	.work__heading .section__intro {
+		justify-self: end;
+	}
+
+	.sample-site {
+		grid-template-columns: 7fr 5fr;
+		gap: 4rem;
+		align-items: center;
+	}
+
+	.sample-site__screens .phone {
+		--phone-width: clamp(10rem, 13vw, 11.5rem);
+	}
+
+	.sample-site + .project {
+		margin-top: 8rem;
+	}
+
+	.lead-engine__details {
+		grid-template-columns: 1fr 1.25fr auto;
+		gap: 3rem;
+		margin-top: 2.5rem;
+	}
+
+	.lead-engine__details :is(.project__benefit, .actions) {
+		margin-top: 0.25rem;
+	}
+
+	.lead-engine__details .actions {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.serviceops {
+		height: 38.75rem;
+		margin-top: 7rem;
+		padding: 0;
+	}
+
+	.serviceops > .wrap {
+		height: 100%;
+	}
+
+	.serviceops__text {
+		position: absolute;
+		top: 8.5rem;
+		left: 2.5rem;
+		width: 24rem;
+	}
+
+	.serviceops__screens {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 40rem;
+		height: 100%;
+	}
+
+	.serviceops__screens .frame {
+		top: 5.25rem;
+		left: 3.75rem;
+		width: 47.5rem;
+	}
+
+	.serviceops__screens .phone {
+		--phone-width: 14.75rem;
+
+		top: 6rem;
+		right: auto;
+		left: -1.25rem;
+	}
+}
+
+/* Problems I fix: the client's words on the left, what I do about it on the right. */
+
+.problems {
+	background: var(--pale);
+}
+
+.problem-list {
+	margin: 2.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.problem-list li {
+	display: grid;
+	gap: 0.5rem;
+	padding-block: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+.problem-list h3 {
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+	line-height: 1.18;
+}
+
+.problem-list .link {
+	justify-self: start;
+}
+
+@media (min-width: 60rem) {
+	.problem-list {
+		margin-top: 4rem;
+	}
+
+	.problem-list li {
+		grid-template-columns: 5fr 5fr 2.4fr;
+		gap: 3rem;
+		align-items: start;
+		padding-block: 1.875rem;
+	}
+
+	.problem-list .link {
+		min-height: 2rem;
+	}
+}
+
+/* How I work: the heading stays put while the steps go by. */
+
+.steps {
+	display: grid;
+	gap: 2.25rem;
+	margin: 2.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.steps li {
+	display: grid;
+	grid-template-columns: 3.25rem 1fr;
+	counter-increment: step;
+}
+
+.steps li::before {
+	content: counter(step);
+	grid-row: span 3;
+	color: var(--accent);
+	font-size: 2.75rem;
+	font-variation-settings: "FLAR" 100, "VOLM" 100;
+	font-weight: 500;
+	line-height: 0.9;
+}
+
+.steps h3 {
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+}
+
+.steps p {
+	margin-top: 0.5rem;
+}
+
+.steps .steps__result {
+	font-weight: 650;
+}
+
+@media (min-width: 60rem) {
+	.process > .wrap {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 5rem;
+		align-items: start;
+	}
+
+	.process__heading {
+		position: sticky;
+		top: 8rem;
+	}
+
+	.steps {
+		gap: 3.5rem;
+		margin-top: 0.25rem;
+	}
+
+	.steps li {
+		grid-template-columns: 5.5rem 1fr;
+	}
+
+	.steps li::before {
+		font-size: 4.5rem;
+	}
+}
+
+.process__heading .section__intro {
+	margin-top: 1rem;
+}
+
+/* Case study: one request, followed with real screenshots that take turns left and right. */
+
+.case-study__heading {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.moments {
+	display: grid;
+	gap: 3.5rem;
+	margin: 3rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.moments li {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.moments h3,
+.case-study__end h3 {
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+}
+
+.moments p,
+.case-study__end p {
+	max-width: 44ch;
+	margin-top: 0.5rem;
+}
+
+.case-study__end {
+	display: grid;
+	gap: 1.5rem;
+	margin-top: 3.5rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--line);
+}
+
+.process {
+	background: var(--pale);
+}
+
+@media (min-width: 60rem) {
+	.case-study__heading {
+		grid-template-columns: 1fr 1fr;
+		gap: 5rem;
+		align-items: end;
+	}
+
+	.moments {
+		gap: 5rem;
+		margin-top: 4rem;
+	}
+
+	.moments li {
+		grid-template-columns: 1fr 1fr;
+		gap: 5rem;
+		align-items: center;
+	}
+
+	.moments li:nth-child(even) .frame {
+		order: 1;
+	}
+
+	.case-study__end {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		margin-top: 5rem;
+	}
+}
+
+/*
+ * Lead Engine's demo panel: opened by Try it live, inside the project card. The steps and the demo login on the
+ * left follow the visitor (current step ink, done step ticked); the demo form is on the right.
+ */
+.demo-panel {
+	margin-block-start: var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--gray-200);
+	border-radius: 16px;
+	background: var(--wp--preset--color--gray-50);
+	scroll-margin-block-start: var(--wp--preset--spacing--30);
+}
+
+.demo-panel[hidden] {
+	display: none;
+}
+
+.demo-panel:focus {
+	outline: none;
+}
+
+.demo-panel__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin-block-end: var(--wp--preset--spacing--30);
+}
+
+.demo-panel__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.demo-panel__columns {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	gap: var(--wp--preset--spacing--40);
+	align-items: start;
+}
+
+.demo-panel__guide > p {
+	margin-block: var(--wp--preset--spacing--20) 0;
+}
+
+@media (max-width: 781px) {
+	.demo-panel__columns {
+		grid-template-columns: 1fr;
+		gap: var(--wp--preset--spacing--40);
+	}
+}
+
+.demo-steps {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: demo-step;
+}
+
+.demo-steps li {
+	position: relative;
+	padding-inline-start: 2.75rem;
+	color: var(--wp--preset--color--gray-600);
+	counter-increment: demo-step;
+}
+
+.demo-steps li strong {
+	color: var(--wp--preset--color--black);
+}
+
+.demo-steps li::before {
+	content: counter(demo-step);
+	position: absolute;
+	inset-inline-start: 0;
+	top: -0.125rem;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 2rem;
+	height: 2rem;
+	border: 2px solid var(--wp--preset--color--gray-200);
+	border-radius: 999px;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--gray-600);
+	font-family: var(--wp--preset--font-family--body);
+	font-weight: 600;
+	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.demo-steps li.is-current {
+	color: var(--wp--preset--color--black);
+}
+
+.demo-steps li.is-current::before {
+	border-color: var(--wp--preset--color--black);
+	background: var(--wp--preset--color--black);
+	color: var(--wp--preset--color--white);
+}
+
+.demo-steps li.is-done::before {
+	content: "✓";
+	border-color: var(--wp--preset--color--success);
+	background: var(--wp--preset--color--success-background);
+	color: var(--wp--preset--color--success);
+	font-family: inherit;
+}
+
+.demo-login {
+	display: block;
+	margin-block: 0.75rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--wp--preset--color--gray-200);
+	border-radius: 12px;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--black);
+}
+
+/* A quiet secondary action, where a second filled or outlined button would compete. */
+.text-button {
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--black);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: var(--wp--preset--color--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.text-button:hover {
+	text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.demo-steps li::before {
+		transition: none;
+	}
+}
