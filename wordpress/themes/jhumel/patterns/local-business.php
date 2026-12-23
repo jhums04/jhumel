@@ -58,6 +58,13 @@ $jhumel_pieces = array(
 	),
 );
 
+$jhumel_custom_examples = array(
+	__( 'Customers book their own time', 'jhumel' )  => __( 'They pick an open slot, and it lands on your calendar.', 'jhumel' ),
+	__( 'Customers pay online', 'jhumel' )           => __( 'Send an invoice they can pay by card from their phone.', 'jhumel' ),
+	__( 'A login for customers or staff', 'jhumel' ) => __( 'Each person sees their own jobs, files, or orders.', 'jhumel' ),
+	__( 'Something only you do', 'jhumel' )          => __( 'A price calculator, a special form, or a link to an app you already use.', 'jhumel' ),
+);
+
 $jhumel_steps = array(
 	__( 'A quick call', 'jhumel' )                 => __( 'Tell me about your business and what you want more of.', 'jhumel' ),
 	__( 'A plan and a price', 'jhumel' )           => __( 'You get both in writing before any work starts.', 'jhumel' ),
@@ -164,6 +171,24 @@ $jhumel_questions = array(
 	<div class="wrap">
 		<h2><?php esc_html_e( 'Prices', 'jhumel' ); ?></h2>
 		<?php jhumel_print_website_prices( '#free-plan' ); ?>
+	</div>
+</section>
+
+<section id="custom" class="section custom">
+	<div class="wrap">
+		<div>
+			<h2><?php esc_html_e( 'Need something custom?', 'jhumel' ); ?></h2>
+			<p class="section__intro"><?php esc_html_e( 'If the packages don’t fit, I design and build the site around your idea, for any kind of business. You get a written plan and a fixed price before any work starts.', 'jhumel' ); ?></p>
+			<div class="actions">
+				<a class="button" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
+				<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/serviceops', home_url( '/#serviceops' ) ) ); ?>"><?php esc_html_e( 'See my demo booking app', 'jhumel' ); ?></a>
+			</div>
+		</div>
+		<dl>
+			<?php foreach ( $jhumel_custom_examples as $jhumel_title => $jhumel_text ) : ?>
+				<div><dt><?php echo esc_html( $jhumel_title ); ?></dt><dd><?php echo esc_html( $jhumel_text ); ?></dd></div>
+			<?php endforeach; ?>
+		</dl>
 	</div>
 </section>
 

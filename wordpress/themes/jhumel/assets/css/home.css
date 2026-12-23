@@ -122,8 +122,13 @@
 	margin-top: 0.5rem;
 }
 
+.offers__custom {
+	margin-top: 2.5rem;
+	font-size: 1.125rem;
+}
+
 .offers__terms {
-	margin-top: 2rem;
+	margin-top: 1rem;
 	color: var(--soft);
 }
 

@@ -301,6 +301,35 @@ h2 + .section__intro {
 	margin-top: 0.375rem;
 }
 
+/* Custom work, for people the packages do not fit */
+
+.custom {
+	background: var(--pale);
+}
+
+.custom .wrap {
+	display: grid;
+	gap: 2.5rem;
+}
+
+.custom .actions {
+	margin-top: 1.75rem;
+}
+
+.custom dl > div {
+	padding-block: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.custom dt {
+	font-size: 1.25rem;
+	font-weight: 640;
+}
+
+.custom dd {
+	margin: 0.25rem 0 0;
+}
+
 /* The form */
 
 .plan > .wrap {
@@ -363,6 +392,12 @@ h2 + .section__intro {
 		grid-template-columns: repeat(4, 1fr);
 	}
 
+	.custom .wrap {
+		grid-template-columns: 5fr 6fr;
+		gap: 5rem;
+		align-items: center;
+	}
+
 	.plan > .wrap {
 		display: grid;
 		grid-template-columns: 5fr 7fr;
@@ -376,8 +411,4 @@ h2 + .section__intro {
 	.story__send {
 		transition: none;
 	}
-}
-
-.prices + .stages {
-	padding-top: 0;
 }

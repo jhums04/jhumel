@@ -41,6 +41,7 @@ $jhumel_services = array(
 				</article>
 			<?php endforeach; ?>
 		</div>
+		<p class="offers__custom"><?php esc_html_e( 'Want a website built around your own idea?', 'jhumel' ); ?> <a class="link" href="<?php echo esc_url( home_url( '/local-business/#custom' ) ); ?>"><?php esc_html_e( 'See custom websites', 'jhumel' ); ?></a></p>
 		<p class="offers__terms"><?php esc_html_e( 'You get a fixed price in writing before I start. Prices are in US dollars.', 'jhumel' ); ?></p>
 	</div>
 </section>
