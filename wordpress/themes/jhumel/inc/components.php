@@ -236,7 +236,7 @@ function jhumel_print_project_end( string $other_url, string $other_label ): voi
 /**
  * Prints the website packages and the terms that go with them.
  *
- * @param string $form_url Where the button on the main package leads.
+ * @param string $form_url Where the button on each package leads.
  */
 function jhumel_print_website_prices( string $form_url ): void {
 	$packages = array(
@@ -281,9 +281,7 @@ function jhumel_print_website_prices( string $form_url ): void {
 							<li><?php echo esc_html( $item ); ?></li>
 						<?php endforeach; ?>
 					</ul>
-					<?php if ( $package['is_main'] ) : ?>
-						<a class="button" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
-					<?php endif; ?>
+					<a class="button" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
 				</article>
 			<?php endforeach; ?>
 		</div>

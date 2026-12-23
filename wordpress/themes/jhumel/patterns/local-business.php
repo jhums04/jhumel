@@ -164,6 +164,13 @@ $jhumel_questions = array(
 				</article>
 			<?php endforeach; ?>
 		</div>
+		<div class="next-step">
+			<p><?php esc_html_e( 'See what this would look like for your business. The plan is free.', 'jhumel' ); ?></p>
+			<div class="actions">
+				<a class="button" href="#free-plan"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
+				<a class="link" href="#prices"><?php esc_html_e( 'See prices', 'jhumel' ); ?></a>
+			</div>
+		</div>
 	</div>
 </section>
 
