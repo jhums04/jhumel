@@ -130,8 +130,8 @@ $jhumel_questions = array(
 				<li>
 					<a href="<?php echo esc_url( jhumel_page_url( "samples/{$jhumel_key}", '#sample' ) ); ?>">
 						<span class="samples__screens">
-							<span class="frame"><img src="<?php echo esc_url( jhumel_sample_image( $jhumel_key, 'desktop' ) ); ?>" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
-							<span class="phone"><span class="phone__screen"><img src="<?php echo esc_url( jhumel_sample_image( $jhumel_key, 'phone' ) ); ?>" alt="" width="600" height="1232" loading="lazy" decoding="async"></span></span>
+							<span class="frame"><img src="<?php echo esc_url( jhumel_sample_image( $jhumel_key, 'desktop-small' ) ); ?>" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+							<span class="phone"><span class="phone__screen"><img src="<?php echo esc_url( jhumel_sample_image( $jhumel_key, 'phone-small' ) ); ?>" alt="" width="300" height="616" loading="lazy" decoding="async"></span></span>
 						</span>
 						<span class="samples__name"><?php echo esc_html( $jhumel_sample['open_label'] ); ?></span>
 					</a>

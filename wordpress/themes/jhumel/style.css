@@ -418,7 +418,7 @@ footer.wp-block-template-part {
 
 /*
  * The window light: a stone wall with sunlight falling through a window. The light is one small image, so phones do
- * not have to draw the blur. .is-lit brightens it for a moment when a request arrives.
+ * not have to draw the blur.
  */
 .window-light {
 	position: absolute;

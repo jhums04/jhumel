@@ -55,7 +55,7 @@ function jhumel_current_sample(): ?string {
  * Address of a screenshot of a sample site.
  *
  * @param string $trade  Trade key.
- * @param string $device "desktop" (1600 by 1000) or "phone" (600 by 1232).
+ * @param string $device "desktop" (1600 by 1000) or "phone" (600 by 1232). Add "-small" for half the size.
  */
 function jhumel_sample_image( string $trade, string $device ): string {
 	return get_theme_file_uri( "assets/images/samples/{$trade}-{$device}.webp" );
