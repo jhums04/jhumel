@@ -234,7 +234,7 @@ $jhumel_questions = array(
 	<div class="wrap">
 		<div>
 			<h2><?php esc_html_e( 'See one working', 'jhumel' ); ?></h2>
-			<p><?php esc_html_e( 'Lead Engine is my own demo project. Send it a test request and watch it get saved, marked, and answered with a draft in a few seconds.', 'jhumel' ); ?></p>
+			<p><?php esc_html_e( 'Lead Engine is my own demo project. Send it a test request and watch it get saved, marked, and answered with a draft.', 'jhumel' ); ?></p>
 			<div class="actions">
 				<a class="button" href="<?php echo esc_url( home_url( '/#demo' ) ); ?>"><?php esc_html_e( 'Try Lead Engine', 'jhumel' ); ?></a>
 				<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/lead-engine', home_url( '/#lead-engine' ) ) ); ?>"><?php esc_html_e( 'How Lead Engine works', 'jhumel' ); ?></a>

@@ -177,7 +177,7 @@ function jhumel_print_sample_quote_form( array $quote ): void {
 				</div>
 				<div>
 					<h3><?php esc_html_e( 'This is what the owner sees', 'jhumel' ); ?></h3>
-					<p><?php esc_html_e( 'On a real site, this alert reaches your phone seconds after a customer taps send. Nothing was sent just now.', 'jhumel' ); ?></p>
+					<p><?php esc_html_e( 'On a real site, this alert goes to your phone after a customer taps send. Nothing was sent just now.', 'jhumel' ); ?></p>
 					<a class="btn" href="<?php echo esc_url( jhumel_sample_free_plan_url() ); ?>"><?php esc_html_e( 'Get one like this', 'jhumel' ); ?></a>
 					<button type="button" class="back" data-role="again"><?php esc_html_e( 'Try it again', 'jhumel' ); ?></button>
 				</div>

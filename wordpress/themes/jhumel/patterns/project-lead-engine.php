@@ -21,7 +21,7 @@ $jhumel_steps = array(
 	),
 	array(
 		'title' => __( 'The request is read and marked', 'jhumel' ),
-		'text'  => __( 'AI marks it high, medium, or low, and writes one sentence saying why. An alert reaches the owner’s phone in about five seconds.', 'jhumel' ),
+		'text'  => __( 'AI marks it high, medium, or low, and writes one sentence saying why. Then an alert goes to the owner’s phone, usually within a minute.', 'jhumel' ),
 		'shot'  => jhumel_screenshot( 'case-request.webp', 1152, 864, __( 'A request in the dashboard: medium score, a 600 dollar estimate, and the reason for the score.', 'jhumel' ), __( 'Each request is marked high, medium, or low, and says why.', 'jhumel' ) ),
 	),
 	array(
