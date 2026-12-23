@@ -10,30 +10,36 @@
 /**
  * Every sample site, by trade.
  *
- * @return array<string, array{company: string, name: string, font: string, desktop_alt: string, phone_alt: string}>
+ * @return array<string, array{company: string, name: string, open_label: string, feature: string, font: string, desktop_alt: string, phone_alt: string}>
  */
 function jhumel_samples(): array {
 	return array(
-		'roofing'          => array(
-			'company'     => 'Tallpine Roofing',
-			'name'        => __( 'Roofing', 'jhumel' ),
-			'font'        => 'archivo',
-			'desktop_alt' => __( 'The sample roofing site on a computer: a roofer nailing down a new roof, with inspection and call buttons.', 'jhumel' ),
-			'phone_alt'   => __( 'The sample roofing site on a phone, with a call button at the bottom.', 'jhumel' ),
+		'window-cleaning'  => array(
+			'company'     => 'Clearline Window Co.',
+			'name'        => __( 'Window cleaning', 'jhumel' ),
+			'open_label'  => __( 'Open the window cleaning site', 'jhumel' ),
+			'feature'     => __( 'Customers count their windows and see a price before they call.', 'jhumel' ),
+			'font'        => 'lexend',
+			'desktop_alt' => __( 'The sample window cleaning site on a computer: a sunny room with tall, clean windows.', 'jhumel' ),
+			'phone_alt'   => __( 'The sample window cleaning site on a phone, with a call button at the bottom.', 'jhumel' ),
 		),
 		'pressure-washing' => array(
 			'company'     => 'Brightstone Pressure Washing',
 			'name'        => __( 'Pressure washing', 'jhumel' ),
+			'open_label'  => __( 'Open the pressure washing site', 'jhumel' ),
+			'feature'     => __( 'Customers drag a line across a wall to see before and after.', 'jhumel' ),
 			'font'        => 'albert-sans',
 			'desktop_alt' => __( 'The sample pressure washing site on a computer: a round surface cleaner lifting dirt off concrete.', 'jhumel' ),
 			'phone_alt'   => __( 'The sample pressure washing site on a phone, with a call button at the bottom.', 'jhumel' ),
 		),
-		'window-cleaning'  => array(
-			'company'     => 'Clearline Window Co.',
-			'name'        => __( 'Window cleaning', 'jhumel' ),
-			'font'        => 'lexend',
-			'desktop_alt' => __( 'The sample window cleaning site on a computer: a sunny room with tall, clean windows.', 'jhumel' ),
-			'phone_alt'   => __( 'The sample window cleaning site on a phone, with a call button at the bottom.', 'jhumel' ),
+		'roofing'          => array(
+			'company'     => 'Tallpine Roofing',
+			'name'        => __( 'Roofing', 'jhumel' ),
+			'open_label'  => __( 'Open the roofing site', 'jhumel' ),
+			'feature'     => __( 'Homeowners tick what they see and learn how soon to call.', 'jhumel' ),
+			'font'        => 'archivo',
+			'desktop_alt' => __( 'The sample roofing site on a computer: a roofer nailing down a new roof, with inspection and call buttons.', 'jhumel' ),
+			'phone_alt'   => __( 'The sample roofing site on a phone, with a call button at the bottom.', 'jhumel' ),
 		),
 	);
 }

@@ -13,23 +13,18 @@
 
 $jhumel_steps = array(
 	array(
-		'title'  => __( 'A call and a fixed price', 'jhumel' ),
-		'text'   => __( 'Tell me what is slowing you down. Before any work starts, you get a written plan.', 'jhumel' ),
-		'result' => __( 'You get a plan and a price, in writing.', 'jhumel' ),
+		'title'  => __( 'You tell me what’s slowing you down', 'jhumel' ),
+		'text'   => __( 'Plain words are fine. I ask the questions.', 'jhumel' ),
+		'result' => __( 'You get a written plan and a fixed price.', 'jhumel' ),
 	),
 	array(
-		'title'  => __( 'Progress you can click', 'jhumel' ),
-		'text'   => __( 'I build in small pieces and tell you what changed in plain English, so you can steer early.', 'jhumel' ),
+		'title'  => __( 'You watch it take shape', 'jhumel' ),
+		'text'   => __( 'I build in small pieces and tell you what changed, so you can steer early.', 'jhumel' ),
 		'result' => __( 'You get a working link every few days.', 'jhumel' ),
 	),
 	array(
-		'title'  => __( 'Launch and handover', 'jhumel' ),
-		'text'   => __( 'I put it live and hand over the code, the logins, and a short guide.', 'jhumel' ),
-		'result' => __( 'You own everything, in your name.', 'jhumel' ),
-	),
-	array(
-		'title'  => __( 'Help after launch', 'jhumel' ),
-		'text'   => __( 'Need a change or a fix later? Send me a message.', 'jhumel' ),
+		'title'  => __( 'You own it', 'jhumel' ),
+		'text'   => __( 'I put it live and hand over the code, the logins, and a short guide. If you need a change later, send me a message.', 'jhumel' ),
 		'result' => __( 'You deal with someone who already knows your system.', 'jhumel' ),
 	),
 );
@@ -39,7 +34,7 @@ $jhumel_steps = array(
 	<div class="wrap">
 		<div class="process__heading">
 			<h2><?php esc_html_e( 'How I work', 'jhumel' ); ?></h2>
-			<p class="section__intro"><?php esc_html_e( 'At every step you know what is being built, what it costs, and when it lands.', 'jhumel' ); ?></p>
+			<p class="section__intro"><?php esc_html_e( 'You deal with me from the first message to the last. There is no agency in between.', 'jhumel' ); ?></p>
 		</div>
 		<ol class="steps">
 			<?php foreach ( $jhumel_steps as $jhumel_step ) : ?>

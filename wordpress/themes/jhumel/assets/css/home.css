@@ -34,6 +34,11 @@
 	color: var(--accent);
 }
 
+/* The note above the phone is long, so the alert needs a little more room. */
+.stage {
+	height: 43rem;
+}
+
 /* The example request: the answers are printed, not typed, so it never looks like the real form. */
 .stage__card dl {
 	display: grid;
@@ -65,6 +70,10 @@
 }
 
 @media (min-width: 60rem) {
+	.stage {
+		height: auto;
+	}
+
 	.stage__card dl {
 		grid-template-columns: 1fr;
 	}
@@ -78,29 +87,57 @@
 	}
 }
 
-/* Prices */
+/* The two services, side by side. */
 
-.automation-price {
+.offers__pair {
 	display: grid;
-	gap: 0.375rem;
-	justify-items: start;
-	margin-top: 3rem;
-	padding-top: 1.75rem;
-	border-top: 1px solid var(--line);
+	gap: 2.5rem;
+	margin-top: 2.25rem;
 }
 
-@media (min-width: 60rem) {
-	.automation-price {
-		grid-template-columns: 1fr 1.4fr auto;
-		gap: 2.5rem;
-		align-items: center;
+.offers article {
+	padding-top: 1.5rem;
+	border-top: 3px solid var(--brass);
+}
+
+.offers h3 {
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+	line-height: 1.18;
+}
+
+.offers article p {
+	max-width: 44ch;
+	margin-top: 0.625rem;
+}
+
+.offers .offers__price {
+	margin-top: 1.25rem;
+	font-size: clamp(2.25rem, 4vw, 3rem);
+	font-weight: 680;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.offers article .link {
+	margin-top: 0.5rem;
+}
+
+.offers__terms {
+	margin-top: 2rem;
+	color: var(--soft);
+}
+
+@media (min-width: 48rem) {
+	.offers__pair {
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
 	}
 }
 
 /* Work */
 
 .work {
-	padding-bottom: 0;
+	padding-block: 0;
 }
 
 .work__heading {
@@ -217,14 +254,6 @@
 	object-position: top;
 }
 
-.automations .work__heading {
-	margin-bottom: 2rem;
-}
-
-.automations .actions {
-	margin-top: 1rem;
-}
-
 @media (min-width: 60rem) {
 	.work__heading {
 		grid-template-columns: 1fr 1fr;
@@ -309,51 +338,6 @@
 	}
 }
 
-/* Problems I fix: the client's words on the left, what I do about it on the right. */
-
-.problems {
-	background: var(--pale);
-}
-
-.problem-list {
-	margin: 2.5rem 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.problem-list li {
-	display: grid;
-	gap: 0.5rem;
-	padding-block: 1.5rem;
-	border-top: 1px solid var(--line);
-}
-
-.problem-list h3 {
-	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
-	line-height: 1.18;
-}
-
-.problem-list .link {
-	justify-self: start;
-}
-
-@media (min-width: 60rem) {
-	.problem-list {
-		margin-top: 4rem;
-	}
-
-	.problem-list li {
-		grid-template-columns: 5fr 5fr 2.4fr;
-		gap: 3rem;
-		align-items: start;
-		padding-block: 1.875rem;
-	}
-
-	.problem-list .link {
-		min-height: 2rem;
-	}
-}
-
 /* How I work: the heading stays put while the steps go by. */
 
 .steps {
@@ -424,76 +408,8 @@
 	margin-top: 1rem;
 }
 
-/* Case study: one request, followed with real screenshots that take turns left and right. */
-
-.case-study__heading {
-	display: grid;
-	gap: 1.25rem;
-}
-
-.moments {
-	display: grid;
-	gap: 3.5rem;
-	margin: 3rem 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.moments li {
-	display: grid;
-	gap: 1.5rem;
-}
-
-.moments h3,
-.case-study__end h3 {
-	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
-}
-
-.moments p,
-.case-study__end p {
-	max-width: 44ch;
-	margin-top: 0.5rem;
-}
-
-.case-study__end {
-	display: grid;
-	gap: 1.5rem;
-	margin-top: 3.5rem;
-	padding-top: 2rem;
-	border-top: 1px solid var(--line);
-}
-
 .process {
 	background: var(--pale);
-}
-
-@media (min-width: 60rem) {
-	.case-study__heading {
-		grid-template-columns: 1fr 1fr;
-		gap: 5rem;
-		align-items: end;
-	}
-
-	.moments {
-		gap: 5rem;
-		margin-top: 4rem;
-	}
-
-	.moments li {
-		grid-template-columns: 1fr 1fr;
-		gap: 5rem;
-		align-items: center;
-	}
-
-	.moments li:nth-child(even) .frame {
-		order: 1;
-	}
-
-	.case-study__end {
-		grid-template-columns: 1fr auto;
-		align-items: center;
-		margin-top: 5rem;
-	}
 }
 
 /*

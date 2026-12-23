@@ -30,9 +30,7 @@ function jhumel_enqueue_assets(): void {
 
 	if ( is_front_page() ) {
 		jhumel_enqueue_style( 'jhumel-home', 'assets/css/home.css' );
-		jhumel_enqueue_style( 'jhumel-viewer', 'assets/css/viewer.css' );
 		jhumel_enqueue_script( 'jhumel-request-demo', 'assets/js/request-demo.js' );
-		jhumel_enqueue_script( 'jhumel-gallery', 'assets/js/gallery.js' );
 		jhumel_enqueue_script( 'jhumel-demo-panel', 'assets/js/demo-panel.js' );
 	}
 
