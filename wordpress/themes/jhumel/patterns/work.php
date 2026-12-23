@@ -77,7 +77,7 @@ $jhumel_other_samples   = array_diff_key( jhumel_samples(), array( JHUMEL_DEFAUL
 							<strong><?php esc_html_e( 'Watch it arrive.', 'jhumel' ); ?></strong>
 							<?php
 							/* translators: %s: link to the public Telegram channel. */
-							printf( esc_html__( 'Within about five seconds an alert with its AI score lands in the %s.', 'jhumel' ), '<a href="https://t.me/s/jhumelbuilds_demo">' . esc_html__( 'public Telegram channel', 'jhumel' ) . '</a>' );
+							printf( esc_html__( 'An alert with its AI score lands in the %s, usually within a minute. If it isn’t there yet, refresh that page.', 'jhumel' ), '<a href="https://t.me/s/jhumelbuilds_demo">' . esc_html__( 'public Telegram channel', 'jhumel' ) . '</a>' );
 							?>
 						</li>
 						<li>
@@ -95,7 +95,7 @@ $jhumel_other_samples   = array_diff_key( jhumel_samples(), array( JHUMEL_DEFAUL
 				<div class="demo-panel__form">
 					<?php
 					// Patterns are not passed through the shortcode filter, so the form is rendered here directly.
-					echo do_shortcode( '[quote_form organization="demo" success_message="Your lead is in. Follow steps 2 and 3 to watch it arrive: it takes about five seconds."]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode escapes its own output.
+					echo do_shortcode( '[quote_form organization="demo" success_message="Your lead is in. Follow steps 2 and 3 to find it. The alert usually lands within a minute."]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode escapes its own output.
 					?>
 				</div>
 			</div>
