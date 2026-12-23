@@ -73,6 +73,7 @@ $jhumel_steps = array(
 );
 
 $jhumel_questions = array(
+	__( 'What is in the free plan?', 'jhumel' )    => __( 'A short written reply for your business: what I’d build, the pages it needs, how customers would reach you, and what it would cost. The website itself is not free. If you don’t want to go ahead, you owe nothing.', 'jhumel' ),
 	__( 'What do you need from me?', 'jhumel' )    => __( 'Photos of your work and the details of your business: what you do, where you work, and how customers reach you.', 'jhumel' ),
 	__( 'Is the monthly fee required?', 'jhumel' ) => __( 'No. Without monthly care, you look after the hosting, backups, and edits yourself.', 'jhumel' ),
 	__( 'Can it be changed later?', 'jhumel' )     => __( 'Yes. Small edits are part of monthly care. For anything bigger, I give you a price before I start.', 'jhumel' ),
