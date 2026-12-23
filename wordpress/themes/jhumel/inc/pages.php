@@ -20,18 +20,18 @@ add_action( 'template_redirect', 'jhumel_redirect_parent_pages' );
 function jhumel_page_descriptions(): array {
 	return array(
 		''                 => array(
-			'title'       => __( 'Jhumel Builds | Freelance Software and Automation', 'jhumel' ),
-			'description' => __( 'Websites and automations for small businesses, at a fixed price agreed in writing. Try three working demos before you get in touch.', 'jhumel' ),
+			'title'       => __( 'Jhumel Builds | Websites and Automations for Small Businesses', 'jhumel' ),
+			'description' => __( 'A freelance software engineer who builds websites and automations for small businesses. Fixed prices in writing, and three working demos to try.', 'jhumel' ),
 			'image'       => 'home.jpg',
 		),
 		'local-business'   => array(
 			'title'       => __( 'Websites for Local Service Businesses | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'Websites for roofers, pressure washers, window cleaners, and other local businesses. From $900, ready in 2 weeks, and yours to keep.', 'jhumel' ),
+			'description' => __( 'Websites for roofers, pressure washers, window cleaners, and other local businesses. From $900, ready 2 weeks after I have your photos, and yours to keep.', 'jhumel' ),
 			'image'       => 'local-business.jpg',
 		),
 		'automation'       => array(
-			'title'       => __( 'n8n Automation Developer for Small Businesses | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'Hire an n8n automation developer who works with you directly. Inbox sorting, invoice entry, lead follow-up, and booking reminders, from $400.', 'jhumel' ),
+			'title'       => __( 'Small Business Automation You Own | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'Automate repetitive tasks like sorting email, entering invoices, and customer follow-up. Built around how you work, and yours to keep. From $400.', 'jhumel' ),
 			'image'       => 'automation.jpg',
 		),
 		'lead-engine'      => array(

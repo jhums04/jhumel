@@ -1,6 +1,6 @@
 /**
- * Lead Engine's demo panel: "Try it live" opens it under the case study, and the step list on its left follows the
- * visitor. Before a send, step 1 (send a test lead) is current; after a send, it is ticked off and steps 2 and 3
+ * Lead Engine's demo panel: "Send a test request" opens it, and so does a link to /#demo from another page. The step
+ * list on its left follows the visitor. Before a send, step 1 (send a test lead) is current; after a send, it is ticked off and steps 2 and 3
  * (watch Telegram, open the dashboard) are highlighted. Without this script the button stays hidden (data-needs-script).
  */
 ( function () {
@@ -38,6 +38,9 @@
 	toggles.forEach( ( toggle ) => {
 		toggle.addEventListener( 'click', () => ( panel.hidden ? openPanel() : closePanel() ) );
 	} );
+	if ( window.location.hash === '#demo' ) {
+		openPanel();
+	}
 	panel.querySelector( '[data-close-demo]' ).addEventListener( 'click', closePanel );
 	panel.addEventListener( 'quote-form:sent', () => showSent( true ) );
 	panel.querySelector( '[data-role="send-another"]' ).addEventListener( 'click', () => showSent( false ) );

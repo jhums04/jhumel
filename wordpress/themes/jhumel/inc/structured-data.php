@@ -50,7 +50,7 @@ function jhumel_structured_data(): ?array {
 
 	if ( is_page( 'automation' ) ) {
 		return jhumel_service_data(
-			__( 'n8n automation for small businesses', 'jhumel' ),
+			__( 'Small business automation', 'jhumel' ),
 			array(
 				jhumel_offer_data( __( 'One automation', 'jhumel' ), array( 'minPrice' => 400 ) ),
 				jhumel_offer_data( __( 'A full lead system', 'jhumel' ), array( 'minPrice' => 2500 ) ),
