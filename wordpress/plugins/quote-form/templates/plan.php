@@ -50,8 +50,10 @@ $text_field = static function ( string $name, string $label, string $type, strin
 		</div>
 
 		<div class="quote-form__field">
-			<label class="quote-form__label" for="<?php echo esc_attr( $field_id( 'message' ) ); ?>"><?php esc_html_e( 'What do you need?', 'quote-form' ); ?></label>
-			<textarea class="quote-form__input" id="<?php echo esc_attr( $field_id( 'message' ) ); ?>" name="message" rows="4" aria-required="true" aria-describedby="<?php echo esc_attr( $field_id( 'message-error' ) ); ?>" data-required></textarea>
+			<label class="quote-form__label" for="<?php echo esc_attr( $field_id( 'message' ) ); ?>">
+				<?php esc_html_e( 'What do you need?', 'quote-form' ); ?> <span class="quote-form__optional"><?php esc_html_e( '(optional)', 'quote-form' ); ?></span>
+			</label>
+			<textarea class="quote-form__input" id="<?php echo esc_attr( $field_id( 'message' ) ); ?>" name="message" rows="4" aria-describedby="<?php echo esc_attr( $field_id( 'message-error' ) ); ?>"></textarea>
 			<?php $error_slot( 'message' ); ?>
 		</div>
 

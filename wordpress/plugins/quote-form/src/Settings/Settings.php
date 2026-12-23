@@ -28,27 +28,27 @@ final class Settings {
 			'services'             => array(
 				array(
 					'key'   => 'automation',
-					'label' => 'n8n automation workflow',
+					'label' => 'One automated task',
 					'price' => 400,
 				),
 				array(
 					'key'   => 'lead_system',
-					'label' => 'Full lead-to-CRM system',
+					'label' => 'Website with lead tracking',
 					'price' => 2500,
 				),
 				array(
 					'key'   => 'supabase_app',
-					'label' => 'React + Supabase web app',
+					'label' => 'Custom web app',
 					'price' => 1500,
 				),
 				array(
 					'key'   => 'wordpress_plugin',
-					'label' => 'Custom WordPress plugin',
+					'label' => 'Custom website feature',
 					'price' => 600,
 				),
 				array(
 					'key'   => 'rescue',
-					'label' => 'App rescue or security audit',
+					'label' => 'Repair or check of an existing app',
 					'price' => 300,
 				),
 			),

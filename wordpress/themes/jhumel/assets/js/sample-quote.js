@@ -51,7 +51,7 @@
 		form.hidden = true;
 		result.hidden = false;
 		result.focus( { preventScroll: true } );
-		result.scrollIntoView( { block: 'nearest' } );
+		result.scrollIntoView( { block: 'start' } );
 	}
 
 	function handleSubmit( event ) {

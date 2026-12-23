@@ -22,12 +22,12 @@ final class ProjectBrief {
 	 */
 	public static function services(): array {
 		return array(
-			'systems_crm'     => __( 'Systems and CRMs', 'quote-form' ),
-			'automation_ai'   => __( 'Automations and AI', 'quote-form' ),
-			'integrations'    => __( 'Integrations', 'quote-form' ),
-			'websites'        => __( 'Websites and web apps', 'quote-form' ),
-			'dashboards'      => __( 'Dashboards and reporting', 'quote-form' ),
-			'solution_design' => __( 'Planning and design', 'quote-form' ),
+			'websites'        => __( 'A website', 'quote-form' ),
+			'automation_ai'   => __( 'Less repetitive work', 'quote-form' ),
+			'systems_crm'     => __( 'Track customers and jobs', 'quote-form' ),
+			'integrations'    => __( 'Connect my apps', 'quote-form' ),
+			'dashboards'      => __( 'See my numbers', 'quote-form' ),
+			'solution_design' => __( 'Help deciding what I need', 'quote-form' ),
 			'other'           => __( 'Something else', 'quote-form' ),
 		);
 	}

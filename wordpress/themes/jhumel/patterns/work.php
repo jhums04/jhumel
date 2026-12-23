@@ -5,8 +5,7 @@
  * Categories: jhumel
  * Inserter: no
  *
- * The sample sites and two demo projects, each with one plain-English benefit and the buttons to try it, then the
- * automations.
+ * The sample sites and two demo projects, each with one plain-English benefit and the buttons to try it.
  *
  * Lead Engine's demo opens in a panel under its buttons (assets/js/demo-panel.js): the steps and the demo
  * login on one side, the demo form on the other. A PHP pattern because the dashboard address and the demo password differ between local and production
@@ -19,59 +18,32 @@ $jhumel_dashboard_url = defined( 'JHUMEL_DASHBOARD_URL' ) ? JHUMEL_DASHBOARD_URL
 $jhumel_demo_email    = defined( 'JHUMEL_DEMO_EMAIL' ) ? JHUMEL_DEMO_EMAIL : 'demo@jhumel.dev';
 $jhumel_demo_password = defined( 'JHUMEL_DEMO_PASSWORD' ) ? JHUMEL_DEMO_PASSWORD : 'demo-password';
 
-$jhumel_sample_url = jhumel_page_url( 'samples/' . JHUMEL_DEFAULT_TRADE, '#work' );
-
-$jhumel_automations = array(
-	array(
-		'name'  => __( 'Email replies', 'jhumel' ),
-		'steps' => array(
-			__( 'A customer replies to your email', 'jhumel' ),
-			__( 'It’s sorted: interested, a question, not now, or please stop', 'jhumel' ),
-			__( 'An answer is drafted in your inbox', 'jhumel' ),
-			__( 'Your phone tells you, and you press send', 'jhumel' ),
-		),
-	),
-	array(
-		'name'  => __( 'New requests', 'jhumel' ),
-		'steps' => array(
-			__( 'Someone fills in your form', 'jhumel' ),
-			__( 'The request is saved to one list', 'jhumel' ),
-			__( 'The most promising ones are marked', 'jhumel' ),
-			__( 'Your phone tells you within seconds', 'jhumel' ),
-		),
-	),
-	array(
-		'name'  => __( 'Morning summary', 'jhumel' ),
-		'steps' => array(
-			__( 'It’s 8:30 on a weekday', 'jhumel' ),
-			__( 'Your customer list is checked', 'jhumel' ),
-			__( 'Anyone still waiting after 4 days is picked out', 'jhumel' ),
-			__( 'You get one message with who to follow up', 'jhumel' ),
-		),
-	),
-);
+$jhumel_featured_sample = jhumel_samples()[ JHUMEL_DEFAULT_TRADE ];
+$jhumel_sample_url      = jhumel_page_url( 'samples/' . JHUMEL_DEFAULT_TRADE, '#work' );
+$jhumel_other_samples   = array_diff_key( jhumel_samples(), array( JHUMEL_DEFAULT_TRADE => true ) );
 ?>
 <!-- wp:html -->
 <section id="work" class="section work">
 	<div class="wrap">
 		<div class="work__heading">
-			<h2><?php esc_html_e( 'Three things you can use right now', 'jhumel' ); ?></h2>
+			<h2><?php esc_html_e( 'Three things you can try right now', 'jhumel' ); ?></h2>
 			<p class="section__intro"><?php esc_html_e( 'All three are my own demo projects. There is nothing to install and no account to make.', 'jhumel' ); ?></p>
 		</div>
 
 		<article id="sample-site" class="project sample-site">
 			<div class="sample-site__screens">
 				<a class="frame" href="<?php echo esc_url( $jhumel_sample_url ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( jhumel_sample_image( JHUMEL_DEFAULT_TRADE, 'desktop' ) ); ?>" alt="" width="1600" height="1000" loading="lazy" decoding="async"></a>
-				<div class="phone"><div class="phone__screen"><img src="<?php echo esc_url( jhumel_sample_image( JHUMEL_DEFAULT_TRADE, 'phone' ) ); ?>" alt="<?php echo esc_attr( jhumel_samples()[ JHUMEL_DEFAULT_TRADE ]['phone_alt'] ); ?>" width="600" height="1232" loading="lazy" decoding="async"></div></div>
+				<div class="phone"><div class="phone__screen"><img src="<?php echo esc_url( jhumel_sample_image( JHUMEL_DEFAULT_TRADE, 'phone' ) ); ?>" alt="<?php echo esc_attr( $jhumel_featured_sample['phone_alt'] ); ?>" width="600" height="1232" loading="lazy" decoding="async"></div></div>
 			</div>
 			<div>
 				<h3 class="project__title"><?php esc_html_e( 'Websites for local businesses', 'jhumel' ); ?></h3>
-				<p class="project__benefit"><?php esc_html_e( 'Open a roofer’s site, ask for a quote, and see the alert the owner gets.', 'jhumel' ); ?></p>
+				<p class="project__benefit"><?php esc_html_e( 'Open one the way a customer would, ask for a quote, and see the alert the owner gets.', 'jhumel' ); ?></p>
 				<div class="actions">
-					<a class="button" href="<?php echo esc_url( $jhumel_sample_url ); ?>"><?php esc_html_e( 'Open the roofing site', 'jhumel' ); ?></a>
-					<a class="link" href="<?php echo esc_url( jhumel_page_url( 'local-business', '#contact' ) ); ?>"><?php esc_html_e( 'What a site like this costs', 'jhumel' ); ?></a>
+					<a class="button" href="<?php echo esc_url( $jhumel_sample_url ); ?>"><?php echo esc_html( $jhumel_featured_sample['open_label'] ); ?></a>
+					<?php foreach ( $jhumel_other_samples as $jhumel_trade => $jhumel_sample ) : ?>
+						<a class="link" href="<?php echo esc_url( jhumel_page_url( "samples/{$jhumel_trade}", '#work' ) ); ?>"><?php echo esc_html( $jhumel_sample['name'] ); ?></a>
+					<?php endforeach; ?>
 				</div>
-				<p class="project__note"><?php esc_html_e( 'More samples:', 'jhumel' ); ?> <a href="<?php echo esc_url( jhumel_page_url( 'samples/pressure-washing', '#work' ) ); ?>"><?php esc_html_e( 'pressure washing', 'jhumel' ); ?></a>, <a href="<?php echo esc_url( jhumel_page_url( 'samples/window-cleaning', '#work' ) ); ?>"><?php esc_html_e( 'window cleaning', 'jhumel' ); ?></a></p>
 				<p class="project__note"><?php esc_html_e( 'The companies are made up. Your site would have your name, photos, and colors.', 'jhumel' ); ?></p>
 			</div>
 		</article>
@@ -85,7 +57,7 @@ $jhumel_automations = array(
 				<div class="actions">
 					<button class="button" type="button" aria-expanded="false" aria-controls="demo" data-open-demo data-needs-script><?php esc_html_e( 'Send a test request', 'jhumel' ); ?></button>
 					<a class="link" href="<?php echo esc_url( $jhumel_dashboard_url ); ?>"><?php esc_html_e( 'Open the dashboard', 'jhumel' ); ?></a>
-					<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/lead-engine', '#case-study' ) ); ?>"><?php esc_html_e( 'How Lead Engine works', 'jhumel' ); ?></a>
+					<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/lead-engine', '#contact' ) ); ?>"><?php esc_html_e( 'How Lead Engine works', 'jhumel' ); ?></a>
 				</div>
 			</div>
 
@@ -144,29 +116,12 @@ $jhumel_automations = array(
 			</div>
 			<div class="serviceops__text">
 				<h3 class="project__title">ServiceOps</h3>
-				<p class="project__benefit"><?php esc_html_e( 'Book the job, send the crew, get paid by card. One place for all of it.', 'jhumel' ); ?></p>
+				<p class="project__benefit"><?php esc_html_e( 'Book the job, send the crew, get paid by card. One screen shows the numbers that matter, always up to date.', 'jhumel' ); ?></p>
 				<div class="actions">
 					<a class="button" href="https://service-ops-nine.vercel.app/"><?php esc_html_e( 'Try ServiceOps', 'jhumel' ); ?></a>
 					<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/serviceops', '#contact' ) ); ?>"><?php esc_html_e( 'How ServiceOps works', 'jhumel' ); ?></a>
 				</div>
 				<p class="project__note"><?php esc_html_e( 'One tap signs you in as the owner or a technician. No real money moves, and the demo resets every hour.', 'jhumel' ); ?></p>
-			</div>
-		</div>
-	</article>
-
-	<article id="automations" class="section automations">
-		<div class="wrap">
-			<div class="work__heading">
-				<h2><?php esc_html_e( 'Done by hand every week? It can probably run itself.', 'jhumel' ); ?></h2>
-				<p class="section__intro"><?php esc_html_e( 'I built these three for my own work. Yours would fit the tools you already use.', 'jhumel' ); ?></p>
-			</div>
-			<div class="flows flows--wide">
-				<?php array_map( 'jhumel_print_flow', $jhumel_automations ); ?>
-			</div>
-			<div class="actions">
-				<a class="button" href="#contact"><?php esc_html_e( 'Tell me what to automate', 'jhumel' ); ?></a>
-				<a class="link" href="#case-study"><?php esc_html_e( 'See a case study', 'jhumel' ); ?></a>
-				<a class="link" href="<?php echo esc_url( jhumel_page_url( 'automation', '#contact' ) ); ?>"><?php esc_html_e( 'More about automation', 'jhumel' ); ?></a>
 			</div>
 		</div>
 	</article>

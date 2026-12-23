@@ -125,25 +125,19 @@ function jhumel_print_screenshot_viewer(): void {
 }
 
 /**
- * Prints one automation as a line of steps.
- *
- * @param array{name: string, steps: list<string>} $flow Automation.
+ * Prints the reply time and the email address, for people who would rather write than fill in a form.
  */
-function jhumel_print_flow( array $flow ): void {
+function jhumel_print_contact_details(): void {
 	?>
-	<div class="flow">
-		<h3><?php echo esc_html( $flow['name'] ); ?></h3>
-		<ol>
-			<?php foreach ( $flow['steps'] as $step ) : ?>
-				<li><?php echo esc_html( $step ); ?></li>
-			<?php endforeach; ?>
-		</ol>
+	<div class="contact__details">
+		<p><?php esc_html_e( 'I reply within one business day.', 'jhumel' ); ?></p>
+		<p><?php esc_html_e( 'Prefer email?', 'jhumel' ); ?> <?php jhumel_print_email_link(); ?></p>
 	</div>
 	<?php
 }
 
 /**
- * Prints the contact section with the project brief.
+ * Prints the contact section with the project form.
  *
  * @param string $title Heading.
  * @param string $intro What the visitor gets back.
@@ -156,15 +150,12 @@ function jhumel_print_contact( string $title, string $intro ): void {
 			<div class="contact__text">
 				<h2><?php echo esc_html( $title ); ?></h2>
 				<p class="section__intro"><?php echo esc_html( $intro ); ?></p>
-				<div class="contact__details">
-					<p><?php esc_html_e( 'I reply within one business day.', 'jhumel' ); ?></p>
-					<p><?php esc_html_e( 'Prefer email?', 'jhumel' ); ?> <?php jhumel_print_email_link(); ?></p>
-				</div>
+				<?php jhumel_print_contact_details(); ?>
 			</div>
 			<div class="form-card">
 				<?php
 				// Patterns are not passed through the shortcode filter, so the form is rendered here directly.
-				echo do_shortcode( '[quote_form organization="jhumel" type="brief" success_message="Thanks, your brief is in. I read every one myself and will reply within one business day."]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode escapes its own output.
+				echo do_shortcode( '[quote_form organization="jhumel" type="brief" success_message="Your request is in. I read every one myself and will reply within one business day."]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode escapes its own output.
 				?>
 			</div>
 		</div>
@@ -245,7 +236,7 @@ function jhumel_print_project_end( string $other_url, string $other_label ): voi
 /**
  * Prints the website packages and the terms that go with them.
  *
- * @param string $form_url Where the button on the main package leads.
+ * @param string $form_url Where the button on each package leads.
  */
 function jhumel_print_website_prices( string $form_url ): void {
 	$packages = array(
@@ -290,9 +281,7 @@ function jhumel_print_website_prices( string $form_url ): void {
 							<li><?php echo esc_html( $item ); ?></li>
 						<?php endforeach; ?>
 					</ul>
-					<?php if ( $package['is_main'] ) : ?>
-						<a class="button" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
-					<?php endif; ?>
+					<a class="button<?php echo $package['is_main'] ? '' : ' button--outline'; ?>" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
 				</article>
 			<?php endforeach; ?>
 		</div>

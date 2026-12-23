@@ -95,9 +95,7 @@ final class SubmissionValidator {
 
 		$message = sanitize_textarea_field( $this->raw_string( $input, 'message' ) );
 		if ( $is_brief && '' === trim( $message ) ) {
-			$errors['message'] = __( 'Tell me a little about the project.', 'quote-form' );
-		} elseif ( $is_plan && '' === trim( $message ) ) {
-			$errors['message'] = __( 'Tell me a little about what you need.', 'quote-form' );
+			$errors['message'] = __( 'Tell me a little about how the work happens today.', 'quote-form' );
 		} elseif ( mb_strlen( $message ) > self::MAX_MESSAGE_LENGTH ) {
 			$errors['message'] = $this->too_long_message( self::MAX_MESSAGE_LENGTH );
 		}

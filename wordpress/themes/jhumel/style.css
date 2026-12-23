@@ -172,6 +172,13 @@ main :is(p, li, dd) a:not(.button, .link),
 	color: var(--wp--preset--color--white);
 }
 
+/* For choices of equal weight, where a solid button would favor one. */
+.button--outline {
+	border: 2px solid var(--accent);
+	background: none;
+	color: var(--accent);
+}
+
 .link {
 	display: inline-flex;
 	align-items: center;
@@ -204,6 +211,46 @@ main :is(p, li, dd) a:not(.button, .link),
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem 1.625rem;
+}
+
+/* A way to the form after a section that may have made up a reader's mind */
+.next-step {
+	margin-top: 3rem;
+}
+
+.next-step p {
+	max-width: 40ch;
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+.next-step .actions {
+	margin-top: 1.125rem;
+}
+
+@media (min-width: 48rem) {
+	.next-step {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.next-step .actions {
+		flex: none;
+		margin-top: 0;
+	}
+}
+
+.link-list {
+	padding: 0;
+	list-style: none;
+}
+
+.section .link-list {
+	margin-top: 1.5rem;
 }
 
 .arrow {
@@ -409,7 +456,7 @@ footer.wp-block-template-part {
 
 /*
  * The window light: a stone wall with sunlight falling through a window. The light is one small image, so phones do
- * not have to draw the blur. .is-lit brightens it for a moment when a request arrives.
+ * not have to draw the blur.
  */
 .window-light {
 	position: absolute;
@@ -835,91 +882,6 @@ footer.wp-block-template-part {
 	}
 }
 
-/* Each automation reads as one line of steps, joined like stops on a route. */
-
-.flow {
-	padding-block: 1.75rem;
-	border-top: 1px solid var(--line);
-}
-
-.flow h3 {
-	font-size: 1.5rem;
-}
-
-.flow ol {
-	display: grid;
-	margin: 1.25rem 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.flow li {
-	position: relative;
-	padding: 0 0 1.25rem 2.25rem;
-	line-height: 1.45;
-}
-
-.flow li:last-child {
-	padding-bottom: 0;
-	font-weight: 650;
-}
-
-.flow li::before {
-	content: "";
-	position: absolute;
-	z-index: 1;
-	top: 0.3rem;
-	left: 0;
-	box-sizing: border-box;
-	width: 1rem;
-	height: 1rem;
-	border: 3px solid var(--accent);
-	border-radius: 50%;
-	background: var(--wp--preset--color--white);
-}
-
-.flow li:last-child::before {
-	background: var(--accent);
-}
-
-.flow li:not(:last-child)::after {
-	content: "";
-	position: absolute;
-	top: 0.8rem;
-	bottom: -0.3rem;
-	left: 0.4375rem;
-	width: 2px;
-	background: var(--brass);
-}
-
-@media (min-width: 60rem) {
-	.flows--wide .flow {
-		display: grid;
-		grid-template-columns: 2fr 10fr;
-		gap: 2.5rem;
-		padding-block: 2.25rem;
-	}
-
-	.flows--wide .flow ol {
-		grid-template-columns: repeat(4, 1fr);
-		margin-top: 0.4rem;
-	}
-
-	.flows--wide .flow li,
-	.flows--wide .flow li:last-child {
-		padding: 2rem 1.75rem 0 0;
-	}
-
-	.flows--wide .flow li:not(:last-child)::after {
-		top: 0.7375rem;
-		right: 0;
-		bottom: auto;
-		left: 0.5rem;
-		width: 100%;
-		height: 2px;
-	}
-}
-
 /* Questions */
 
 .questions > .wrap > div {
@@ -1025,6 +987,8 @@ footer.wp-block-template-part {
 }
 
 .package {
+	display: flex;
+	flex-direction: column;
 	padding: 1.75rem 1.5rem;
 	border: 1px solid var(--line);
 	border-radius: 14px;
@@ -1046,7 +1010,7 @@ footer.wp-block-template-part {
 
 .package ul {
 	padding: 0;
-	margin-top: 1.25rem;
+	margin-block: 1.25rem;
 	list-style: none;
 }
 
@@ -1067,9 +1031,13 @@ footer.wp-block-template-part {
 	border-color: rgba(255, 255, 255, 0.3);
 }
 
+/* Buttons line up at the bottom of the cards. The main package has the only solid one. */
+.package .button {
+	margin-top: auto;
+	padding-inline: 0.75rem;
+}
+
 .package--main .button {
-	width: 100%;
-	margin-top: 1.25rem;
 	background: var(--wp--preset--color--white);
 	color: var(--accent);
 }

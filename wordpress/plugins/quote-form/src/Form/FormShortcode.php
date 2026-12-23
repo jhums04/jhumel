@@ -160,7 +160,7 @@ final class FormShortcode {
 			'estimateEmpty'    => __( 'Select a service to see a starting price.', 'quote-form' ),
 			'servicesRequired' => __( 'Choose at least one service.', 'quote-form' ),
 			'needsRequired'    => __( 'Choose at least one thing you need help with.', 'quote-form' ),
-			'briefRequired'    => __( 'Tell me a little about the project.', 'quote-form' ),
+			'briefRequired'    => __( 'Tell me a little about how the work happens today.', 'quote-form' ),
 			'nameRequired'     => __( 'Enter your name.', 'quote-form' ),
 			'companyRequired'  => __( 'Enter your business name.', 'quote-form' ),
 			'emailInvalid'     => __( 'Enter an email address like name@example.com.', 'quote-form' ),

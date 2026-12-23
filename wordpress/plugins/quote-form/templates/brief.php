@@ -17,8 +17,8 @@ $field_id = static fn( string $field ): string => $form['id'] . '-' . $field;
 
 $step_names = array(
 	__( 'What you need', 'quote-form' ),
-	__( 'The project', 'quote-form' ),
-	__( 'Your details', 'quote-form' ),
+	__( 'The details', 'quote-form' ),
+	__( 'About you', 'quote-form' ),
 );
 
 $step_attributes = static function ( int $step_number ) use ( $step_names ): void {
@@ -55,7 +55,7 @@ $error_slot = static function ( string $field ) use ( $field_id ): void {
 
 		<div <?php $step_attributes( 1 ); ?>>
 			<fieldset class="quote-form__group" aria-describedby="<?php echo esc_attr( $field_id( 'services-error' ) ); ?>">
-				<legend class="quote-form__label"><?php esc_html_e( 'What do you need help with?', 'quote-form' ); ?> <span class="quote-form__optional"><?php esc_html_e( '(choose any)', 'quote-form' ); ?></span></legend>
+				<legend class="quote-form__label"><?php esc_html_e( 'What do you need?', 'quote-form' ); ?> <span class="quote-form__optional"><?php esc_html_e( '(choose any)', 'quote-form' ); ?></span></legend>
 				<div class="quote-form__chips">
 					<?php foreach ( $form['services'] as $service_key => $service_label ) : ?>
 						<label class="quote-form__chip">
@@ -72,7 +72,7 @@ $error_slot = static function ( string $field ) use ( $field_id ): void {
 
 		<div <?php $step_attributes( 2 ); ?>>
 			<fieldset class="quote-form__group">
-				<legend class="quote-form__label"><?php esc_html_e( 'Timeline', 'quote-form' ); ?></legend>
+				<legend class="quote-form__label"><?php esc_html_e( 'When do you need it?', 'quote-form' ); ?></legend>
 				<div class="quote-form__chips">
 					<?php foreach ( $form['timelines'] as $timeline_key => $timeline_label ) : ?>
 						<label class="quote-form__chip">
@@ -84,8 +84,8 @@ $error_slot = static function ( string $field ) use ( $field_id ): void {
 			</fieldset>
 
 			<div class="quote-form__field">
-				<label class="quote-form__label" for="<?php echo esc_attr( $field_id( 'message' ) ); ?>"><?php esc_html_e( 'Tell me about the project', 'quote-form' ); ?></label>
-				<textarea class="quote-form__input" id="<?php echo esc_attr( $field_id( 'message' ) ); ?>" name="message" rows="5" placeholder="<?php esc_attr_e( 'What is slowing your team down, and what would "done" look like?', 'quote-form' ); ?>" aria-describedby="<?php echo esc_attr( $field_id( 'message-error' ) ); ?>" data-required></textarea>
+				<label class="quote-form__label" for="<?php echo esc_attr( $field_id( 'message' ) ); ?>"><?php esc_html_e( 'How does the work happen today?', 'quote-form' ); ?></label>
+				<textarea class="quote-form__input" id="<?php echo esc_attr( $field_id( 'message' ) ); ?>" name="message" rows="5" placeholder="<?php esc_attr_e( 'For example: requests come in by email, and someone copies each one into a spreadsheet.', 'quote-form' ); ?>" aria-describedby="<?php echo esc_attr( $field_id( 'message-error' ) ); ?>" data-required></textarea>
 				<?php $error_slot( 'message' ); ?>
 			</div>
 
@@ -122,18 +122,18 @@ $error_slot = static function ( string $field ) use ( $field_id ): void {
 
 			<div class="quote-form__actions">
 				<button class="quote-form__back" type="button" data-role="back" hidden><?php esc_html_e( 'Back', 'quote-form' ); ?></button>
-				<button class="quote-form__submit" type="submit"><?php esc_html_e( 'Send my brief', 'quote-form' ); ?></button>
+				<button class="quote-form__submit" type="submit"><?php esc_html_e( 'Send my request', 'quote-form' ); ?></button>
 			</div>
 		</div>
 
 		<noscript>
-			<p class="quote-form__noscript"><?php esc_html_e( 'This form needs JavaScript for its spam check. Turn JavaScript on to send your brief.', 'quote-form' ); ?></p>
+			<p class="quote-form__noscript"><?php esc_html_e( 'This form needs JavaScript for its spam check. Turn JavaScript on to send your request.', 'quote-form' ); ?></p>
 		</noscript>
 	</form>
 
 	<div class="quote-form__success" data-role="success" role="status" tabindex="-1" hidden>
-		<p class="quote-form__success-title"><?php esc_html_e( 'Brief received', 'quote-form' ); ?></p>
+		<p class="quote-form__success-title"><?php esc_html_e( 'Request received', 'quote-form' ); ?></p>
 		<p><?php echo esc_html( $form['success_message'] ); ?></p>
-		<button class="quote-form__again" type="button" data-role="send-another"><?php esc_html_e( 'Send another brief', 'quote-form' ); ?></button>
+		<button class="quote-form__again" type="button" data-role="send-another"><?php esc_html_e( 'Send another request', 'quote-form' ); ?></button>
 	</div>
 </div>

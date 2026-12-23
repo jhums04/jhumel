@@ -17,7 +17,8 @@
 }
 
 html {
-	scroll-padding-top: 5rem;
+	/* Keeps headings and focused controls clear of the two fixed bars. */
+	scroll-padding-block: 5rem 6rem;
 	-webkit-text-size-adjust: 100%;
 }
 
@@ -137,6 +138,11 @@ html:not(.js) [data-needs-script] {
 	top: var(--wp-admin--admin-bar--height, 0);
 }
 
+.sample-bar p {
+	text-align: center;
+	text-wrap: balance;
+}
+
 .sample-bar a {
 	display: inline-flex;
 	flex: none;
@@ -216,17 +222,12 @@ main > section:not(.hero) {
 	padding: 4.5rem 1.25rem 0;
 }
 
-.reviews p {
-	display: grid;
-	place-items: center;
-	min-height: 11rem;
-	padding: 1.5rem;
+.sample-note {
+	margin-top: 2rem;
+	padding: 0.875rem 1.125rem;
 	border: 2px dashed var(--field);
-	border-radius: var(--radius-large);
+	border-radius: var(--radius);
 	color: var(--ink);
-	font-size: 1.25rem;
-	font-weight: 500;
-	text-align: center;
 }
 
 .faq details {
@@ -497,11 +498,14 @@ main > section.quote {
 	position: fixed;
 	z-index: 20;
 	inset: auto 0.5rem 0.5rem;
+	margin-bottom: env(safe-area-inset-bottom);
+}
+
+.call-bar a {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	min-height: 3.75rem;
-	margin-bottom: env(safe-area-inset-bottom);
 	border-radius: var(--radius-button);
 	background: var(--accent);
 	box-shadow: 0 10px 24px -6px rgba(6, 50, 79, 0.55);
@@ -511,9 +515,21 @@ main > section.quote {
 	text-decoration: none;
 }
 
+/* On a phone the fixed bar is the one call button. */
+@media (max-width: 47.99rem) {
+	.top .call,
+	.hero [href^="tel:"] {
+		display: none;
+	}
+}
+
 @media (min-width: 48rem) {
 	:root {
 		--bar: 2.75rem;
+	}
+
+	html {
+		scroll-padding-bottom: 0;
 	}
 
 	.sample-bar {

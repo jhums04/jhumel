@@ -10,5 +10,5 @@
 
 ?>
 <!-- wp:html -->
-<?php jhumel_print_contact( __( 'Tell me what’s eating your time', 'jhumel' ), __( 'I’ll tell you honestly what I’d build, how long it would take, and what it would cost.', 'jhumel' ) ); ?>
+<?php jhumel_print_contact( __( 'Tell me what you need', 'jhumel' ), __( 'Not sure what that is yet? Describe how the work happens today. I’ll write back with the simplest fix, how long it would take, and what it would cost.', 'jhumel' ) ); ?>
 <!-- /wp:html -->

@@ -59,14 +59,14 @@ h2 + .section__intro {
 	}
 }
 
-/* The quote form on the customer's phone, in the roofing sample's colors. It covers the lock screen until it is sent. */
+/* The quote form on the customer's phone, in the window cleaning sample's colors. It covers the lock screen until it is sent. */
 .story__site {
 	position: absolute;
 	z-index: 2;
 	inset: 0;
 	padding: 17% 7% 0;
-	background: #eff3ee;
-	color: #14302a;
+	background: #e6f5fd;
+	color: #06324f;
 	font-family: Arial, sans-serif;
 	opacity: 0;
 	visibility: hidden;
@@ -103,8 +103,8 @@ h2 + .section__intro {
 	box-sizing: border-box;
 	margin-bottom: 0.65em;
 	padding: 0.6em 0.9em;
-	border: 1.5px solid #7a9088;
-	border-radius: 0.3em;
+	border: 1.5px solid #7ba5ba;
+	border-radius: 0.8em;
 	background: #fff;
 	line-height: 1.35;
 }
@@ -123,8 +123,8 @@ h2 + .section__intro {
 .phone__screen .story__send {
 	margin-top: 1.1em;
 	padding: 0.95em;
-	border-radius: 0.3em;
-	background: #f0803c;
+	border-radius: 9em;
+	background: #ffcf33;
 	font-size: 1.15em;
 	font-weight: 700;
 	text-align: center;
@@ -132,29 +132,8 @@ h2 + .section__intro {
 }
 
 .is-pressed .story__send {
-	background: #d96a28;
+	background: #e8b61a;
 	transform: scale(0.95);
-}
-
-/* Three problems, said plainly and large */
-
-.troubles ul {
-	padding: 0;
-	margin-top: 1.5rem;
-	list-style: none;
-}
-
-.troubles li {
-	padding-block: 1.125rem;
-	border-top: 1px solid var(--line);
-	font-size: clamp(1.375rem, 2.8vw, 2.125rem);
-	font-weight: 560;
-	line-height: 1.25;
-}
-
-.troubles h2 {
-	color: var(--accent);
-	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
 }
 
 /* Pieces of the sample site */
@@ -198,14 +177,14 @@ h2 + .section__intro {
 .piece--call .piece__picture {
 	height: 23rem;
 	align-items: start;
-	background: #dfe8e1;
+	background: var(--stone);
 }
 
 .piece--form img {
 	width: 17rem;
 	margin-top: 1.75rem;
 	border-radius: 4px;
-	box-shadow: 0 20px 34px -18px rgba(20, 48, 42, 0.6);
+	box-shadow: 0 20px 34px -18px rgba(52, 32, 20, 0.5);
 }
 
 /* Only the bottom of the phone fits, which is where the call button is. */
@@ -226,65 +205,68 @@ h2 + .section__intro {
 	padding: 0.75rem;
 }
 
-/* The sample site */
+/* The samples. Each picture and its name are one link. */
 
-.sample__text {
+.sample .section__intro {
+	max-width: 46ch;
+}
+
+.samples {
 	display: grid;
-	gap: 1.25rem;
-}
-
-.sample__text .button {
-	width: 100%;
-	margin-top: 1.5rem;
-}
-
-.sample__screens {
-	position: relative;
+	gap: 2.75rem;
 	margin-top: 2.5rem;
-	padding-bottom: 5rem;
+	padding: 0;
+	list-style: none;
 }
 
-.sample__screens .phone {
-	--phone-width: 8.5rem;
-
-	position: absolute;
-	right: 0;
-	bottom: 0;
-}
-
-.sample__screens .frame {
-	width: 88%;
-}
-
-/* The other samples: the whole card is the link */
-
-.sample__others {
-	display: grid;
-	gap: 2rem;
-	margin-top: 3rem;
-}
-
-.sample__others a {
+.samples a {
+	display: block;
 	color: var(--ink);
 	text-decoration: none;
 }
 
-.sample__others .frame {
+.samples__screens {
+	position: relative;
+	display: block;
+	padding-bottom: 1.5rem;
+}
+
+.samples__screens .frame {
+	width: 90%;
+}
+
+.samples__screens .phone {
+	--phone-width: 6.5rem;
+
+	position: absolute;
+	right: 0;
+	bottom: 0;
 	display: block;
 }
 
-.sample__name {
-	display: inline-block;
-	margin-top: 0.875rem;
+.samples .phone__screen {
+	display: block;
+}
+
+.samples__name {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	margin-top: 0.75rem;
 	font-size: 1.25rem;
 	font-weight: 640;
 	text-decoration: underline;
-	text-decoration-thickness: 1px;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
 	text-underline-offset: 0.3em;
 }
 
-.sample__others a:hover .sample__name {
+.samples a:hover .samples__name {
 	color: var(--accent);
+}
+
+.samples p {
+	max-width: 36ch;
 }
 
 /* How it works */
@@ -319,27 +301,33 @@ h2 + .section__intro {
 	margin-top: 0.375rem;
 }
 
-/* What you can count on */
+/* Custom work, for people the packages do not fit */
 
-.promises {
+.custom {
 	background: var(--pale);
 }
 
-.promises dl {
+.custom .wrap {
 	display: grid;
-	gap: 2rem 3rem;
-	margin-top: 2rem;
+	gap: 2.5rem;
 }
 
-.promises dt {
-	font-size: clamp(1.375rem, 2vw, 1.75rem);
-	font-weight: 680;
-	line-height: 1.2;
+.custom .actions {
+	margin-top: 1.75rem;
 }
 
-.promises dd {
-	max-width: 38ch;
-	margin: 0.5rem 0 0;
+.custom dl > div {
+	padding-block: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.custom dt {
+	font-size: 1.25rem;
+	font-weight: 640;
+}
+
+.custom dd {
+	margin: 0.25rem 0 0;
 }
 
 /* The form */
@@ -384,62 +372,37 @@ h2 + .section__intro {
 		align-items: center;
 	}
 
-	.sample__text {
-		grid-template-columns: 1fr 1fr;
-		gap: 2.5rem;
+	.samples {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
 	}
 
-	.sample__text .button {
-		width: auto;
-	}
-
-	.sample__screens {
-		margin-top: 3.5rem;
-		padding-bottom: 3rem;
-	}
-
-	.sample__screens .phone {
-		--phone-width: clamp(12rem, 20vw, 16rem);
-	}
-
-	.sample__others {
-		grid-template-columns: 1fr 1fr;
-		gap: 2.5rem;
-		margin-top: 4rem;
-	}
-
-	.promises dl {
-		grid-template-columns: 1fr 1fr;
+	.samples__screens .phone {
+		--phone-width: 5.5rem;
 	}
 
 	.stages ol {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: 1fr 1fr;
 		gap: 2.5rem;
 	}
 }
 
 @media (min-width: 64rem) {
-	.troubles > .wrap,
-	.promises > .wrap,
+	.stages ol {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.custom .wrap {
+		grid-template-columns: 5fr 6fr;
+		gap: 5rem;
+		align-items: center;
+	}
+
 	.plan > .wrap {
 		display: grid;
-		grid-template-columns: 4fr 8fr;
+		grid-template-columns: 5fr 7fr;
 		gap: 4rem;
 		align-items: start;
-	}
-
-	.plan > .wrap {
-		grid-template-columns: 5fr 7fr;
-	}
-
-	.troubles ul,
-	.promises dl {
-		margin-top: 0;
-	}
-
-	.troubles li:first-child {
-		padding-top: 0;
-		border-top: 0;
 	}
 }
 
@@ -448,8 +411,4 @@ h2 + .section__intro {
 	.story__send {
 		transition: none;
 	}
-}
-
-.stages + .prices {
-	padding-top: 0;
 }

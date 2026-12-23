@@ -68,7 +68,7 @@ $jhumel_next = array(
 			<h1><?php esc_html_e( 'Lead Engine', 'jhumel' ); ?></h1>
 			<p class="hero__lead"><?php esc_html_e( 'It catches every quote request, tells the owner, and has a reply ready to send.', 'jhumel' ); ?></p>
 			<div class="actions">
-				<a class="button" href="<?php echo esc_url( home_url( '/#lead-engine' ) ); ?>"><?php esc_html_e( 'Send a test request', 'jhumel' ); ?></a>
+				<a class="button" href="<?php echo esc_url( home_url( '/#demo' ) ); ?>"><?php esc_html_e( 'Send a test request', 'jhumel' ); ?></a>
 				<a class="link" href="<?php echo esc_url( $jhumel_dashboard_url ); ?>"><?php esc_html_e( 'Open the dashboard', 'jhumel' ); ?></a>
 			</div>
 			<p class="hero__note"><?php esc_html_e( 'This is my own demo project, not client work. The people and numbers in the pictures are made up.', 'jhumel' ); ?></p>

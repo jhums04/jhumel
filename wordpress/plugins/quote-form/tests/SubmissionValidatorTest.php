@@ -59,12 +59,22 @@ final class SubmissionValidatorTest extends TestCase {
 	}
 
 	/**
+	 * A busy owner can ask for a plan with only a name, a business, and an email address.
+	 */
+	public function test_accepts_a_free_plan_request_without_a_message(): void {
+		$result = $this->validate( $this->plan_request( array( 'message' => '' ) ) );
+
+		$this->assertSame( array(), $result['errors'] );
+		$this->assertNull( $result['values']['message'] );
+	}
+
+	/**
 	 * Every required field gets its own message.
 	 */
 	public function test_reports_each_missing_free_plan_field(): void {
 		$result = $this->validate( array( 'form' => 'plan' ) );
 
-		$this->assertSame( array( 'full_name', 'email', 'company', 'message' ), array_keys( $result['errors'] ) );
+		$this->assertSame( array( 'full_name', 'email', 'company' ), array_keys( $result['errors'] ) );
 	}
 
 	/**
