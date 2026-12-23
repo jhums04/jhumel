@@ -35,6 +35,7 @@ $jhumel_steps = array(
 		<div class="process__heading">
 			<h2><?php esc_html_e( 'How I work', 'jhumel' ); ?></h2>
 			<p class="section__intro"><?php esc_html_e( 'You deal with me from the first message to the last. There is no agency in between.', 'jhumel' ); ?></p>
+			<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
 		</div>
 		<ol class="steps">
 			<?php foreach ( $jhumel_steps as $jhumel_step ) : ?>

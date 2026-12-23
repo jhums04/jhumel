@@ -37,7 +37,7 @@ $jhumel_services = array(
 					<h3><?php echo esc_html( $jhumel_service['name'] ); ?></h3>
 					<p><?php echo esc_html( $jhumel_service['text'] ); ?></p>
 					<p class="offers__price"><?php echo esc_html( $jhumel_service['price'] ); ?></p>
-					<a class="link" href="<?php echo esc_url( $jhumel_service['link_url'] ); ?>"><?php echo esc_html( $jhumel_service['link_label'] ); ?></a>
+					<a class="button button--outline" href="<?php echo esc_url( $jhumel_service['link_url'] ); ?>"><?php echo esc_html( $jhumel_service['link_label'] ); ?></a>
 				</article>
 			<?php endforeach; ?>
 		</div>

@@ -172,6 +172,13 @@ main :is(p, li, dd) a:not(.button, .link),
 	color: var(--wp--preset--color--white);
 }
 
+/* For choices of equal weight, where a solid button would favor one. */
+.button--outline {
+	border: 2px solid var(--accent);
+	background: none;
+	color: var(--accent);
+}
+
 .link {
 	display: inline-flex;
 	align-items: center;
@@ -1028,18 +1035,9 @@ footer.wp-block-template-part {
 .package .button {
 	margin-top: auto;
 	padding-inline: 0.75rem;
-	border: 2px solid var(--accent);
-	background: none;
-	color: var(--accent);
-}
-
-.package .button:is(:hover, :focus-visible) {
-	background: var(--accent);
-	color: var(--wp--preset--color--white);
 }
 
 .package--main .button {
-	border-color: transparent;
 	background: var(--wp--preset--color--white);
 	color: var(--accent);
 }

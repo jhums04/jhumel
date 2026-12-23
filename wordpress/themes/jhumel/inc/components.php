@@ -281,7 +281,7 @@ function jhumel_print_website_prices( string $form_url ): void {
 							<li><?php echo esc_html( $item ); ?></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="button" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
+					<a class="button<?php echo $package['is_main'] ? '' : ' button--outline'; ?>" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
 				</article>
 			<?php endforeach; ?>
 		</div>

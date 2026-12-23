@@ -118,8 +118,8 @@
 	line-height: 1.1;
 }
 
-.offers article .link {
-	margin-top: 0.5rem;
+.offers article .button {
+	margin-top: 1rem;
 }
 
 .offers__custom {
@@ -411,6 +411,10 @@
 
 .process__heading .section__intro {
 	margin-top: 1rem;
+}
+
+.process__heading .button {
+	margin-top: 1.5rem;
 }
 
 .process {
