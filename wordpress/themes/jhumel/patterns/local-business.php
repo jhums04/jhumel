@@ -23,8 +23,8 @@ $jhumel_pieces = array(
 	array(
 		'name'   => 'form',
 		'image'  => 'sample-form.webp',
-		'width'  => 640,
-		'height' => 925,
+		'width'  => 638,
+		'height' => 966,
 		'alt'    => __( 'A sample quote form asking what needs cleaning, with four answers to tap.', 'jhumel' ),
 		'title'  => __( 'Quote requests get lost in calls and texts', 'jhumel' ),
 		'text'   => __( 'Customers answer a few quick questions, and you get an alert with their answers. Every request is in one place.', 'jhumel' ),
@@ -50,9 +50,9 @@ $jhumel_pieces = array(
 	array(
 		'name'   => 'area',
 		'image'  => 'sample-area.webp',
-		'width'  => 1000,
-		'height' => 546,
-		'alt'    => __( 'The towns a sample roofing company serves.', 'jhumel' ),
+		'width'  => 1120,
+		'height' => 436,
+		'alt'    => __( 'The towns a sample window cleaning company serves, beside a photo of a house.', 'jhumel' ),
 		'title'  => __( 'People nearby can’t find you', 'jhumel' ),
 		'text'   => __( 'Your site says where you work. With the Main package I also set up your Google Business Profile, the listing people see on Google and Maps.', 'jhumel' ),
 	),
