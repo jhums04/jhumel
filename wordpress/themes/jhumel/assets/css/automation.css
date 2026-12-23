@@ -219,6 +219,27 @@
 	font-weight: 650;
 }
 
+/* A way to the form after a section that may have made up a reader's mind */
+
+.next-step {
+	margin-top: 3rem;
+}
+
+.next-step p {
+	max-width: 40ch;
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.next-step .actions {
+	margin-top: 1.125rem;
+}
+
+.costs .actions {
+	margin-top: 1.75rem;
+}
+
 /* Lead Engine as proof */
 
 .proof > .wrap {
@@ -303,6 +324,18 @@
 }
 
 @media (min-width: 48rem) {
+	.next-step {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.next-step .actions {
+		flex: none;
+		margin-top: 0;
+	}
+
 	.change__pair {
 		grid-template-columns: 1fr 1fr;
 		grid-template-rows: auto repeat(4, auto);

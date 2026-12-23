@@ -187,6 +187,13 @@ $jhumel_questions = array(
 				</ol>
 			</div>
 		</div>
+		<div class="next-step">
+			<p><?php esc_html_e( 'Which job would you hand over first?', 'jhumel' ); ?></p>
+			<div class="actions">
+				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
+				<a class="link" href="#prices"><?php esc_html_e( 'See prices', 'jhumel' ); ?></a>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -213,6 +220,12 @@ $jhumel_questions = array(
 					<p class="stories__result"><?php echo esc_html( $jhumel_example['result'] ); ?></p>
 				</div>
 			<?php endforeach; ?>
+		</div>
+		<div class="next-step">
+			<p><?php esc_html_e( 'Is your task not here? Tell me how it’s done today, and I’ll tell you if it’s worth automating.', 'jhumel' ); ?></p>
+			<div class="actions">
+				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
+			</div>
 		</div>
 	</div>
 </section>
@@ -270,6 +283,9 @@ $jhumel_questions = array(
 				</div>
 			</dl>
 			<p><?php esc_html_e( 'You pay half to start and half before launch. Prices are in US dollars.', 'jhumel' ); ?></p>
+			<div class="actions">
+				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
+			</div>
 		</div>
 	</div>
 </section>
