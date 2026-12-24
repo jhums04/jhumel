@@ -1,9 +1,9 @@
 /*
- * Themes can set --quote-form-accent, --quote-form-accent-hover, --quote-form-accent-hover-text, and
- * --quote-form-button-radius to match their own buttons, focus rings, and checkboxes.
+ * Quote form. Colors and sizes come from the theme's presets when present, with fallbacks so the form also works on
+ * any other theme.
  *
- * Quote form. Colors and sizes come from the theme's presets when present,
- * with fallbacks so the form also works on any other theme.
+ * Themes can set --quote-form-accent, --quote-form-accent-hover, --quote-form-accent-hover-text, and
+ * --quote-form-button-radius to match their own buttons and focus rings.
  */
 
 .quote-form-wrapper {
@@ -15,60 +15,59 @@
 	display: none;
 }
 
-.quote-form {
+.quote-form,
+.quote-form__details-body,
+.quote-form__process,
+.quote-form__row {
 	display: grid;
-	gap: 1.5rem;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
 }
 
-.quote-form__group {
+.quote-form p,
+.quote-form__success p {
 	margin: 0;
-	padding: 0;
-	border: 0;
-	min-width: 0;
 }
 
 .quote-form__field {
 	display: grid;
 	gap: 0.5rem;
+	align-content: start;
 }
 
 .quote-form__label {
-	display: block;
-	padding: 0;
 	font-weight: 600;
 }
 
-.quote-form__group > .quote-form__label {
-	margin-bottom: 0.5rem;
-}
-
-.quote-form__optional {
-	font-weight: 400;
+.quote-form__hint,
+.quote-form__privacy {
 	color: var(--wp--preset--color--gray-600, #525252);
+	font-size: var(--wp--preset--font-size--small, 0.9375rem);
 }
 
 .quote-form__input {
 	box-sizing: border-box;
 	width: 100%;
+	min-height: 3rem;
 	padding: 0.75rem;
-	border: 1px solid var(--wp--preset--color--gray-200, #e5e5e5);
+	border: 1px solid #757575;
 	border-radius: 4px;
 	background-color: var(--wp--preset--color--white, #fff);
 	color: inherit;
 	font: inherit;
+	/* Below 16px, iPhones zoom the page when a field is tapped. */
+	font-size: max(1rem, 16px);
 }
 
-.quote-form__input:focus,
-.quote-form__checkbox:focus-visible,
-.quote-form__submit:focus-visible,
-.quote-form__next:focus-visible,
-.quote-form__back:focus-visible {
-	outline: 2px solid var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
+textarea.quote-form__input {
+	min-height: 7rem;
+	resize: vertical;
+}
+
+.quote-form :is(input, select, textarea, button, summary, a):focus-visible,
+.quote-form__status:focus-visible {
+	outline: 3px solid var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
 	outline-offset: 2px;
-}
-
-.quote-form__input:focus {
-	border-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
 }
 
 /* A 2px red edge without changing the field's size: 1px border plus a 1px inset shadow. */
@@ -77,66 +76,10 @@
 	box-shadow: inset 0 0 0 1px var(--wp--preset--color--error, #b91c1c);
 }
 
-.quote-form__group:has(.quote-form__error:not([hidden])) .quote-form__option {
-	border-color: var(--wp--preset--color--error, #b91c1c);
-}
-
-.quote-form__options {
-	display: grid;
-	gap: 0.5rem;
-}
-
-.quote-form__option {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.25rem 0.75rem;
-	padding: 0.75rem;
-	border: 1px solid var(--wp--preset--color--gray-200, #e5e5e5);
-	border-radius: 4px;
-	background-color: var(--wp--preset--color--white, #fff);
-	cursor: pointer;
-}
-
-.quote-form__option:has(:checked) {
-	border-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-}
-
-.quote-form__checkbox {
-	width: 1.125rem;
-	height: 1.125rem;
-	margin: 0;
-	accent-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-}
-
-.quote-form__option-label {
-	flex: 1;
-}
-
-.quote-form__option-price {
-	color: var(--wp--preset--color--gray-600, #525252);
-}
-
-.quote-form__estimate {
-	margin: 0;
-	font-size: var(--wp--preset--font-size--medium, 1.25rem);
-	font-weight: 700;
-}
-
-.quote-form__row {
-	display: grid;
-	gap: 1.5rem;
-}
-
 .quote-form__error,
 .quote-form__status {
-	margin: 0;
 	color: var(--wp--preset--color--error, #b91c1c);
 	font-weight: 600;
-}
-
-.quote-form__group .quote-form__error {
-	margin-top: 0.5rem;
 }
 
 .quote-form__status {
@@ -145,6 +88,93 @@
 	border-left-width: 4px;
 	border-radius: 4px;
 	background-color: var(--wp--preset--color--error-background, #fef2f2);
+	overflow-wrap: anywhere;
+}
+
+.quote-form__status ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.quote-form__status a {
+	display: inline-block;
+	padding-block: 0.25rem;
+	color: inherit;
+}
+
+/* The trade and package the visitor picked before reaching the form */
+
+.quote-form__chosen {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
+	background-color: var(--wp--preset--color--gray-50, #f5f5f5);
+}
+
+.quote-form__link {
+	flex: none;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0 0.25rem;
+	border: 0;
+	background: none;
+	color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.quote-form__details summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+.quote-form__details summary::-webkit-details-marker {
+	display: none;
+}
+
+.quote-form__details summary::before {
+	content: "+";
+	width: 1rem;
+	color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
+	font-size: 1.5rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.quote-form__details[open] summary::before {
+	content: "\2212";
+}
+
+.quote-form__details-body {
+	padding-top: 1rem;
+}
+
+.quote-form__check {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	cursor: pointer;
+}
+
+.quote-form__check input {
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin: 0;
+	accent-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
 }
 
 /* Read by screen readers, hidden on screen. */
@@ -152,17 +182,14 @@
 	position: absolute;
 	width: 1px;
 	height: 1px;
-	margin: -1px;
-	padding: 0;
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
-	border: 0;
 }
 
-.quote-form__submit,
-.quote-form__next {
+.quote-form__submit {
 	justify-self: start;
+	min-height: 3rem;
 	padding: 0.75rem 1.25rem;
 	border: 0;
 	border-radius: var(--quote-form-button-radius, 4px);
@@ -173,19 +200,14 @@
 	cursor: pointer;
 }
 
-.quote-form__submit:hover,
-.quote-form__next:hover {
+.quote-form__submit:hover {
 	background-color: var(--quote-form-accent-hover, var(--wp--preset--color--blue-dark, #1e3a8a));
 	color: var(--quote-form-accent-hover-text, var(--wp--preset--color--white, #fff));
 }
 
-.quote-form__submit:disabled {
+.quote-form__submit:is(:disabled, [aria-disabled="true"]) {
 	background-color: var(--wp--preset--color--gray-600, #525252);
-	cursor: wait;
-}
-
-.quote-form__noscript {
-	margin: 0;
+	cursor: default;
 }
 
 .quote-form__success {
@@ -198,180 +220,10 @@
 	background-color: var(--wp--preset--color--success-background, #f0fdf4);
 }
 
-.quote-form__success p {
-	margin: 0;
-}
-
 .quote-form__success-title {
 	color: var(--wp--preset--color--success, #15803d);
 	font-size: var(--wp--preset--font-size--medium, 1.25rem);
 	font-weight: 700;
-}
-
-/* A quieter outline button than Send, so the success message stays the main thing in the panel. */
-.quote-form__again {
-	justify-self: start;
-	margin-top: 0.5rem;
-	padding: 0.625rem 1rem;
-	border: 1px solid var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	border-radius: var(--quote-form-button-radius, 4px);
-	background-color: transparent;
-	color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	font: inherit;
-	font-weight: 600;
-	cursor: pointer;
-}
-
-.quote-form__again:hover {
-	background-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	color: var(--wp--preset--color--white, #fff);
-}
-
-.quote-form__again:focus-visible {
-	outline: 2px solid var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	outline-offset: 2px;
-}
-
-/*
- * Project brief: choices as tap-friendly chips. The real checkbox or radio stays in the page (visually hidden)
- * so keyboards, screen readers, and form validation work as usual; the chip shows its state.
- */
-.quote-form__chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-}
-
-.quote-form__chip {
-	position: relative;
-	cursor: pointer;
-}
-
-.quote-form__chip-input {
-	position: absolute;
-	opacity: 0;
-	inset: 0;
-	margin: 0;
-	cursor: pointer;
-}
-
-.quote-form__chip span {
-	display: inline-flex;
-	align-items: center;
-	min-height: 2.75rem;
-	padding: 0 1rem;
-	border: 1px solid var(--wp--preset--color--gray-200, #e5e5e5);
-	border-radius: 999px;
-	background-color: var(--wp--preset--color--white, #fff);
-	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.quote-form__chip:hover span {
-	border-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-}
-
-.quote-form__chip-input:checked + span {
-	border-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	background-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	color: var(--wp--preset--color--white, #fff);
-}
-
-.quote-form__chip-input:focus-visible + span {
-	outline: 2px solid var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-	outline-offset: 2px;
-}
-
-.quote-form__group:has(.quote-form__error:not([hidden])) .quote-form__chip span {
-	border-color: var(--wp--preset--color--error, #b91c1c);
-}
-
-.quote-form__input::placeholder {
-	color: var(--wp--preset--color--gray-600, #525252);
-	opacity: 0.8;
-}
-
-/*
- * Project brief steps. The step list shows where the visitor is: done steps and the current one are filled in.
- * Each step ends with its buttons on one row, Back on the left and the way forward on the right.
- */
-.quote-form__stepper {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 0.5rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	font-size: var(--wp--preset--font-size--small, 0.875rem);
-}
-
-.quote-form__stepper-item {
-	display: grid;
-	gap: 0.5rem;
-	color: var(--wp--preset--color--gray-600, #525252);
-}
-
-.quote-form__stepper-item::before {
-	content: "";
-	height: 4px;
-	border-radius: 999px;
-	background-color: var(--wp--preset--color--gray-200, #e5e5e5);
-}
-
-.quote-form__stepper-item.is-current,
-.quote-form__stepper-item.is-done {
-	color: inherit;
-}
-
-.quote-form__stepper-item.is-current {
-	font-weight: 600;
-}
-
-.quote-form__stepper-item:is(.is-current, .is-done)::before {
-	background-color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-}
-
-.quote-form__step {
-	display: grid;
-	gap: 1.5rem;
-}
-
-/* Steps take focus only from the script, to announce the step; the step list already shows it on screen. */
-.quote-form__step:focus {
-	outline: none;
-}
-
-.quote-form__actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-}
-
-.quote-form__actions > :last-child {
-	margin-inline-start: auto;
-}
-
-.quote-form__back {
-	padding: 0.75rem 0.25rem;
-	border: 0;
-	background: none;
-	color: inherit;
-	font: inherit;
-	font-weight: 600;
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-	cursor: pointer;
-}
-
-.quote-form__back:hover {
-	color: var(--quote-form-accent, var(--wp--preset--color--blue, #1d4ed8));
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.quote-form__chip span {
-		transition: none;
-	}
 }
 
 @container (min-width: 32rem) {

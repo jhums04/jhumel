@@ -1,7 +1,6 @@
 /* The automation page. Shared styles are in style.css. */
 
 /* The inbox: a dot and a word show what was done with each email. */
-
 .inbox {
 	box-sizing: border-box;
 	align-self: start;
@@ -10,6 +9,15 @@
 	border-radius: 14px;
 	background: var(--wp--preset--color--white);
 	box-shadow: var(--shadow);
+}
+
+.inbox__heading {
+	font-size: 1.5rem;
+}
+
+.inbox__heading + p {
+	margin-block: 0.25rem 0.5rem;
+	color: var(--soft);
 }
 
 .inbox__top {
@@ -80,30 +88,7 @@
 	visibility: hidden;
 }
 
-.inbox__note {
-	padding-top: 0.875rem;
-	border-top: 1px solid var(--line);
-	color: var(--soft);
-	font-size: var(--wp--preset--font-size--small);
-}
-
-/* The problems, said plainly and large */
-
-.week ul {
-	margin-top: 1.5rem;
-	padding: 0;
-	list-style: none;
-}
-
-.week li {
-	padding-block: 1rem;
-	border-top: 1px solid var(--line);
-	font-size: clamp(1.1875rem, 2vw, 1.5rem);
-	font-weight: 560;
-	line-height: 1.3;
-}
-
-/* The same request twice. The four steps line up, so each one can be compared with the one beside it. */
+/* The same request, by hand and with the setup */
 
 .change {
 	background: var(--pale);
@@ -127,151 +112,38 @@
 	box-shadow: var(--shadow);
 }
 
-.change ol {
-	margin-top: 0.75rem;
-	padding: 0;
-	list-style: none;
-	counter-reset: step;
-}
-
-.change li {
-	display: grid;
-	grid-template-columns: 2rem 1fr;
-	align-content: start;
-	padding-block: 0.875rem;
-	border-top: 1px solid var(--line);
-	color: var(--soft);
-	counter-increment: step;
-}
-
-.change li::before {
-	content: counter(step);
-	font-weight: 680;
-}
-
-.change__after li {
-	color: var(--ink);
-	font-weight: 560;
-}
-
-.change__after li::before {
-	color: var(--accent);
-}
-
-/* What the owner gets, and what owning it means */
-
-.gains dl,
-.yours dl {
-	display: grid;
-	gap: 2rem 3rem;
-	margin-top: 2rem;
-}
-
-.gains dt,
-.yours dt {
-	font-size: clamp(1.25rem, 2vw, 1.5rem);
-	font-weight: 680;
-	line-height: 1.2;
-}
-
-.gains dd,
-.yours dd {
+.change h3 + p {
 	max-width: 44ch;
-	margin: 0.5rem 0 0;
+	margin-top: 0.75rem;
 }
 
-.yours {
-	background: var(--stone);
-}
-
-/* Examples, told as short stories */
+/* Other tasks, as a plain list */
 
 .examples {
 	background: var(--pale);
 }
 
-.examples .section__intro {
-	max-width: 46ch;
-	margin-top: 1rem;
-}
-
-.stories {
+.examples dl {
 	display: grid;
-	gap: 2.25rem 4rem;
-	margin-top: 2.5rem;
+	gap: 1.5rem 4rem;
+	margin-block: 2rem;
 }
 
-.stories > div {
-	padding-top: 1.25rem;
-	border-top: 1px solid #b9aa94;
+.examples dt {
+	font-size: 1.25rem;
+	font-weight: 640;
 }
 
-.stories h3 {
-	font-size: 1.5rem;
-}
-
-.stories p {
-	max-width: 48ch;
-	margin-top: 0.625rem;
-}
-
-.stories .stories__result {
-	font-weight: 650;
+.examples dd {
+	max-width: 44ch;
+	margin: 0.25rem 0 0;
 }
 
 .costs .actions {
 	margin-top: 1.75rem;
 }
 
-/* Lead Engine as proof */
-
-.proof > .wrap {
-	display: grid;
-	gap: 2.5rem;
-}
-
-.proof p {
-	max-width: 40ch;
-	margin-top: 1rem;
-	font-size: var(--wp--preset--font-size--medium);
-}
-
-.proof .actions {
-	margin-top: 1.5rem;
-}
-
-/* How I work */
-
-.handover ol {
-	display: grid;
-	gap: 1.75rem;
-	margin-top: 2rem;
-	padding: 0;
-	list-style: none;
-	counter-reset: step;
-}
-
-.handover li {
-	padding-top: 1rem;
-	border-top: 3px solid var(--brass);
-	counter-increment: step;
-}
-
-.handover h3::before {
-	content: counter(step) ". ";
-	color: var(--accent);
-}
-
-.handover p {
-	max-width: 36ch;
-	margin-top: 0.5rem;
-}
-
 /* Prices, as two plain lines rather than cards */
-
-.costs {
-	background: var(--pale);
-}
 
 .costs > .wrap {
 	display: grid;
@@ -309,32 +181,15 @@
 @media (min-width: 48rem) {
 	.change__pair {
 		grid-template-columns: 1fr 1fr;
-		grid-template-rows: auto repeat(4, auto);
-		gap: 0 2rem;
+		gap: 2rem;
 	}
 
 	.change__pair > div {
-		display: grid;
-		grid-row: span 5;
-		grid-template-rows: subgrid;
 		padding: 2rem;
 	}
 
-	.change ol {
-		display: grid;
-		grid-row: span 4;
-		grid-template-rows: subgrid;
-	}
-
-	.stories,
-	.gains dl,
-	.yours dl {
+	.examples dl {
 		grid-template-columns: 1fr 1fr;
-	}
-
-	.handover ol {
-		grid-template-columns: 1fr 1fr;
-		gap: 2.5rem;
 	}
 }
 
@@ -344,39 +199,13 @@
 		padding: 1.5rem 1.75rem;
 	}
 
-	.week > .wrap {
-		display: grid;
-		grid-template-columns: 4fr 8fr;
-		gap: 4rem;
-	}
-
-	.week ul {
-		margin-top: 0;
-	}
-
-	.week li:first-child {
-		padding-top: 0;
-		border-top: 0;
-	}
-
-	.gains dl,
-	.yours dl {
-		grid-template-columns: repeat(3, 1fr);
-		gap: 3rem;
-	}
-
-	.proof > .wrap {
-		grid-template-columns: 5fr 7fr;
-		gap: 5rem;
-		align-items: center;
-	}
-
-	.handover ol {
-		grid-template-columns: repeat(4, 1fr);
-	}
-
 	.costs > .wrap {
 		grid-template-columns: 4fr 8fr;
 		gap: 4rem;
 	}
+}
+
+.costs__intro {
+	max-width: 36ch;
+	margin-block: 1rem 0.5rem;
 }

@@ -1,12 +1,13 @@
 /**
- * Clearline's price calculator. The prices are made up for the sample and come from the page. "Get a free quote" fills
- * in the quote form's first two questions, so nobody answers them twice.
+ * Clearline's price calculator. The prices are made up for the sample and come from the page. "Use this in the sample
+ * quote" fills in the quote form's first two questions, so nobody answers them twice.
  */
 ( function () {
 	'use strict';
 
 	const calculator = document.querySelector( '[data-calculator]' );
-	const quote = document.querySelector( '[data-quote]' );
+	const quoteForm = document.querySelector( '[data-quote] form' );
+	const countChoices = Array.from( quoteForm.querySelectorAll( '[name="question-1"]' ) );
 	const prices = JSON.parse( calculator.dataset.prices );
 	const { windows, stories, sides, screens } = calculator.elements;
 	const total = calculator.querySelector( '[data-role="total"]' );
@@ -25,11 +26,17 @@
 	}
 
 	function answerQuote() {
-		const homes = quote.querySelectorAll( '[name="question-0"]' );
-		const counts = quote.querySelectorAll( '[name="question-1"]' );
+		const range = Math.min( Math.floor( ( windowCount() - 1 ) / 10 ), countChoices.length - 1 );
 
-		homes[ Number( stories.value ) - 1 ].checked = true;
-		counts[ Math.min( Math.floor( ( windowCount() - 1 ) / 10 ), counts.length - 1 ) ].checked = true;
+		quoteForm.reset();
+		quoteForm.querySelectorAll( '[name="question-0"]' )[ Number( stories.value ) - 1 ].checked = true;
+		countChoices[ range ].checked = true;
+		countChoices[ range ].dataset.exact = windowCount() + ( windowCount() === 1 ? ' window' : ' windows' );
+	}
+
+	// Picking a range by hand, or starting again, replaces the exact count.
+	function forgetExactCount() {
+		countChoices.forEach( ( choice ) => delete choice.dataset.exact );
 	}
 
 	calculator.querySelectorAll( '[data-change]' ).forEach( ( button ) => {
@@ -43,6 +50,8 @@
 	windows.addEventListener( 'change', () => {
 		windows.value = String( windowCount() );
 	} );
+	countChoices.forEach( ( choice ) => choice.addEventListener( 'change', forgetExactCount ) );
+	quoteForm.addEventListener( 'reset', forgetExactCount );
 	calculator.addEventListener( 'submit', ( event ) => event.preventDefault() );
 	calculator.querySelector( '[data-role="use"]' ).addEventListener( 'click', answerQuote );
 	showTotal();

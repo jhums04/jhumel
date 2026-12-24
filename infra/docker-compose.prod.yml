@@ -47,8 +47,6 @@ services:
       WORDPRESS_LOGGED_IN_SALT: ${WORDPRESS_LOGGED_IN_SALT:?set WORDPRESS_LOGGED_IN_SALT in infra/.env.prod}
       WORDPRESS_NONCE_SALT: ${WORDPRESS_NONCE_SALT:?set WORDPRESS_NONCE_SALT in infra/.env.prod}
       JHUMEL_DASHBOARD_URL: ${DASHBOARD_URL:?set DASHBOARD_URL in infra/.env.prod}
-      JHUMEL_DEMO_EMAIL: ${DEMO_EMAIL:?set DEMO_EMAIL in infra/.env.prod}
-      JHUMEL_DEMO_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD in infra/.env.prod}
       JHUMEL_GOOGLE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
       # $$ is a literal $ for PHP; a single $ would be read by Compose as a variable.
       WORDPRESS_CONFIG_EXTRA: |
@@ -57,8 +55,6 @@ services:
         // A server cron runs scheduled tasks (the form's delivery retries) every 5 minutes; see SERVER_SETUP.md.
         define( 'DISABLE_WP_CRON', true );
         define( 'JHUMEL_DASHBOARD_URL', getenv( 'JHUMEL_DASHBOARD_URL' ) );
-        define( 'JHUMEL_DEMO_EMAIL', getenv( 'JHUMEL_DEMO_EMAIL' ) );
-        define( 'JHUMEL_DEMO_PASSWORD', getenv( 'JHUMEL_DEMO_PASSWORD' ) );
         define( 'JHUMEL_GOOGLE_VERIFICATION', getenv( 'JHUMEL_GOOGLE_VERIFICATION' ) );
         // Behind Caddy. WordPress is reachable only through Caddy, and Caddy replaces any X-Forwarded-For sent by
         // the visitor, so its first entry is the real visitor IP. The form's rate limiter relies on this.

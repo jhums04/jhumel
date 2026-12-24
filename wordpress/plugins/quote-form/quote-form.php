@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Quote Form
- * Description:       Quote form with a live price estimate. Saves every submission and delivers it to n8n.
+ * Description:       Project and free plan forms. Saves every submission and delivers it to n8n.
  * Version:           0.1.0
  * Requires at least: 6.6
  * Requires PHP:      8.1

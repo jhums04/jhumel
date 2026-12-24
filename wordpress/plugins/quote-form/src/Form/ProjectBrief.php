@@ -1,6 +1,6 @@
 <?php
 /**
- * The choices on the "Start a project" brief.
+ * The choices on the project brief, which Inquiry replaced.
  *
  * @package QuoteForm
  */
@@ -9,7 +9,8 @@ namespace QuoteForm\Form;
 
 /**
  * The brief asks what kind of help is needed and a timeline, with no price calculator and no budget question:
- * scope is agreed on the call, so the brief stays open. Keys are what gets stored and sent to n8n.
+ * scope is agreed on the call, so the brief stays open. Keys are what gets stored and sent to n8n. No page shows it
+ * any more, but briefs from pages opened before the change are still accepted.
  */
 final class ProjectBrief {
 

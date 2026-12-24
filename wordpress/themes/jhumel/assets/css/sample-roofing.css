@@ -146,7 +146,7 @@ h3 {
 	margin-top: 0.25rem;
 }
 
-/* The roof check: tick what you see on the left, get advice on the right. */
+/* The roof check: tick what you see on the left, see the request on the right. */
 
 main > section.signs {
 	max-width: none;
@@ -197,26 +197,19 @@ main > section.signs {
 	accent-color: var(--link);
 }
 
-.check__advice {
+.check__request {
 	margin-top: 1.75rem;
 	padding: 1.5rem;
 	border-left: 6px solid var(--link);
 	background: #fff;
 }
 
-.check__advice.is-urgent {
-	border-color: var(--accent);
+.check__request ul {
+	margin: 0.5rem 0 0;
+	padding-left: 1.25rem;
 }
 
-.check__advice h3 {
-	font-size: 1.75rem;
-}
-
-.check__advice p {
-	margin-top: 0.5rem;
-}
-
-.check__advice .btn {
+.check__request .btn {
 	margin-top: 1.25rem;
 }
 

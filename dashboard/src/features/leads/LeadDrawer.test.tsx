@@ -42,8 +42,8 @@ describe('LeadDrawer', () => {
 
     expect(await screen.findByRole('dialog', { name: 'Maria Santos' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'maria@acme.dev' })).toHaveAttribute('href', 'mailto:maria@acme.dev')
-    expect(screen.getByRole('list', { name: 'Services' })).toHaveTextContent('Full lead-to-CRM system')
-    expect(screen.getByRole('list', { name: 'Services' })).toHaveTextContent('n8n automation workflow')
+    expect(screen.getByRole('list', { name: 'Services' })).toHaveTextContent('Lead system')
+    expect(screen.getByRole('list', { name: 'Services' })).toHaveTextContent('One automation')
     expect(screen.getByText('Clear scope and an urgent timeline.')).toBeInTheDocument()
     expect(screen.getByLabelText('Subject')).toHaveValue('Your lead system quote')
     expect(await screen.findByText('Moved from New to Contacted')).toBeInTheDocument()
@@ -66,6 +66,15 @@ describe('LeadDrawer', () => {
     await userEvent.type(subject, 'Quick question about your quote')
 
     expect(subject).toHaveValue('Quick question about your quote')
+  })
+
+  it('previews a demo reply instead of sending it', async () => {
+    renderDrawer({ lead: createTestLeadDetails({ organizations: { is_demo: true } }) })
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Preview reply' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('Nothing was sent or saved.')
+    expect(screen.queryByRole('button', { name: 'Send reply' })).not.toBeInTheDocument()
   })
 
   it('explains that the draft is coming for a lead that is not scored yet', async () => {

@@ -16,6 +16,7 @@ require_once __DIR__ . '/inc/components.php';
 add_action( 'init', 'jhumel_register_pattern_category' );
 add_action( 'init', 'jhumel_remove_emoji_support' );
 add_action( 'init', 'jhumel_remove_comment_support' );
+add_action( 'init', 'jhumel_remove_extra_skip_link' );
 
 add_filter( 'comments_open', '__return_false' );
 add_filter( 'pings_open', '__return_false' );
@@ -43,6 +44,14 @@ function jhumel_remove_emoji_support(): void {
 	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
 	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+}
+
+/**
+ * Removes the skip link WordPress adds to block themes. The header and the sample sites print their own.
+ */
+function jhumel_remove_extra_skip_link(): void {
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
+	remove_action( 'wp_footer', 'the_block_template_skip_link' );
 }
 
 /**

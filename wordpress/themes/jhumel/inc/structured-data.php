@@ -5,6 +5,8 @@
  * @package Jhumel
  */
 
+use QuoteForm\Catalog;
+
 add_action( 'wp_head', 'jhumel_output_structured_data' );
 
 /**
@@ -40,21 +42,14 @@ function jhumel_structured_data(): ?array {
 	if ( is_page( 'local-business' ) ) {
 		return jhumel_service_data(
 			__( 'Websites for local service businesses', 'jhumel' ),
-			array(
-				jhumel_offer_data( __( 'Starter', 'jhumel' ), array( 'price' => 900 ) ),
-				jhumel_offer_data( __( 'Main', 'jhumel' ), array( 'price' => 1500 ) ),
-				jhumel_offer_data( __( 'Lead system', 'jhumel' ), array( 'minPrice' => 2500 ) ),
-			)
+			array( 'starter', 'main', 'lead' )
 		);
 	}
 
 	if ( is_page( 'automation' ) ) {
 		return jhumel_service_data(
 			__( 'Small business automation', 'jhumel' ),
-			array(
-				jhumel_offer_data( __( 'One automation', 'jhumel' ), array( 'minPrice' => 400 ) ),
-				jhumel_offer_data( __( 'A full lead system', 'jhumel' ), array( 'minPrice' => 2500 ) ),
-			)
+			array( 'automation', 'lead' )
 		);
 	}
 
@@ -70,31 +65,35 @@ function jhumel_structured_data(): ?array {
 }
 
 /**
- * One package and its price in US dollars.
+ * One offer and its price in US dollars.
  *
- * @param string             $name  Package name.
- * @param array<string, int> $price "price" when it is fixed, "minPrice" when it starts there.
+ * @param string $key Offer key in the plugin's catalog.json.
  * @return array<string, mixed>
  */
-function jhumel_offer_data( string $name, array $price ): array {
+function jhumel_offer_data( string $key ): array {
+	$offer        = Catalog::offer( $key );
+	$price_field  = 'fixed' === $offer['price_basis'] ? 'price' : 'minPrice';
+	$whole_amount = intdiv( $offer['amount_cents'], 100 );
+
 	return array(
 		'@type'              => 'Offer',
-		'name'               => $name,
+		'name'               => $offer['name'],
 		'priceSpecification' => array(
 			'@type'         => 'PriceSpecification',
-			'priceCurrency' => 'USD',
-		) + $price,
+			'priceCurrency' => Catalog::load()['currency'],
+			$price_field    => $whole_amount,
+		),
 	);
 }
 
 /**
  * A service and what it costs.
  *
- * @param string                     $name   What the service is.
- * @param list<array<string, mixed>> $offers Packages from jhumel_offer_data().
+ * @param string   $name       What the service is.
+ * @param string[] $offer_keys Offer keys in the plugin's catalog.json.
  * @return array<string, mixed>
  */
-function jhumel_service_data( string $name, array $offers ): array {
+function jhumel_service_data( string $name, array $offer_keys ): array {
 	return array(
 		'@type'       => 'Service',
 		'name'        => $name,
@@ -105,7 +104,7 @@ function jhumel_service_data( string $name, array $offers ): array {
 			'name'  => __( 'Jhumel Builds', 'jhumel' ),
 			'url'   => home_url( '/' ),
 		),
-		'offers'      => $offers,
+		'offers'      => array_map( 'jhumel_offer_data', $offer_keys ),
 	);
 }
 
@@ -118,7 +117,7 @@ function jhumel_service_data( string $name, array $offers ): array {
 function jhumel_project_trail_data( string $project ): array {
 	$trail = array(
 		__( 'Home', 'jhumel' ) => home_url( '/' ),
-		__( 'Work', 'jhumel' ) => home_url( '/#work' ),
+		__( 'Examples', 'jhumel' ) => home_url( '/#work' ),
 		$project               => get_permalink(),
 	);
 	$items = array();

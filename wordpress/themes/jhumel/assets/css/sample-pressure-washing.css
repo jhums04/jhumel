@@ -158,6 +158,30 @@ h3 {
 	outline-offset: 3px;
 }
 
+.compare__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.625rem 1rem;
+	margin-top: 1rem;
+}
+
+.compare__buttons .btn {
+	min-height: 3rem;
+	padding-inline: 1.25rem;
+}
+
+.compare__caption {
+	margin-top: 0.75rem;
+}
+
+.cell-label {
+	display: block;
+	margin-top: 0.5rem;
+	color: var(--text);
+	font-size: 0.875rem;
+	font-weight: 420;
+}
+
 .area ul {
 	display: flex;
 	flex-wrap: wrap;
@@ -297,6 +321,10 @@ h3 {
 
 	.compare img {
 		height: clamp(22rem, 40vw, 32rem);
+	}
+
+	.cell-label {
+		display: none;
 	}
 
 	.surfaces table {

@@ -5,6 +5,8 @@
  * @package Jhumel
  */
 
+use QuoteForm\Catalog;
+
 /**
  * The site's public email address.
  */
@@ -18,6 +20,23 @@ function jhumel_print_email_link(): void {
 }
 
 /**
+ * Prints a link to another website. It opens in a new tab, so this site stays open behind it.
+ *
+ * @param string $url       Address.
+ * @param string $label     Link text.
+ * @param string $css_class Class for the link.
+ */
+function jhumel_print_external_link( string $url, string $label, string $css_class ): void {
+	printf(
+		'<a class="%1$s" href="%2$s" target="_blank" rel="noopener">%3$s<span class="visually-hidden"> %4$s</span></a>',
+		esc_attr( $css_class ),
+		esc_url( $url ),
+		esc_html( $label ),
+		esc_html__( '(opens in a new tab)', 'jhumel' )
+	);
+}
+
+/**
  * Prints the wall with sunlight falling through a window: the background behind the hero, one project, and the forms.
  */
 function jhumel_print_window_light(): void {
@@ -25,22 +44,17 @@ function jhumel_print_window_light(): void {
 }
 
 /**
- * Prints an arrow drawn in the text's color.
- */
-function jhumel_print_arrow(): void {
-	echo '<svg class="arrow" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-}
-
-/**
  * Prints a phone's lock screen with a new quote request on it.
+ *
+ * @param string $alert What the customer asked for.
  */
-function jhumel_print_lock_screen_phone(): void {
+function jhumel_print_lock_screen_phone( string $alert ): void {
 	?>
 	<div class="phone" data-phone>
 		<div class="phone__screen phone__screen--lock">
 			<span class="phone__camera"></span>
 			<p class="phone__clock"><span><?php esc_html_e( 'Tuesday', 'jhumel' ); ?></span><b>10:42</b></p>
-			<?php jhumel_print_phone_alert( __( 'New quote request', 'jhumel' ), jhumel_trades()[ JHUMEL_DEFAULT_TRADE ]['alert'], __( 'Call Maria', 'jhumel' ) ); ?>
+			<?php jhumel_print_phone_alert( $alert ); ?>
 		</div>
 	</div>
 	<?php
@@ -49,17 +63,14 @@ function jhumel_print_lock_screen_phone(): void {
 /**
  * Prints the alert an owner gets on their phone.
  *
- * @param string $title  First line.
- * @param string $text   What the customer asked for.
- * @param string $action What the owner can do from the alert.
+ * @param string $text What the customer asked for.
  */
-function jhumel_print_phone_alert( string $title, string $text, string $action ): void {
+function jhumel_print_phone_alert( string $text ): void {
 	?>
 	<div class="phone-alert" data-phone-alert>
 		<p class="phone-alert__from"><i></i><?php esc_html_e( 'Your website', 'jhumel' ); ?><em><?php esc_html_e( 'now', 'jhumel' ); ?></em></p>
-		<p class="phone-alert__title"><?php echo esc_html( $title ); ?></p>
+		<p class="phone-alert__title"><?php esc_html_e( 'New quote request', 'jhumel' ); ?></p>
 		<p data-role="alert-text"><?php echo esc_html( $text ); ?></p>
-		<p class="phone-alert__action"><?php echo esc_html( $action ); ?></p>
 	</div>
 	<?php
 }
@@ -125,42 +136,83 @@ function jhumel_print_screenshot_viewer(): void {
 }
 
 /**
- * Prints the reply time and the email address, for people who would rather write than fill in a form.
+ * Where this page's "Get a free plan" leads: its own form, or the homepage's with the page's subject filled in.
  */
-function jhumel_print_contact_details(): void {
-	?>
-	<div class="contact__details">
-		<p><?php esc_html_e( 'I reply within one business day.', 'jhumel' ); ?></p>
-		<p><?php esc_html_e( 'Prefer email?', 'jhumel' ); ?> <?php jhumel_print_email_link(); ?></p>
-	</div>
-	<?php
+function jhumel_plan_url(): string {
+	return match ( true ) {
+		is_page( 'local-business' )                 => '#free-plan',
+		is_front_page() || is_page( 'automation' )  => '#contact',
+		is_page( 'lead-engine' )                    => home_url( '/?need=lead#contact' ),
+		is_page( 'serviceops' )                     => home_url( '/?need=crews#contact' ),
+		default                                     => home_url( '/#contact' ),
+	};
 }
 
 /**
- * Prints the contact section with the project form.
+ * Prints the section with the private request form.
  *
- * @param string $title Heading.
- * @param string $intro What the visitor gets back.
+ * @param string $anchor The section's id.
+ * @param string $title  Heading.
+ * @param string $page   Which page this is, by the plugin's page key.
+ * @param string $need   What the page is about, by the plugin's need key, or ''.
  */
-function jhumel_print_contact( string $title, string $intro ): void {
+function jhumel_print_plan_form( string $anchor, string $title, string $page, string $need = '' ): void {
 	?>
-	<section id="contact" class="section contact">
+	<section id="<?php echo esc_attr( $anchor ); ?>" class="section contact">
 		<?php jhumel_print_window_light(); ?>
 		<div class="wrap">
 			<div class="contact__text">
-				<h2><?php echo esc_html( $title ); ?></h2>
-				<p class="section__intro"><?php echo esc_html( $intro ); ?></p>
-				<?php jhumel_print_contact_details(); ?>
+				<h2 tabindex="-1" data-role="plan-title" data-default="<?php esc_attr_e( 'Get a free plan', 'jhumel' ); ?>"><?php echo esc_html( $title ); ?></h2>
+				<p class="section__intro"><?php esc_html_e( 'Tell me what you’d like to change. I’ll reply within one business day with a first step and an estimated cost, or one question if I need more detail. The plan is free.', 'jhumel' ); ?></p>
+				<p class="contact__email"><?php esc_html_e( 'Prefer email?', 'jhumel' ); ?> <?php jhumel_print_email_link(); ?></p>
 			</div>
 			<div class="form-card">
 				<?php
 				// Patterns are not passed through the shortcode filter, so the form is rendered here directly.
-				echo do_shortcode( '[quote_form organization="jhumel" type="brief" success_message="Your request is in. I read every one myself and will reply within one business day."]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode escapes its own output.
+				echo do_shortcode( sprintf( '[quote_form organization="jhumel" page="%s" need="%s" contact_email="%s"]', $page, $need, JHUMEL_EMAIL ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode escapes its own output.
 				?>
 			</div>
 		</div>
 	</section>
 	<?php
+}
+
+/**
+ * Prints empty targets for sections that were merged into this one, so old links still land in the right place.
+ *
+ * @param string[] $anchors The old ids.
+ */
+function jhumel_print_old_anchors( array $anchors ): void {
+	foreach ( $anchors as $anchor ) {
+		printf( '<span class="old-anchor" id="%s"></span>', esc_attr( $anchor ) );
+	}
+}
+
+/**
+ * Prints questions and answers as disclosures.
+ *
+ * @param array<string, string> $questions Answers by question.
+ */
+function jhumel_print_questions( array $questions ): void {
+	?>
+	<section id="questions" class="section questions">
+		<div class="wrap">
+			<h2><?php esc_html_e( 'Questions people ask', 'jhumel' ); ?></h2>
+			<div>
+				<?php foreach ( $questions as $question => $answer ) : ?>
+					<details><summary><?php echo esc_html( $question ); ?></summary><p><?php echo esc_html( $answer ); ?></p></details>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * Prints how larger, custom work starts: a free call, then an optional paid review.
+ */
+function jhumel_print_custom_note(): void {
+	printf( '<p>%s</p>', esc_html__( 'We can start with a free 20-minute call. If the work spans several tools or locations, I may suggest a paid process review. You’ll get a map of the current steps, a plan for the first change and a fixed quote. I’ll confirm the review fee before you decide.', 'jhumel' ) );
 }
 
 /**
@@ -173,7 +225,7 @@ function jhumel_print_project_trail( string $project ): void {
 	<nav class="trail" aria-label="<?php esc_attr_e( 'Breadcrumb', 'jhumel' ); ?>">
 		<ol>
 			<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'jhumel' ); ?></a></li>
-			<li><a href="<?php echo esc_url( home_url( '/#work' ) ); ?>"><?php esc_html_e( 'Work', 'jhumel' ); ?></a></li>
+			<li><a href="<?php echo esc_url( home_url( '/#work' ) ); ?>"><?php esc_html_e( 'Examples', 'jhumel' ); ?></a></li>
 			<li aria-current="page"><?php echo esc_html( $project ); ?></li>
 		</ol>
 	</nav>
@@ -181,114 +233,76 @@ function jhumel_print_project_trail( string $project ): void {
 }
 
 /**
- * Prints a project's technical details and what would be improved next.
+ * Prints a project's technical details, closed until someone wants them.
  *
- * @param array<string, string> $details      Part of the system => how it is built.
- * @param string[]              $improvements What comes next.
+ * @param array<string, string> $details Part of the system => how it is built.
  */
-function jhumel_print_project_details( array $details, array $improvements ): void {
+function jhumel_print_project_details( array $details ): void {
 	?>
 	<section class="section details">
 		<div class="wrap">
-			<div>
-				<h2><?php esc_html_e( 'Technical details', 'jhumel' ); ?></h2>
+			<details>
+				<summary><h2><?php esc_html_e( 'Technical details', 'jhumel' ); ?></h2></summary>
 				<dl>
 					<?php foreach ( $details as $part => $description ) : ?>
 						<div><dt><?php echo esc_html( $part ); ?></dt><dd><?php echo esc_html( $description ); ?></dd></div>
 					<?php endforeach; ?>
 				</dl>
-			</div>
-			<div>
-				<h2><?php esc_html_e( 'What I’d improve next', 'jhumel' ); ?></h2>
-				<ul>
-					<?php foreach ( $improvements as $improvement ) : ?>
-						<li><?php echo esc_html( $improvement ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
+			</details>
 		</div>
 	</section>
 	<?php
 }
 
 /**
- * Prints the end of a project page: one way to get in touch and one other project to look at.
+ * Prints the website packages, the optional extras, and the terms that go with them. Each package fills itself in on
+ * the form (assets/js/plan-choices.js, or a page load without JavaScript).
  *
- * @param string $other_url   Address of the other project.
- * @param string $other_label Link text for it.
+ * @param string|null $trade The visitor's trade, kept in the link.
  */
-function jhumel_print_project_end( string $other_url, string $other_label ): void {
-	?>
-	<section class="section project-end">
-		<?php jhumel_print_window_light(); ?>
-		<div class="wrap">
-			<h2><?php esc_html_e( 'Need something like this?', 'jhumel' ); ?></h2>
-			<p class="section__intro"><?php esc_html_e( 'Tell me how the work happens today. I’ll write back within one business day with what I’d build and what it would cost.', 'jhumel' ); ?></p>
-			<div class="actions">
-				<a class="button" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
-				<a class="link" href="<?php echo esc_url( $other_url ); ?>"><?php echo esc_html( $other_label ); ?></a>
-			</div>
-		</div>
-	</section>
-	<?php
-}
-
-/**
- * Prints the website packages and the terms that go with them.
- *
- * @param string $form_url Where the button on each package leads.
- */
-function jhumel_print_website_prices( string $form_url ): void {
-	$packages = array(
-		array(
-			'name'    => __( 'Starter', 'jhumel' ),
-			'price'   => '$900',
-			'from'    => '',
-			'summary' => __( 'A simple page that gets you called.', 'jhumel' ),
-			'items'   => array( __( 'One page', 'jhumel' ), __( 'Tap-to-call button', 'jhumel' ), __( 'Quote request form', 'jhumel' ) ),
-			'is_main' => false,
-		),
-		array(
-			'name'    => __( 'Main', 'jhumel' ),
-			'price'   => '$1,500',
-			'from'    => '',
-			'summary' => __( 'What I’d suggest for most local businesses.', 'jhumel' ),
-			'items'   => array( __( '3 to 5 pages', 'jhumel' ), __( 'Quote form with instant phone alerts', 'jhumel' ), __( 'Google Business Profile setup', 'jhumel' ) ),
-			'is_main' => true,
-		),
-		array(
-			'name'    => __( 'Lead system', 'jhumel' ),
-			'price'   => '$2,500',
-			'from'    => __( 'from', 'jhumel' ),
-			'summary' => __( 'For when requests come in faster than you can track them.', 'jhumel' ),
-			'items'   => array( __( 'A website', 'jhumel' ), __( 'Every request tracked in one list', 'jhumel' ), __( 'Automatic follow-up', 'jhumel' ) ),
-			'is_main' => false,
-		),
+function jhumel_print_website_prices( ?string $trade ): void {
+	$notes = array(
+		'starter' => __( 'For a single page and a way to ask for a quote.', 'jhumel' ),
+		'main'    => __( 'For a full service list, working area and alerts on your phone.', 'jhumel' ),
+		'lead'    => __( 'For an office that needs to see which requests still need a reply.', 'jhumel' ),
 	);
 	?>
 		<div class="packages">
-			<?php foreach ( $packages as $package ) : ?>
-				<article class="package<?php echo $package['is_main'] ? ' package--main' : ''; ?>">
-					<h3><?php echo esc_html( $package['name'] ); ?></h3>
-					<p class="package__price">
-					<?php
-					if ( '' !== $package['from'] ) :
-						?>
-						<span><?php echo esc_html( $package['from'] ); ?></span> <?php endif; ?><?php echo esc_html( $package['price'] ); ?></p>
-					<p><?php echo esc_html( $package['summary'] ); ?></p>
-					<ul>
-						<?php foreach ( $package['items'] as $item ) : ?>
-							<li><?php echo esc_html( $item ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-					<a class="button<?php echo $package['is_main'] ? '' : ' button--outline'; ?>" href="<?php echo esc_url( $form_url ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
+			<?php foreach ( $notes as $key => $note ) : ?>
+				<?php
+				$offer    = Catalog::offer( $key );
+				$is_main  = 'main' === $key;
+				$form_url = add_query_arg( array_filter( array( 'trade' => $trade ) ) + array( 'package' => $key ), get_permalink() ) . '#free-plan';
+				?>
+				<article class="package<?php echo $is_main ? ' package--main' : ''; ?>">
+					<h3><?php echo esc_html( $offer['name'] ); ?></h3>
+					<p class="package__price"><?php echo esc_html( Catalog::price_label( $key ) ); ?></p>
+					<?php if ( $is_main ) : ?>
+						<p class="package__introductory"><?php echo esc_html( Catalog::load()['introductory_main'] ); ?></p>
+					<?php endif; ?>
+					<p class="package__note"><?php echo esc_html( $note ); ?></p>
+					<p class="package__scope"><?php echo esc_html( "{$offer['scope']} {$offer['duration']}." ); ?></p>
+					<a class="button<?php echo $is_main ? '' : ' button--outline'; ?>" href="<?php echo esc_url( $form_url ); ?>" data-package="<?php echo esc_attr( $key ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?><span class="visually-hidden">: <?php echo esc_html( $offer['name'] ); ?></span></a>
 				</article>
 			<?php endforeach; ?>
 		</div>
 		<dl class="terms">
-			<div><dt><?php esc_html_e( 'Monthly care, if you want it', 'jhumel' ); ?></dt><dd><?php esc_html_e( '$79 a month for hosting, backups, and small edits. It’s optional.', 'jhumel' ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'How long it takes', 'jhumel' ); ?></dt><dd><?php esc_html_e( '2 weeks from the day I have your photos and details.', 'jhumel' ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'How you pay', 'jhumel' ); ?></dt><dd><?php esc_html_e( 'Half to start, half before launch. Prices are in US dollars.', 'jhumel' ); ?></dd></div>
+			<?php foreach ( array( 'care', 'custom' ) as $key ) : ?>
+				<div><dt><?php echo esc_html( Catalog::offer( $key )['name'] . ' · ' . Catalog::price_label( $key ) ); ?></dt><dd><?php echo esc_html( Catalog::offer( $key )['scope'] ); ?></dd></div>
+			<?php endforeach; ?>
 		</dl>
+	<?php
+	jhumel_print_price_terms();
+}
+
+/**
+ * Prints the payment and timing terms, and what may cost extra. They belong beside every full price list.
+ */
+function jhumel_print_price_terms(): void {
+	?>
+	<div class="price-terms">
+		<p><?php echo esc_html( Catalog::load()['terms'] ); ?></p>
+		<p><?php echo esc_html( Catalog::load()['ongoing_costs'] ); ?></p>
+	</div>
 	<?php
 }

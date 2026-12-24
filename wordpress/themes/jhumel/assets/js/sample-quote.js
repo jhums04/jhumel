@@ -1,6 +1,8 @@
 /**
  * The sample sites' quote form: three questions, then a phone showing the alert the owner would get.
  * It makes no network request and stores nothing.
+ *
+ * A choice can carry a more exact answer in data-exact, such as the calculator's window count.
  */
 ( function () {
 	'use strict';
@@ -12,7 +14,6 @@
 	const progress = form.querySelector( '[data-role="progress"]' );
 	const backButton = form.querySelector( '[data-role="back"]' );
 	const nextButton = form.querySelector( '[data-role="next"]' );
-	const error = form.querySelector( '[data-role="error"]' );
 	const summary = result.querySelector( '[data-role="summary"]' );
 	let currentStep = 0;
 
@@ -35,19 +36,25 @@
 		steps[ index ].focus( { preventScroll: true } );
 	}
 
-	function showNameError( isShown ) {
-		error.hidden = ! isShown;
-		form.elements.contact.toggleAttribute( 'aria-invalid', isShown );
+	function chosenAnswer( step ) {
+		const choice = step.querySelector( ':checked' );
+		return choice === null ? null : choice.dataset.exact ?? choice.value;
+	}
+
+	function showError( step ) {
+		const error = step.querySelector( '[data-role="error"]' );
+		error.textContent = error.dataset.message;
+		step.querySelector( 'input' ).focus();
+	}
+
+	function clearError( step ) {
+		step.querySelector( '[data-role="error"]' ).textContent = '';
 	}
 
 	function showAlert() {
-		const [ firstChoice, secondChoice ] = Array.from( form.querySelectorAll( ':checked' ), ( choice ) => choice.value );
-		const answers = [ form.elements.contact.value.trim(), firstChoice, secondChoice.toLowerCase() ];
+		const details = Array.from( document.querySelectorAll( '[data-quote-detail]:checked' ), ( detail ) => detail.value );
 
-		summary.textContent = answers.reduce(
-			( text, answer, index ) => text.replace( '%' + ( index + 1 ) + '$s', () => answer ),
-			summary.dataset.template
-		);
+		summary.textContent = [ summary.dataset.customer, ...steps.map( chosenAnswer ), ...details ].join( ' · ' );
 		form.hidden = true;
 		result.hidden = false;
 		result.focus( { preventScroll: true } );
@@ -57,28 +64,31 @@
 	function handleSubmit( event ) {
 		event.preventDefault();
 
-		if ( currentStep < steps.length - 1 ) {
+		if ( chosenAnswer( steps[ currentStep ] ) === null ) {
+			showError( steps[ currentStep ] );
+		} else if ( currentStep < steps.length - 1 ) {
 			moveToStep( currentStep + 1 );
-			return;
+		} else {
+			showAlert();
 		}
-		if ( form.elements.contact.value.trim() === '' ) {
-			showNameError( true );
-			form.elements.contact.focus();
-			return;
-		}
-		showAlert();
+	}
+
+	function showFirstStep() {
+		steps.forEach( clearError );
+		result.hidden = true;
+		form.hidden = false;
+		showStep( 0 );
 	}
 
 	function startAgain() {
 		form.reset();
-		showNameError( false );
-		result.hidden = true;
-		form.hidden = false;
-		moveToStep( 0 );
+		steps[ 0 ].focus( { preventScroll: true } );
+		quote.scrollIntoView( { block: 'start' } );
 	}
 
 	form.addEventListener( 'submit', handleSubmit );
-	form.elements.contact.addEventListener( 'input', () => showNameError( false ) );
+	form.addEventListener( 'reset', showFirstStep );
+	form.addEventListener( 'change', () => clearError( steps[ currentStep ] ) );
 	backButton.addEventListener( 'click', () => moveToStep( currentStep - 1 ) );
 	result.querySelector( '[data-role="again"]' ).addEventListener( 'click', startAgain );
 	showStep( 0 );

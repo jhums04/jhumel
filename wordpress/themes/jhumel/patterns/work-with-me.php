@@ -1,14 +1,16 @@
 <?php
 /**
- * Title: Work with me
+ * Title: Private request form
  * Slug: jhumel/work-with-me
  * Categories: jhumel
  * Inserter: no
+ *
+ * The homepage's form. /?need=lead and similar links fill in the first choice.
  *
  * @package Jhumel
  */
 
 ?>
 <!-- wp:html -->
-<?php jhumel_print_contact( __( 'Tell me what you need', 'jhumel' ), __( 'Not sure what that is yet? Describe how the work happens today. I’ll write back with the simplest fix, how long it would take, and what it would cost.', 'jhumel' ) ); ?>
+<?php jhumel_print_plan_form( 'contact', __( 'Get a free plan', 'jhumel' ), 'home' ); ?>
 <!-- /wp:html -->

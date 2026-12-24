@@ -1,16 +1,23 @@
 /**
- * Quote form, project brief, and free plan request: live price estimate (quote form only), steps (brief only),
- * validation, and sending.
+ * The private project request: optional details that follow the visitor's choices, validation, and sending.
  *
- * The estimate here is display only. The server recalculates it with PriceEstimator.
+ * A page can fill in "trade" or "package" for the visitor by setting the field and dispatching a "change" event on it.
  */
 ( function () {
 	'use strict';
 
 	const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	const TIMEOUT_MILLISECONDS = 30000;
+	// Turnstile's flexible size needs this much room. Narrower phones get its compact size.
+	const TURNSTILE_FLEXIBLE_WIDTH = 300;
+	const TEXT_FIELDS = [
+		'organization', 'nonce', 'page', 'full_name', 'email', 'need', 'message', 'company', 'website', 'trade',
+		'service_area', 'package', 'size', 'start', 'budget', 'tools', 'handoff',
+	];
+	const NEEDS_WITH_PROCESS_QUESTIONS = [ 'task', 'requests', 'crews' ];
 
-	// Turnstile (the spam check) is loaded once, the first time any form nears the screen or is focused.
-	// Until then the page does not download it, which keeps the page light for visitors who never reach a form.
+	// Turnstile (the spam check) is loaded once, the first time the form nears the screen or is focused.
+	// Until then the page does not download it, which keeps the page light for visitors who never reach the form.
 	let turnstileLoading = null;
 
 	function loadTurnstile( scriptUrl ) {
@@ -20,210 +27,176 @@
 				script.src = scriptUrl + '?render=explicit';
 				script.async = true;
 				script.onload = () => resolve( window.turnstile );
-				script.onerror = reject;
+				script.onerror = () => {
+					// Lets the next attempt load it again.
+					turnstileLoading = null;
+					reject();
+				};
 				document.head.appendChild( script );
 			} );
 		}
 		return turnstileLoading;
 	}
 
-	function formatDollars( cents ) {
-		const hasCents = cents % 100 !== 0;
+	// crypto.randomUUID() exists only on https, and the local site has none.
+	function createSubmissionKey() {
+		const bytes = window.crypto.getRandomValues( new Uint8Array( 16 ) );
+		bytes[ 6 ] = ( bytes[ 6 ] % 16 ) + 64;
+		bytes[ 8 ] = ( bytes[ 8 ] % 64 ) + 128;
+		const hex = Array.from( bytes, ( byte ) => byte.toString( 16 ).padStart( 2, '0' ) ).join( '' );
 
-		return new Intl.NumberFormat( 'en-US', {
-			style: 'currency',
-			currency: 'USD',
-			minimumFractionDigits: hasCents ? 2 : 0,
-			maximumFractionDigits: 2,
-		} ).format( cents / 100 );
+		return hex.replace( /^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5' );
 	}
 
 	function initializeQuoteForm( form ) {
 		const config = JSON.parse( form.dataset.config );
-		const isBrief = config.formType === 'brief';
-		const isPlan = config.formType === 'plan';
-		const wrapper = form.closest( '.quote-form-wrapper' );
-		const estimateOutput = form.querySelector( '[data-role="estimate"]' );
-		const statusOutput = form.querySelector( '[data-role="status"]' );
-		const successPanel = wrapper.querySelector( '[data-role="success"]' );
+		const fields = form.elements;
+		const status = form.querySelector( '[data-role="status"]' );
+		const chosen = form.querySelector( '[data-role="chosen"]' );
+		const details = form.querySelector( 'details' );
+		const detailsBody = details.querySelector( '.quote-form__details-body' );
+		const processQuestions = form.querySelector( '[data-role="process"]' );
+		const messageHint = form.querySelector( '[data-role="message-hint"]' );
+		const generalHint = messageHint.textContent;
 		const submitButton = form.querySelector( '.quote-form__submit' );
 		const submitLabel = submitButton.textContent;
+		const turnstileWidget = form.querySelector( '.cf-turnstile' );
+		// One key for this request, kept for every retry, so the server saves it once.
+		const submissionKey = createSubmissionKey();
+		let isTurnstileRendered = false;
+		let isSending = false;
 
-		function selectedServiceKeys() {
-			return Array.from( form.querySelectorAll( 'input[name="services"]:checked' ) ).map(
-				( checkbox ) => checkbox.value
-			);
+		function isAgencyProject() {
+			return form.querySelector( '[data-role="agency"]' ) !== null;
 		}
 
-		// A field the form does not have (the brief has no phone) reads as empty. Radio groups read their checked value.
-		function fieldValue( name ) {
-			const field = form.elements[ name ];
-			return field ? field.value.trim() : '';
+		/* What the visitor chose, and the questions that depend on it */
+
+		function showChoices() {
+			[ 'trade', 'package' ].forEach( ( name ) => {
+				const line = chosen.querySelector( `[data-chosen="${ name }"]` );
+				line.hidden = fields[ name ].value === '';
+				line.querySelector( 'b' ).textContent = fields[ name ].selectedOptions[ 0 ].text;
+			} );
+			chosen.querySelector( '[data-role="change"]' ).hidden = fields.trade.value === '' && fields.package.value === '';
+			chosen.hidden = fields.trade.value === '' && fields.package.value === '' && ! isAgencyProject();
 		}
 
-		// Same formula as PriceEstimator: whole dollars times a percentage gives cents.
-		function estimateCents( serviceKeys, timeline ) {
-			const totalDollars = serviceKeys.reduce(
-				( sum, serviceKey ) => sum + config.prices[ serviceKey ],
-				0
-			);
+		function showQuestionsForNeed() {
+			const need = fields.need.value;
 
-			return totalDollars * config.timelinePercentages[ timeline ];
+			messageHint.textContent = need === 'task' ? messageHint.dataset.taskHint : generalHint;
+			processQuestions.hidden = ! NEEDS_WITH_PROCESS_QUESTIONS.includes( need );
+			if ( need === 'crews' ) {
+				details.before( processQuestions );
+			} else {
+				detailsBody.append( processQuestions );
+			}
 		}
 
-		function updateEstimate() {
-			if ( estimateOutput === null ) {
+		function handleChange( event ) {
+			const needsForPackage = config.packageNeeds[ fields.package.value ] ?? [];
+			const isConflict = fields.package.value !== '' && ! needsForPackage.includes( fields.need.value );
+
+			// The answer changed last wins: a package fills in its need, and a new need clears a package that does not fit.
+			if ( isConflict && event.target === fields.package ) {
+				fields.need.value = needsForPackage[ 0 ];
+				clearFieldError( 'need' );
+			} else if ( isConflict ) {
+				fields.package.value = '';
+			}
+			showQuestionsForNeed();
+			showChoices();
+		}
+
+		function openPackageChoice() {
+			details.open = true;
+			( fields.trade.value === '' ? fields.package : fields.trade ).focus();
+		}
+
+		/* Errors */
+
+		function errorSlot( name ) {
+			return form.querySelector( `[data-error-for="${ name }"]` );
+		}
+
+		function clearFieldError( name ) {
+			const slot = errorSlot( name );
+			if ( slot === null || slot.hidden ) {
 				return;
 			}
-
-			const serviceKeys = selectedServiceKeys();
-
-			if ( serviceKeys.length === 0 ) {
-				estimateOutput.textContent = config.messages.estimateEmpty;
-				return;
-			}
-
-			const cents = estimateCents( serviceKeys, fieldValue( 'timeline' ) );
-			estimateOutput.textContent = config.messages.estimate.replace( '%s', formatDollars( cents ) );
-		}
-
-		function errorElement( field ) {
-			return document.getElementById( form.id + '-' + field + '-error' );
-		}
-
-		function showFieldError( field, message ) {
-			const error = errorElement( field );
-
-			// Fields without their own error slot, like the Turnstile token, use the general status line.
-			if ( error === null ) {
-				showStatus( message );
-				return;
-			}
-
-			error.querySelector( '[data-role="error-message"]' ).textContent = message;
-			error.hidden = false;
-
-			const input = form.elements[ field ];
-			if ( input instanceof HTMLElement ) {
-				input.setAttribute( 'aria-invalid', 'true' );
-			}
-		}
-
-		function clearFieldError( field ) {
-			const error = errorElement( field );
-			if ( error === null || error.hidden ) {
-				return;
-			}
-
-			error.querySelector( '[data-role="error-message"]' ).textContent = '';
-			error.hidden = true;
-
-			const input = form.elements[ field ];
-			if ( input instanceof HTMLElement ) {
-				input.removeAttribute( 'aria-invalid' );
-			}
+			slot.hidden = true;
+			slot.textContent = '';
+			fields[ name ].removeAttribute( 'aria-invalid' );
 		}
 
 		function clearErrors() {
-			[ 'services', 'full_name', 'company', 'email', 'message' ].forEach( clearFieldError );
-			statusOutput.hidden = true;
-			statusOutput.textContent = '';
+			form.querySelectorAll( '[data-error-for]' ).forEach( ( slot ) => clearFieldError( slot.dataset.errorFor ) );
+			status.hidden = true;
+			status.replaceChildren();
 		}
 
-		// An error disappears as soon as the visitor edits its field, so fixed fields stop looking broken.
-		function handleFieldEdit( event ) {
-			clearFieldError( event.target.name );
+		function showStatus( ...content ) {
+			status.replaceChildren( ...content );
+			status.hidden = false;
+			status.focus();
 		}
 
-		function showStatus( message ) {
-			statusOutput.textContent = message;
-			statusOutput.hidden = false;
-		}
-
-		// The brief asks its questions in steps, one at a time. The quote form has none, so these do nothing there.
-		const steps = Array.from( form.querySelectorAll( '[data-step]' ) );
-		const stepperItems = Array.from( form.querySelectorAll( '.quote-form__stepper-item' ) );
-		let currentStep = 0;
-
-		function showStep( index ) {
-			currentStep = index;
-			steps.forEach( ( step, stepIndex ) => {
-				step.hidden = stepIndex !== index;
+		function createErrorLink( name, message ) {
+			const link = document.createElement( 'a' );
+			link.href = '#' + fields[ name ].id;
+			link.textContent = message;
+			link.addEventListener( 'click', ( event ) => {
+				event.preventDefault();
+				fields[ name ].focus();
 			} );
-			stepperItems.forEach( ( item, itemIndex ) => {
-				item.classList.toggle( 'is-current', itemIndex === index );
-				item.classList.toggle( 'is-done', itemIndex < index );
+			return link;
+		}
+
+		// Every problem is listed above the form, in the order of the fields, and again beside its own field.
+		function showErrors( errors ) {
+			const list = document.createElement( 'ul' );
+
+			form.querySelectorAll( '[data-error-for]' ).forEach( ( slot ) => {
+				const name = slot.dataset.errorFor;
+				if ( errors[ name ] === undefined ) {
+					return;
+				}
+				slot.textContent = errors[ name ];
+				slot.hidden = false;
+				fields[ name ].setAttribute( 'aria-invalid', 'true' );
+				if ( details.contains( slot ) ) {
+					details.open = true;
+				}
+				const item = document.createElement( 'li' );
+				item.append( createErrorLink( name, errors[ name ] ) );
+				list.append( item );
 			} );
-		}
-
-		// Moving focus to the new step tells screen readers which step they are on, from the step's label.
-		function moveToStep( index ) {
-			showStep( index );
-			steps[ index ].focus();
-		}
-
-		function stepOfField( field ) {
-			return steps.findIndex( ( step ) => step.querySelector( '[name="' + field + '"]' ) !== null );
-		}
-
-		function focusFirstError() {
-			const firstError = form.querySelector( '.quote-form__error:not([hidden])' );
-			if ( firstError === null ) {
-				return;
+			// The spam check has no field of its own.
+			if ( errors.turnstile_token !== undefined ) {
+				const item = document.createElement( 'li' );
+				item.textContent = errors.turnstile_token;
+				list.append( item );
 			}
-			if ( steps.length > 0 ) {
-				showStep( steps.indexOf( firstError.closest( '[data-step]' ) ) );
-			}
-			const field = firstError.closest( '.quote-form__field, .quote-form__group' );
-			field.querySelector( 'input, select, textarea' ).focus();
+			showStatus( list );
 		}
 
-		function validate() {
+		function findErrors() {
 			const errors = {};
 
-			// The free plan request has no service list; the server fills it in.
-			if ( ! isPlan && selectedServiceKeys().length === 0 ) {
-				errors.services = isBrief ? config.messages.needsRequired : config.messages.servicesRequired;
-			}
-			if ( fieldValue( 'full_name' ) === '' ) {
+			if ( fields.full_name.value.trim() === '' ) {
 				errors.full_name = config.messages.nameRequired;
 			}
-			if ( isPlan && fieldValue( 'company' ) === '' ) {
-				errors.company = config.messages.companyRequired;
-			}
-			if ( ! EMAIL_PATTERN.test( fieldValue( 'email' ) ) ) {
+			if ( ! EMAIL_PATTERN.test( fields.email.value.trim() ) ) {
 				errors.email = config.messages.emailInvalid;
 			}
-			if ( form.elements.message.hasAttribute( 'data-required' ) && fieldValue( 'message' ) === '' ) {
-				errors.message = isBrief ? config.messages.briefRequired : config.messages.messageRequired;
+			if ( fields.need.value === '' ) {
+				errors.need = config.messages.needRequired;
 			}
-
 			return errors;
 		}
 
-		// Next checks only the questions on the current step; Send checks them all again.
-		function goToNextStep() {
-			clearErrors();
-
-			const stepErrors = Object.entries( validate() ).filter(
-				( [ field ] ) => stepOfField( field ) === currentStep
-			);
-			if ( stepErrors.length > 0 ) {
-				stepErrors.forEach( ( [ field, message ] ) => showFieldError( field, message ) );
-				focusFirstError();
-				return;
-			}
-
-			moveToStep( currentStep + 1 );
-		}
-
-		function goToPreviousStep() {
-			clearErrors();
-			moveToStep( currentStep - 1 );
-		}
-
-		const turnstileWidget = form.querySelector( '.cf-turnstile' );
-		let isTurnstileRendered = false;
+		/* The spam check */
 
 		function renderTurnstile() {
 			if ( turnstileWidget === null || isTurnstileRendered ) {
@@ -231,70 +204,52 @@
 			}
 			isTurnstileRendered = true;
 			loadTurnstile( config.turnstileScript )
-				.then( ( turnstile ) => turnstile.render( turnstileWidget, { sitekey: turnstileWidget.dataset.sitekey } ) )
+				.then( ( turnstile ) =>
+					turnstile.render( turnstileWidget, {
+						sitekey: turnstileWidget.dataset.sitekey,
+						size: turnstileWidget.clientWidth < TURNSTILE_FLEXIBLE_WIDTH ? 'compact' : 'flexible',
+					} )
+				)
 				.catch( () => {
 					isTurnstileRendered = false;
 				} );
 		}
 
-		if ( turnstileWidget !== null ) {
-			const observer = new IntersectionObserver(
-				( entries ) => {
-					if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
-						observer.disconnect();
-						renderTurnstile();
-					}
-				},
-				{ rootMargin: '600px 0px' }
-			);
-			// The widget itself is watched, not the form: in the brief it sits on the last step, and it should load
-			// only once that step is on screen.
-			observer.observe( turnstileWidget );
-			( turnstileWidget.closest( '[data-step]' ) ?? form ).addEventListener( 'focusin', renderTurnstile, {
-				once: true,
-			} );
-		}
-
 		function turnstileToken() {
-			const tokenInput = form.querySelector( 'input[name="cf-turnstile-response"]' );
-			return tokenInput ? tokenInput.value : '';
+			return fields[ 'cf-turnstile-response' ]?.value ?? '';
 		}
 
+		// A token works once, so every failed attempt needs a new one.
 		function resetTurnstile() {
-			const widget = form.querySelector( '.cf-turnstile' );
-			if ( widget && window.turnstile ) {
-				window.turnstile.reset( widget );
+			if ( turnstileWidget !== null && window.turnstile ) {
+				window.turnstile.reset( turnstileWidget );
 			}
 		}
 
-		// Themes can listen for quote-form:sent on the page to show their own next steps after a send.
+		/* Sending */
+
+		function setSending( isNowSending ) {
+			isSending = isNowSending;
+			submitButton.setAttribute( 'aria-disabled', String( isNowSending ) );
+			submitButton.textContent = isNowSending ? config.messages.sending : submitLabel;
+		}
+
 		function showSuccess() {
+			const success = form.parentElement.querySelector( '[data-role="success"]' );
 			form.hidden = true;
-			successPanel.hidden = false;
-			successPanel.focus();
-			wrapper.dispatchEvent( new CustomEvent( 'quote-form:sent', { bubbles: true } ) );
-		}
-
-		// Back to a blank form. The spam-check token was spent on the last send, so the widget gets a fresh one.
-		function showBlankForm() {
-			form.reset();
-			clearErrors();
-			updateEstimate();
-			successPanel.hidden = true;
-			form.hidden = false;
-			resetTurnstile();
-			if ( steps.length > 0 ) {
-				showStep( 0 );
-			}
-			form.querySelector( 'input:not([type="hidden"]), select, textarea' ).focus();
-		}
-
-		function setSending( isSending ) {
-			submitButton.disabled = isSending;
-			submitButton.textContent = isSending ? config.messages.sending : submitLabel;
+			success.hidden = false;
+			success.focus();
 		}
 
 		async function sendRequest() {
+			const answers = Object.fromEntries( TEXT_FIELDS.map( ( name ) => [ name, fields[ name ].value.trim() ] ) );
+
+			// These questions are not on screen for the other needs, so an earlier answer is not sent either.
+			if ( processQuestions.hidden ) {
+				answers.tools = '';
+				answers.handoff = '';
+			}
+
 			const response = await fetch( config.endpoint, {
 				method: 'POST',
 				headers: {
@@ -302,18 +257,14 @@
 					'X-WP-Nonce': config.restNonce,
 				},
 				body: JSON.stringify( {
+					...answers,
 					form: config.formType,
-					organization: fieldValue( 'organization' ),
-					nonce: fieldValue( 'nonce' ),
-					services: selectedServiceKeys(),
-					timeline: fieldValue( 'timeline' ),
-					full_name: fieldValue( 'full_name' ),
-					email: fieldValue( 'email' ),
-					phone: fieldValue( 'phone' ),
-					company: fieldValue( 'company' ),
-					message: fieldValue( 'message' ),
+					submission_key: submissionKey,
+					several_locations: fields.several_locations.checked,
+					is_agency: isAgencyProject(),
 					turnstile_token: turnstileToken(),
 				} ),
+				signal: AbortSignal.timeout( TIMEOUT_MILLISECONDS ),
 			} );
 
 			if ( response.ok ) {
@@ -323,28 +274,30 @@
 
 			const body = await response.json().catch( () => ( {} ) );
 
-			// 422 carries one message per field, shown the same way as browser-side errors.
-			// Other refusals (expired form, too many requests, spam check down) carry one message.
+			// 422 carries one message per field. An expired form, too many requests, and a spam check that is down carry
+			// one message. Anything else is the server's own error text, which visitors should not see.
 			if ( response.status === 422 && body.errors ) {
-				Object.entries( body.errors ).forEach( ( [ field, message ] ) => showFieldError( field, message ) );
-				focusFirstError();
+				showErrors( body.errors );
+			} else if ( [ 403, 429, 503 ].includes( response.status ) && typeof body.message === 'string' ) {
+				showStatus( body.message );
 			} else {
-				showStatus( typeof body.message === 'string' ? body.message : config.messages.sendFailed );
+				showStatus( config.messages.sendFailed );
 			}
 			resetTurnstile();
 		}
 
 		async function handleSubmit( event ) {
 			event.preventDefault();
-			clearErrors();
-
-			const errors = validate();
-			if ( Object.keys( errors ).length > 0 ) {
-				Object.entries( errors ).forEach( ( [ field, message ] ) => showFieldError( field, message ) );
-				focusFirstError();
+			if ( isSending ) {
 				return;
 			}
+			clearErrors();
 
+			const errors = findErrors();
+			if ( Object.keys( errors ).length > 0 ) {
+				showErrors( errors );
+				return;
+			}
 			if ( turnstileWidget !== null && turnstileToken() === '' ) {
 				renderTurnstile();
 				showStatus( config.messages.turnstilePending );
@@ -361,29 +314,39 @@
 			setSending( false );
 		}
 
-		form.addEventListener( 'change', updateEstimate );
-		form.addEventListener( 'input', handleFieldEdit );
-		form.addEventListener( 'change', handleFieldEdit );
+		form.addEventListener( 'input', ( event ) => clearFieldError( event.target.name ) );
+		form.addEventListener( 'change', handleChange );
 		form.addEventListener( 'submit', handleSubmit );
-		wrapper.querySelector( '[data-role="send-another"]' ).addEventListener( 'click', showBlankForm );
-		updateEstimate();
+		form.querySelector( '[data-role="change"]' ).addEventListener( 'click', openPackageChoice );
+		form.querySelector( '[data-role="remove-agency"]' )?.addEventListener( 'click', ( event ) => {
+			event.target.closest( '[data-role="agency"]' ).remove();
+			showChoices();
+			fields.need.focus();
+		} );
 
-		if ( steps.length > 0 ) {
-			form.querySelectorAll( '[data-role="stepper"], [data-role="step-controls"], [data-role="back"]' ).forEach(
-				( element ) => {
-					element.hidden = false;
-				}
+		// Coming back to the page can restore earlier answers after this script has run.
+		window.addEventListener( 'pageshow', () => {
+			showQuestionsForNeed();
+			showChoices();
+		} );
+
+		if ( turnstileWidget !== null ) {
+			const observer = new IntersectionObserver(
+				( entries ) => {
+					if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
+						observer.disconnect();
+						renderTurnstile();
+					}
+				},
+				{ rootMargin: '600px 0px' }
 			);
-			// The first step has nothing to go back to.
-			steps[ 0 ].querySelector( '[data-role="back"]' ).hidden = true;
-			form.querySelectorAll( '[data-role="next"]' ).forEach( ( button ) =>
-				button.addEventListener( 'click', goToNextStep )
-			);
-			form.querySelectorAll( '[data-role="back"]' ).forEach( ( button ) =>
-				button.addEventListener( 'click', goToPreviousStep )
-			);
-			showStep( 0 );
+			observer.observe( turnstileWidget );
+			form.addEventListener( 'focusin', renderTurnstile, { once: true } );
 		}
+
+		submitButton.disabled = false;
+		showQuestionsForNeed();
+		showChoices();
 	}
 
 	document.querySelectorAll( '.quote-form' ).forEach( initializeQuoteForm );

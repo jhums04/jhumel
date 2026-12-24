@@ -25,16 +25,11 @@ $jhumel_sample_prices = array(
 	'screens'     => 3,
 	'minimum'     => 95,
 );
-$jhumel_steps         = array(
-	__( 'Ask for a quote', 'jhumel' ) => __( 'Tell us about your home. It takes under a minute.', 'jhumel' ),
-	__( 'Pick a day', 'jhumel' )      => __( 'We call you back with a price and a time that works.', 'jhumel' ),
-	__( 'Enjoy the view', 'jhumel' )  => __( 'We clean, you check every window, then you pay.', 'jhumel' ),
-);
 $jhumel_faq           = array(
-	__( 'Do I need to be home?', 'jhumel' )              => __( 'Only if you want the inside done. For outside windows, we just need the gates unlocked.', 'jhumel' ),
-	__( 'What if it rains?', 'jhumel' )                  => __( 'We call you and move your visit to the next dry day.', 'jhumel' ),
-	__( 'Do you clean second-story windows?', 'jhumel' ) => __( 'Yes. Tell us how many stories you have when you ask for a quote.', 'jhumel' ),
-	__( 'How do I pay?', 'jhumel' )                      => __( 'After the job is done, once you are happy with it.', 'jhumel' ),
+	__( 'Do I need to be home?', 'jhumel' ) => __( 'For inside windows, yes. For outside work, arrange access first.', 'jhumel' ),
+	__( 'What if it rains?', 'jhumel' ) => __( 'A new date can be arranged.', 'jhumel' ),
+	__( 'Do you clean second-story windows?', 'jhumel' ) => __( 'Yes. Choose two stories in the calculator.', 'jhumel' ),
+	__( 'How do I pay?', 'jhumel' ) => __( 'In this example, payment is due after the job.', 'jhumel' ),
 );
 ?>
 <!-- wp:html -->
@@ -47,7 +42,7 @@ $jhumel_faq           = array(
 		<a href="#services"><?php esc_html_e( 'Services', 'jhumel' ); ?></a>
 		<a href="#faq"><?php esc_html_e( 'Questions', 'jhumel' ); ?></a>
 	</nav>
-	<a class="call" href="tel:+15555550100"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 2.8 9.4 7 7.6 9.3c1.3 2.9 4.2 5.8 7.1 7.1l2.3-1.8 4.2 2.8-.8 3.4c-.2.8-.9 1.3-1.7 1.2C10.3 21.3 2.7 13.7 2 5.3c-.1-.8.4-1.5 1.2-1.7z"/></svg><?php esc_html_e( '(555) 555-0100', 'jhumel' ); ?></a>
+	<?php jhumel_print_call_preview_button( 'call' ); ?>
 </header>
 
 <main id="home">
@@ -57,16 +52,16 @@ $jhumel_faq           = array(
 			<h1><?php esc_html_e( 'Clear windows. Bright rooms.', 'jhumel' ); ?></h1>
 			<p><?php esc_html_e( 'Window cleaning for homes and shops in Larkhaven.', 'jhumel' ); ?></p>
 			<div class="hero__buttons">
-				<a class="btn" href="#quote"><?php esc_html_e( 'Get a free quote', 'jhumel' ); ?></a>
-				<a class="btn btn--light" href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
+				<a class="btn" href="#price"><?php esc_html_e( 'Try a sample quote', 'jhumel' ); ?></a>
+				<?php jhumel_print_call_preview_button( 'btn btn--light' ); ?>
 			</div>
 		</div>
 	</section>
 
 	<section id="price" class="price">
 		<div>
-			<h2><?php esc_html_e( 'Count your windows, see your price', 'jhumel' ); ?></h2>
-			<p><?php esc_html_e( 'You get one price before we start, and it doesn’t change on the day.', 'jhumel' ); ?></p>
+			<h2><?php esc_html_e( 'Count your windows, see a sample price.', 'jhumel' ); ?></h2>
+			<p><?php esc_html_e( 'These are fictional prices. Your calculator would use your rates.', 'jhumel' ); ?></p>
 		</div>
 		<form class="calculator" data-calculator data-prices="<?php echo esc_attr( wp_json_encode( $jhumel_sample_prices ) ); ?>" data-needs-script>
 			<div class="calculator__windows">
@@ -89,47 +84,46 @@ $jhumel_faq           = array(
 			</fieldset>
 			<label class="calculator__extra"><input type="checkbox" name="screens"> <?php esc_html_e( 'Wash the screens and tracks', 'jhumel' ); ?></label>
 			<div class="calculator__result">
-				<p><?php esc_html_e( 'Your price', 'jhumel' ); ?> <output data-role="total" for="window-count"></output></p>
-				<a class="btn" href="#quote" data-role="use"><?php esc_html_e( 'Get a free quote', 'jhumel' ); ?></a>
+				<p><?php esc_html_e( 'Sample price', 'jhumel' ); ?> <output data-role="total" for="window-count"></output></p>
+				<a class="btn" href="#quote" data-role="use"><?php esc_html_e( 'Use this in the sample quote', 'jhumel' ); ?></a>
 			</div>
-			<p class="calculator__note"><?php esc_html_e( 'Sample prices for a made-up company. On your site, the calculator uses your own.', 'jhumel' ); ?></p>
 		</form>
 	</section>
 
 	<section id="services" class="services">
 		<div class="services__photo"><?php jhumel_print_sample_photo( 'window-cleaner', __( 'A window cleaner in an orange shirt, seen from behind, washing the glass of an office building.', 'jhumel' ), array( 1200, 800 ), 700, '(min-width: 64rem) 45vw, 100vw' ); ?></div>
 		<div>
-			<h2><?php esc_html_e( 'What we clean', 'jhumel' ); ?></h2>
+			<h2><?php esc_html_e( 'What gets cleaned', 'jhumel' ); ?></h2>
 			<dl>
 				<?php foreach ( $jhumel_services as $jhumel_name => $jhumel_text ) : ?>
 					<div><dt><?php echo esc_html( $jhumel_name ); ?></dt><dd><?php echo esc_html( $jhumel_text ); ?></dd></div>
 				<?php endforeach; ?>
 			</dl>
+			<?php jhumel_print_sample_note( __( 'your real customer reviews go here.', 'jhumel' ) ); ?>
 		</div>
-	</section>
-
-	<section id="how" class="how">
-		<h2><?php esc_html_e( 'How it works', 'jhumel' ); ?></h2>
-		<ol>
-			<?php foreach ( $jhumel_steps as $jhumel_name => $jhumel_text ) : ?>
-				<li><h3><?php echo esc_html( $jhumel_name ); ?></h3><p><?php echo esc_html( $jhumel_text ); ?></p></li>
-			<?php endforeach; ?>
-		</ol>
-		<?php jhumel_print_sample_note( __( 'your real customer reviews go here.', 'jhumel' ) ); ?>
 	</section>
 
 	<?php
 	jhumel_print_sample_quote_form(
 		array(
-			'title'     => __( 'Get a free quote', 'jhumel' ),
-			'intro'     => __( 'Three quick questions, and then we call you to pick a day.', 'jhumel' ),
+			'title'     => __( 'Try a sample quote', 'jhumel' ),
+			'intro'     => __( 'Answer three questions, then see what the owner would receive.', 'jhumel' ),
 			'questions' => array(
-				__( 'What are we cleaning?', 'jhumel' )   => array( __( 'One-story house', 'jhumel' ), __( 'Two-story house', 'jhumel' ), __( 'Apartment or condo', 'jhumel' ), __( 'Shop or office', 'jhumel' ) ),
-				__( 'About how many windows?', 'jhumel' ) => array( __( '1 to 10', 'jhumel' ), __( '11 to 20', 'jhumel' ), __( '21 to 30', 'jhumel' ), __( 'More than 30', 'jhumel' ) ),
+				__( 'What are you cleaning?', 'jhumel' ) => array(
+					__( 'One-story house', 'jhumel' ) => __( 'One-story house', 'jhumel' ),
+					__( 'Two-story house', 'jhumel' ) => __( 'Two-story house', 'jhumel' ),
+					__( 'Apartment or condo', 'jhumel' ) => __( 'Apartment or condo', 'jhumel' ),
+					__( 'Shop or office', 'jhumel' ) => __( 'Shop or office', 'jhumel' ),
+				),
+				__( 'About how many windows?', 'jhumel' ) => array(
+					__( '1 to 10', 'jhumel' ) => __( '1 to 10 windows', 'jhumel' ),
+					__( '11 to 20', 'jhumel' ) => __( '11 to 20 windows', 'jhumel' ),
+					__( '21 to 30', 'jhumel' ) => __( '21 to 30 windows', 'jhumel' ),
+					__( 'More than 30', 'jhumel' ) => __( 'More than 30 windows', 'jhumel' ),
+				),
 			),
+			'areas'     => array( __( 'Larkhaven', 'jhumel' ), __( 'Dune Park', 'jhumel' ), __( 'Westmere', 'jhumel' ), __( 'Old Harbor', 'jhumel' ) ),
 			'from'      => __( 'Clearline website', 'jhumel' ),
-			/* translators: 1: customer's name, 2: type of home, 3: number of windows. */
-			'summary'   => __( '%1$s. %2$s, %3$s windows.', 'jhumel' ),
 		)
 	);
 	?>
@@ -143,7 +137,6 @@ $jhumel_faq           = array(
 				<li><?php esc_html_e( 'Dune Park', 'jhumel' ); ?></li>
 				<li><?php esc_html_e( 'Old Harbor', 'jhumel' ); ?></li>
 			</ul>
-			<p><?php esc_html_e( 'Not sure if we reach you?', 'jhumel' ); ?> <a href="tel:+15555550100"><?php esc_html_e( 'Call and ask', 'jhumel' ); ?></a></p>
 		</div>
 		<div class="area__photo"><?php jhumel_print_sample_photo( 'window-house', __( 'A modern two-story house with dark siding and clean windows on a green lawn.', 'jhumel' ), array( 1200, 801 ), 700, '(min-width: 64rem) 55vw, 100vw' ); ?></div>
 	</section>
@@ -159,8 +152,8 @@ $jhumel_faq           = array(
 </main>
 
 <footer class="bottom">
-	<p><strong>Clearline Window Co.</strong> <?php esc_html_e( 'Serving Larkhaven and nearby towns', 'jhumel' ); ?></p>
-	<p><?php esc_html_e( 'A sample site by Jhumel Builds. The company, its prices, and its towns are made up. Photos: CHiSA, Aaron Graham, and Outsource Image, from the WordPress photo directory.', 'jhumel' ); ?></p>
+	<p><strong>Clearline Window Co.</strong><br><?php esc_html_e( 'Serving Larkhaven and nearby towns.', 'jhumel' ); ?></p>
+	<p><?php esc_html_e( 'A sample site by Jhumel Builds. The company, prices and towns are fictional. Photos: CHiSA, Aaron Graham, and Outsource Image, from the WordPress photo directory.', 'jhumel' ); ?></p>
 </footer>
 <?php jhumel_print_sample_call_bar(); ?>
 <!-- /wp:html -->

@@ -59,7 +59,7 @@ describe('LoginPage', () => {
     })
     renderLoginPage()
 
-    await signIn('demo@jhumel.dev', 'wrong-password')
+    await signIn('jhumel@jhumel.dev', 'wrong-password')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Email or password is incorrect.')
   })
@@ -81,12 +81,31 @@ describe('LoginPage', () => {
     })
   })
 
-  it('fills in the demo login', async () => {
+  it('points to the walkthrough when the demo account cannot sign in', async () => {
+    authMocks.signInWithPassword.mockResolvedValue({
+      data: { user: null, session: null },
+      error: new AuthApiError('Invalid login credentials', 400, 'invalid_credentials'),
+    })
+    renderLoginPage()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Fill in demo login' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('The demo couldn’t open.')
+    expect(screen.getByRole('link', { name: 'View the walkthrough instead.' })).toHaveAttribute(
+      'href',
+      'https://bongancisojhumel.com/work/lead-engine/',
+    )
+  })
+
+  it('fills in the demo login and moves to Sign in', async () => {
     renderLoginPage()
 
     await userEvent.click(screen.getByRole('button', { name: 'Fill in demo login' }))
 
     expect(screen.getByLabelText('Email')).toHaveValue('demo@jhumel.dev')
     expect(screen.getByLabelText('Password')).toHaveValue('demo-password')
+    expect(screen.getByRole('button', { name: 'Sign in' })).toHaveFocus()
+    expect(screen.getByRole('status')).toHaveTextContent('Demo details filled. Choose Sign in.')
   })
 })

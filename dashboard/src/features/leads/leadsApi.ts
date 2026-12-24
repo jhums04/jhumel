@@ -20,7 +20,9 @@ export type LeadDetails = Lead &
     | 'score_reason'
     | 'draft_subject'
     | 'draft_body'
-  >
+  > & {
+    organizations: Pick<Tables<'organizations'>, 'is_demo'>
+  }
 
 export type LeadActivity = Pick<Tables<'lead_activities'>, 'id' | 'type' | 'details' | 'created_at'>
 
@@ -49,7 +51,7 @@ export async function fetchLead(leadId: string): Promise<LeadDetails | null> {
   const { data, error } = await supabase
     .from('leads')
     .select(
-      'id, full_name, company, score, estimated_price, budget, created_at, stage, organization_id, email, phone, services, timeline, message, source, score_reason, draft_subject, draft_body',
+      'id, full_name, company, score, estimated_price, budget, created_at, stage, organization_id, email, phone, services, timeline, message, source, score_reason, draft_subject, draft_body, organizations(is_demo)',
     )
     .eq('id', leadId)
     .maybeSingle()

@@ -1,6 +1,6 @@
 <?php
 /**
- * The "free plan" request for local businesses.
+ * The short free plan request for local businesses, which Inquiry replaced.
  *
  * @package QuoteForm
  */
@@ -9,7 +9,8 @@ namespace QuoteForm\Form;
 
 /**
  * The shortest form: who they are, their business, and what they need. It asks no service or timeline question,
- * so the server fills those in with values n8n and the dashboard already know.
+ * so the server fills those in with values n8n and the dashboard already know. No page shows it any more, but requests
+ * from pages opened before the change are still accepted.
  */
 final class FreePlan {
 

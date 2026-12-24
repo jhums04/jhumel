@@ -71,20 +71,6 @@ final class SettingsPage {
 		);
 		$this->add_field( 'turnstile_site_key', __( 'Site key', 'quote-form' ), 'render_text_field', 'quote_form_turnstile' );
 		$this->add_field( 'turnstile_secret_key', __( 'Secret key', 'quote-form' ), 'render_secret_field', 'quote_form_turnstile' );
-
-		add_settings_section(
-			'quote_form_services',
-			__( 'Services', 'quote-form' ),
-			array( $this, 'render_services_section' ),
-			self::PAGE_SLUG
-		);
-		add_settings_field(
-			'quote_form_services',
-			__( 'Services and base prices', 'quote-form' ),
-			array( $this, 'render_services_field' ),
-			self::PAGE_SLUG,
-			'quote_form_services'
-		);
 	}
 
 	/**
@@ -117,13 +103,6 @@ final class SettingsPage {
 	 */
 	public function render_turnstile_section(): void {
 		echo '<p>' . esc_html__( 'Keys from the Cloudflare dashboard. Turnstile blocks bots without a puzzle for real visitors.', 'quote-form' ) . '</p>';
-	}
-
-	/**
-	 * Explains the services section.
-	 */
-	public function render_services_section(): void {
-		echo '<p>' . esc_html__( 'The services shown on the form, with their starting prices in US dollars. Clear a row to remove a service. Fill the empty row and save to add one.', 'quote-form' ) . '</p>';
 	}
 
 	/**
@@ -177,45 +156,6 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Renders the services table: one row per saved service plus one empty row.
-	 */
-	public function render_services_field(): void {
-		$rows   = $this->settings->all()['services'];
-		$rows[] = array(
-			'key'   => '',
-			'label' => '',
-			'price' => '',
-		);
-		?>
-		<table class="widefat striped" style="max-width: 640px;">
-			<thead>
-				<tr>
-					<th scope="col"><?php esc_html_e( 'Key', 'quote-form' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Label', 'quote-form' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'From (USD)', 'quote-form' ); ?></th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php foreach ( $rows as $index => $row ) : ?>
-					<tr>
-						<td>
-							<input type="text" name="<?php echo esc_attr( $this->service_field_name( $index, 'key' ) ); ?>" value="<?php echo esc_attr( $row['key'] ); ?>" aria-label="<?php esc_attr_e( 'Key', 'quote-form' ); ?>">
-						</td>
-						<td>
-							<input type="text" name="<?php echo esc_attr( $this->service_field_name( $index, 'label' ) ); ?>" value="<?php echo esc_attr( $row['label'] ); ?>" class="regular-text" aria-label="<?php esc_attr_e( 'Label', 'quote-form' ); ?>">
-						</td>
-						<td>
-							<input type="number" min="0" step="1" name="<?php echo esc_attr( $this->service_field_name( $index, 'price' ) ); ?>" value="<?php echo esc_attr( (string) $row['price'] ); ?>" class="small-text" aria-label="<?php esc_attr_e( 'From (USD)', 'quote-form' ); ?>">
-						</td>
-					</tr>
-				<?php endforeach; ?>
-			</tbody>
-		</table>
-		<p class="description"><?php esc_html_e( 'Keys use lowercase letters, numbers, and underscores, and are sent to n8n. Labels are shown to visitors.', 'quote-form' ); ?></p>
-		<?php
-	}
-
-	/**
 	 * Adds a single-input field whose label points at the input.
 	 *
 	 * @param string $key      Setting key.
@@ -253,15 +193,5 @@ final class SettingsPage {
 	 */
 	private function field_name( string $key ): string {
 		return Settings::OPTION_NAME . '[' . $key . ']';
-	}
-
-	/**
-	 * Input name for one cell of the services table.
-	 *
-	 * @param int    $index  Row number.
-	 * @param string $column Column key.
-	 */
-	private function service_field_name( int $index, string $column ): string {
-		return Settings::OPTION_NAME . '[services][' . $index . '][' . $column . ']';
 	}
 }

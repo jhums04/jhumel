@@ -1,7 +1,6 @@
 /* The project pages: Lead Engine and ServiceOps. Shared styles are in style.css. */
 
 /* Hero: the shared frame, with the way back above the headline */
-
 .project-hero .hero__copy {
 	padding-top: 1rem;
 }
@@ -54,21 +53,8 @@
 }
 
 /* The problem, and what was built */
-
-.brief > .wrap {
-	display: grid;
-	gap: 2.5rem;
-}
-
-.brief h2,
 .details h2 {
 	font-size: clamp(1.75rem, 3vw, 2.375rem);
-}
-
-.brief p {
-	max-width: 46ch;
-	margin-top: 0.875rem;
-	font-size: var(--wp--preset--font-size--medium);
 }
 
 .walk h3,
@@ -83,10 +69,6 @@
 }
 
 /* Lead Engine: numbered steps with a large picture for each */
-
-.walk {
-	padding-top: 0;
-}
 
 .walk ol {
 	display: grid;
@@ -108,10 +90,110 @@
 	color: var(--accent);
 }
 
-/* What if something goes wrong? */
+/* Each step's panel shows what is on screen at that point. */
+.walk__panel {
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	padding: 1.25rem;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--pale);
+}
 
+.walk__panel dl,
+.walk__stages {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.walk__panel dt {
+	color: var(--soft);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.walk__panel dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.walk__panel p:first-child {
+	margin-top: 0;
+}
+
+.walk__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.walk__tags span {
+	padding: 0.25rem 0.75rem;
+	border: 1px solid #8f8171;
+	border-radius: 99px;
+	background: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+}
+
+/* The board's columns as choices: Alex's card is in the chosen one. */
+.walk__stages legend {
+	float: left;
+	width: 100%;
+	padding: 0;
+	font-weight: 640;
+}
+
+.walk__stages label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.75rem;
+	min-height: 2.75rem;
+	cursor: pointer;
+}
+
+.walk__stages input {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0;
+	accent-color: var(--accent);
+}
+
+.walk__stages b {
+	min-width: 8.5rem;
+	font-weight: 600;
+}
+
+.walk__stages span {
+	padding: 0.25rem 0.75rem;
+	border-radius: var(--radius);
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 0 0 1px var(--line);
+	font-size: var(--wp--preset--font-size--small);
+	display: none;
+}
+
+.walk__stages :checked ~ span {
+	display: block;
+}
+
+.walk__board {
+	margin-top: 3.5rem;
+}
+
+.walk__board figcaption {
+	margin-top: 0.75rem;
+	color: var(--soft);
+}
+
+/* What if something goes wrong? */
 .safeguards {
 	background: var(--pale);
+}
+
+.safeguards h2 + p {
+	margin-top: 1rem;
 }
 
 .safeguards dl {
@@ -135,10 +217,6 @@
 }
 
 /* ServiceOps: office, then the two phones, then the office again */
-
-.job {
-	padding-top: 0;
-}
 
 .job__office {
 	display: grid;
@@ -168,19 +246,46 @@
 	box-shadow: none;
 }
 
+.job__warning {
+	margin-bottom: 1rem;
+}
+
+.job__second {
+	margin-top: 5rem;
+}
+
 .job__office--after {
 	margin-top: 4rem;
 }
 
-/* Technical details */
+/* Technical details, closed until someone wants them */
 
-.details > .wrap {
-	display: grid;
-	gap: 3rem;
+.details summary {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 3rem;
+	list-style: none;
+	cursor: pointer;
 }
 
-.details dl,
-.details ul {
+.details summary::-webkit-details-marker {
+	display: none;
+}
+
+.details summary::before {
+	content: "+";
+	width: 1.25rem;
+	color: var(--accent);
+	font-size: 1.75rem;
+}
+
+.details [open] summary::before {
+	content: "\2212";
+}
+
+.details dl {
+	max-width: 52rem;
 	margin-top: 1.5rem;
 }
 
@@ -198,18 +303,7 @@
 	margin: 0.25rem 0 0;
 }
 
-.details ul {
-	padding: 0;
-	list-style: none;
-}
-
-.details li {
-	padding-block: 1rem;
-	border-top: 1px solid var(--line);
-}
-
 /* The end of the page */
-
 .project-end .section__intro {
 	max-width: 46ch;
 	margin-top: 1rem;
@@ -221,11 +315,6 @@
 }
 
 @media (min-width: 48rem) {
-	.brief > .wrap {
-		grid-template-columns: 1fr 1fr;
-		gap: 4rem;
-	}
-
 	.job__phones {
 		grid-template-columns: 1fr 1fr;
 		gap: 3rem;
@@ -267,13 +356,12 @@
 	}
 
 	.walk li {
-		grid-template-columns: 4fr 8fr;
+		grid-template-columns: 5fr 7fr;
 		gap: 4rem;
 		align-items: center;
 	}
 
-	.safeguards > .wrap,
-	.details > .wrap {
+	.safeguards > .wrap {
 		display: grid;
 		grid-template-columns: 5fr 7fr;
 		gap: 4rem;
@@ -286,11 +374,6 @@
 	.safeguards dl div:first-child {
 		padding-top: 0;
 		border-top: 0;
-	}
-
-	.details > .wrap {
-		grid-template-columns: 7fr 4fr;
-		gap: 5rem;
 	}
 
 	.job__office {
@@ -309,19 +392,28 @@
 	.job__phones > div {
 		display: grid;
 		grid-template-columns: auto 1fr;
-		grid-template-rows: 1fr auto;
+		grid-template-rows: auto 1fr auto;
 		column-gap: 2rem;
 	}
 
 	.job__phones .phone {
 		--phone-width: 14rem;
 
-		grid-row: span 2;
+		grid-area: 2 / 1 / span 2;
 		margin: 0;
 	}
 
+	.job__phones .job__warning {
+		grid-column: 1 / -1;
+	}
+
 	.job__phones h3 {
+		grid-area: 2 / 2;
 		align-self: end;
+	}
+
+	.job__phones h3 + p {
+		grid-area: 3 / 2;
 	}
 
 	.job__office--after {
