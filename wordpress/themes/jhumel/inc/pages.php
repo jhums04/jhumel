@@ -9,6 +9,7 @@ use QuoteForm\Catalog;
 
 add_action( 'wp_head', 'jhumel_output_meta_tags', 1 );
 add_filter( 'pre_get_document_title', 'jhumel_document_title' );
+add_filter( 'get_site_icon_url', 'jhumel_site_icon_url', 10, 2 );
 add_filter( 'wp_robots', 'jhumel_hide_sample_from_search' );
 add_filter( 'wp_sitemaps_posts_query_args', 'jhumel_leave_pages_out_of_sitemap' );
 add_action( 'template_redirect', 'jhumel_redirect_parent_pages' );
@@ -201,4 +202,26 @@ function jhumel_page_url( string $path, string $fallback ): string {
 	$page = get_page_by_path( $path );
 
 	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : $fallback;
+}
+
+/**
+ * The site's icon, for browser tabs, bookmarks, phones' home screens, and /favicon.ico. WordPress prints the tags. An
+ * icon uploaded under Settings > General is used instead of this one.
+ *
+ * @param string $url  Address of the uploaded icon, or a fallback.
+ * @param int    $size Width in pixels.
+ */
+function jhumel_site_icon_url( string $url, int $size ): string {
+	if ( get_option( 'site_icon' ) ) {
+		return $url;
+	}
+
+	$file_size = match ( true ) {
+		$size <= 32  => 32,
+		$size <= 180 => 180,
+		$size <= 192 => 192,
+		default      => 512,
+	};
+
+	return get_theme_file_uri( "assets/images/icon/icon-{$file_size}.png" );
 }
