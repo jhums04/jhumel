@@ -15,7 +15,6 @@ Text Domain: jhumel
  * Shared by every page of this site: the header and footer, buttons and links, the window light, the phone, and
  * the forms. Page-only styles are in assets/css/. Colors, type, and spacing come from theme.json.
  */
-
 :root {
 	--ink: var(--wp--preset--color--black);
 	--soft: var(--wp--preset--color--gray-600);
@@ -84,9 +83,36 @@ dd {
 }
 
 .section__intro {
-	max-width: 38ch;
+	max-width: 46ch;
 	color: var(--soft);
 	font-size: var(--wp--preset--font-size--medium);
+}
+
+h2 + .section__intro {
+	margin-top: 1rem;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* Where links to a section that was merged into this one still land */
+.old-anchor {
+	position: absolute;
+	top: 0;
+}
+
+.jump-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.5rem;
+}
+
+.jump-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--ink);
 }
 
 /* Short pages like the 404 keep the footer at the bottom of the screen. */
@@ -138,7 +164,6 @@ html:not(.js) [data-needs-script] {
 }
 
 /* Links and buttons */
-
 main :is(p, li, dd) a:not(.button, .link),
 .site-footer a {
 	text-decoration-color: var(--brass);
@@ -214,36 +239,6 @@ main :is(p, li, dd) a:not(.button, .link),
 }
 
 /* A way to the form after a section that may have made up a reader's mind */
-.next-step {
-	margin-top: 3rem;
-}
-
-.next-step p {
-	max-width: 40ch;
-	font-size: 1.25rem;
-	font-weight: 600;
-	line-height: 1.4;
-	text-wrap: balance;
-}
-
-.next-step .actions {
-	margin-top: 1.125rem;
-}
-
-@media (min-width: 48rem) {
-	.next-step {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
-	}
-
-	.next-step .actions {
-		flex: none;
-		margin-top: 0;
-	}
-}
-
 .link-list {
 	padding: 0;
 	list-style: none;
@@ -253,18 +248,7 @@ main :is(p, li, dd) a:not(.button, .link),
 	margin-top: 1.5rem;
 }
 
-.arrow {
-	flex: none;
-	color: var(--accent);
-	transition: transform 0.18s ease;
-}
-
-a:hover > .arrow {
-	transform: translateX(4px);
-}
-
 /* Header and footer */
-
 header.wp-block-template-part {
 	position: sticky;
 	z-index: 50;
@@ -285,9 +269,18 @@ header.wp-block-template-part {
 
 .site-header {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
+	gap: 0 0.5rem;
 	min-height: 4rem;
+}
+
+.site-header__plan {
+	min-height: 2.75rem;
+	margin-left: auto;
+	padding: 0.375rem 0.875rem;
+	font-size: 1rem;
 }
 
 .wordmark {
@@ -310,14 +303,14 @@ header.wp-block-template-part {
 	display: none;
 }
 
-.site-nav a:not(.button),
-.site-menu nav a:not(.button) {
+.site-nav a,
+.site-menu nav a {
 	color: var(--ink);
 	font-weight: 580;
 	text-decoration: none;
 }
 
-.site-nav a:not(.button):hover {
+.site-nav a:hover {
 	text-decoration: underline;
 	text-decoration-color: var(--brass);
 	text-decoration-thickness: 2px;
@@ -362,14 +355,10 @@ header.wp-block-template-part {
 	box-shadow: 0 30px 40px -20px rgba(52, 32, 20, 0.4);
 }
 
-.site-menu nav a:not(.button) {
+.site-menu nav a {
 	padding-block: 0.875rem;
 	border-bottom: 1px solid var(--line);
 	font-size: var(--wp--preset--font-size--medium);
-}
-
-.site-menu nav .button {
-	margin-top: 1.25rem;
 }
 
 .site-footer {
@@ -429,15 +418,14 @@ footer.wp-block-template-part {
 		white-space: nowrap;
 	}
 
-	.site-nav a:not(.button) {
+	.site-nav a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
 	}
 
-	.site-nav .button {
-		min-height: 3rem;
-		padding-inline: 1.25rem;
+	.site-header__plan {
+		margin-left: 0;
 	}
 
 	.site-menu {
@@ -605,14 +593,6 @@ footer.wp-block-template-part {
 	font-weight: 680;
 }
 
-.phone-alert .phone-alert__action {
-	margin-top: 0.8em;
-	padding-top: 0.7em;
-	border-top: 1px solid #d9cebe;
-	color: var(--accent);
-	font-weight: 680;
-}
-
 @media (prefers-reduced-motion: no-preference) {
 	.is-arriving [data-phone-alert] {
 		animation: alert-arrives 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
@@ -638,8 +618,7 @@ footer.wp-block-template-part {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.button,
-	.arrow {
+	.button {
 		transition: none;
 	}
 }
@@ -849,8 +828,7 @@ footer.wp-block-template-part {
 	box-shadow: var(--shadow);
 }
 
-.quote-form__input,
-.quote-form__option {
+.quote-form__input {
 	border-color: #8f8171;
 	border-radius: var(--radius);
 }
@@ -859,21 +837,10 @@ footer.wp-block-template-part {
 	min-height: 3.25rem;
 }
 
-.quote-form__submit,
-.quote-form__next {
+.quote-form__submit {
 	min-height: 3.375rem;
 	padding-inline: 1.625rem;
 	font-weight: 650;
-}
-
-.quote-form__chip span {
-	border-color: #8f8171;
-	border-radius: var(--radius);
-}
-
-.quote-form__back,
-.quote-form__again {
-	min-height: 2.75rem;
 }
 
 @media (min-width: 48rem) {
@@ -882,8 +849,114 @@ footer.wp-block-template-part {
 	}
 }
 
-/* Questions */
+/* A heading beside a few paragraphs */
 
+.split--pale {
+	background: var(--pale);
+}
+
+.split p {
+	max-width: 62ch;
+}
+
+.split p + p {
+	margin-top: 1rem;
+}
+
+.split .wrap > div + div,
+.split h2 + div {
+	margin-top: 1.25rem;
+}
+
+.split :is(p + .link, p + .actions) {
+	margin-top: 1rem;
+}
+
+@media (min-width: 60rem) {
+	.split > .wrap {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 4rem;
+	}
+
+	.split .wrap > div + div,
+	.split h2 + div {
+		margin-top: 0;
+	}
+}
+
+/* The sample sites. Each picture and its name are one link. */
+
+.samples {
+	display: grid;
+	gap: 2.75rem;
+	margin-top: 2.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.samples a {
+	display: block;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.samples__screens {
+	position: relative;
+	display: block;
+	padding-bottom: 1.5rem;
+}
+
+.samples__screens .frame {
+	width: 90%;
+}
+
+.samples__screens .phone {
+	--phone-width: 6.5rem;
+
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	display: block;
+}
+
+.samples .phone__screen {
+	display: block;
+}
+
+.samples__name {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	margin-top: 0.75rem;
+	font-size: 1.25rem;
+	font-weight: 640;
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
+}
+
+.samples a:hover .samples__name {
+	color: var(--accent);
+}
+
+.samples p {
+	max-width: 36ch;
+}
+
+@media (min-width: 48rem) {
+	.samples {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+	}
+
+	.samples__screens .phone {
+		--phone-width: 5.5rem;
+	}
+}
+
+/* Questions */
 .questions > .wrap > div {
 	margin-top: 1.5rem;
 }
@@ -944,8 +1017,7 @@ footer.wp-block-template-part {
 	}
 }
 
-/* The project brief form */
-
+/* The project request form */
 .contact {
 	overflow: hidden;
 }
@@ -955,14 +1027,16 @@ footer.wp-block-template-part {
 	color: var(--ink);
 }
 
-.contact .form-card {
-	margin-top: 2rem;
+.contact__text h2:focus {
+	outline: none;
 }
 
-.contact__details {
-	display: grid;
-	gap: 0.75rem;
-	margin-top: 1.5rem;
+.contact__email {
+	margin-top: 1rem;
+}
+
+.contact .form-card {
+	margin-top: 2rem;
 }
 
 @media (min-width: 60rem) {
@@ -979,7 +1053,6 @@ footer.wp-block-template-part {
 }
 
 /* Prices */
-
 .packages {
 	display: grid;
 	gap: 1rem;
@@ -1002,22 +1075,18 @@ footer.wp-block-template-part {
 	line-height: 1.1;
 }
 
-.package__price span {
-	font-size: 1.125rem;
-	font-weight: 500;
-	letter-spacing: 0;
+.package .package__introductory {
+	margin-bottom: 0.75rem;
+	font-size: var(--wp--preset--font-size--small);
 }
 
-.package ul {
-	padding: 0;
-	margin-block: 1.25rem;
-	list-style: none;
+.package__note {
+	margin-bottom: 0.75rem;
+	font-weight: 640;
 }
 
-.package li {
-	padding-block: 0.625rem;
-	border-top: 1px solid var(--line);
-	font-weight: 560;
+.package__scope {
+	margin-bottom: 1.5rem;
 }
 
 .package--main {
@@ -1025,10 +1094,6 @@ footer.wp-block-template-part {
 	background: var(--accent);
 	box-shadow: var(--shadow);
 	color: var(--wp--preset--color--white);
-}
-
-.package--main li {
-	border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Buttons line up at the bottom of the cards. The main package has the only solid one. */
@@ -1062,31 +1127,28 @@ footer.wp-block-template-part {
 }
 
 .terms dd {
-	max-width: 34ch;
+	max-width: 48ch;
 	margin: 0.25rem 0 0;
+}
+
+.price-terms {
+	max-width: 68ch;
+	margin-top: 1.75rem;
+}
+
+.price-terms p + p {
+	margin-top: 0.75rem;
 }
 
 @media (min-width: 48rem) {
 	.terms {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: 1fr 1fr;
 		gap: 2.5rem;
 	}
 
 	.packages {
-		grid-template-columns: 1fr 1.2fr 1fr;
+		grid-template-columns: repeat(3, 1fr);
 		margin-top: 2.5rem;
 	}
 
-	/* The main package stands taller than its neighbors. */
-	.package:not(.package--main) {
-		margin-block: 2.5rem;
-	}
-
-	.package--main {
-		padding: 2.75rem 2rem;
-	}
-
-	.package--main .package__price {
-		font-size: 4rem;
-	}
 }

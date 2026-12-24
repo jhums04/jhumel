@@ -24,10 +24,10 @@ $jhumel_ready    = array(
 	__( 'Leave an outdoor tap free', 'jhumel' )     => __( 'We bring everything else.', 'jhumel' ),
 );
 $jhumel_faq      = array(
-	__( 'Will it damage my siding or deck?', 'jhumel' ) => __( 'Not with the right pressure. We use low pressure and soap on siding and wood, and test a small spot first.', 'jhumel' ),
-	__( 'Is the soap safe for plants and pets?', 'jhumel' ) => __( 'We wet the plants before and rinse them after. Keep pets inside until everything is dry.', 'jhumel' ),
-	__( 'How long does it take?', 'jhumel' )            => __( 'It depends on the size and how dirty it is. We tell you how long to expect when we give you the price.', 'jhumel' ),
-	__( 'Will every stain come out?', 'jhumel' )        => __( 'Most dirt and algae will. Old oil and rust can leave a shadow, and we tell you before we start.', 'jhumel' ),
+	__( 'How is the method chosen?', 'jhumel' ) => __( 'The surface and its condition guide the cleaning method.', 'jhumel' ),
+	__( 'What should I mention?', 'jhumel' ) => __( 'Flag nearby plants, pets and access needs when asking for a quote.', 'jhumel' ),
+	__( 'How long does it take?', 'jhumel' ) => __( 'Timing depends on the size and condition of the area.', 'jhumel' ),
+	__( 'Will every stain come out?', 'jhumel' ) => __( 'Older marks can remain. Ask what to expect before booking.', 'jhumel' ),
 );
 ?>
 <!-- wp:html -->
@@ -41,7 +41,7 @@ $jhumel_faq      = array(
 		<a href="#ready"><?php esc_html_e( 'Before we arrive', 'jhumel' ); ?></a>
 		<a href="#faq"><?php esc_html_e( 'Questions', 'jhumel' ); ?></a>
 	</nav>
-	<a class="call" href="tel:+15555550100"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 2.8 9.4 7 7.6 9.3c1.3 2.9 4.2 5.8 7.1 7.1l2.3-1.8 4.2 2.8-.8 3.4c-.2.8-.9 1.3-1.7 1.2C10.3 21.3 2.7 13.7 2 5.3c-.1-.8.4-1.5 1.2-1.7z"/></svg><?php esc_html_e( '(555) 555-0100', 'jhumel' ); ?></a>
+	<?php jhumel_print_call_preview_button( 'call' ); ?>
 </header>
 
 <main id="home">
@@ -49,10 +49,10 @@ $jhumel_faq      = array(
 		<div class="hero__text">
 			<h1><?php esc_html_e( 'Get the clean concrete back.', 'jhumel' ); ?></h1>
 			<div>
-				<p><?php esc_html_e( 'Pressure washing for driveways, houses, and shops around Sandry Point.', 'jhumel' ); ?></p>
+				<p><?php esc_html_e( 'Pressure washing for driveways, houses and shops around Sandry Point.', 'jhumel' ); ?></p>
 				<div class="hero__buttons">
-					<a class="btn" href="#quote"><?php esc_html_e( 'Get a free quote', 'jhumel' ); ?></a>
-					<a class="btn btn--light" href="tel:+15555550100"><?php esc_html_e( 'Call (555) 555-0100', 'jhumel' ); ?></a>
+					<a class="btn" href="#quote"><?php esc_html_e( 'Try a sample quote', 'jhumel' ); ?></a>
+					<?php jhumel_print_call_preview_button( 'btn btn--light' ); ?>
 				</div>
 			</div>
 		</div>
@@ -60,7 +60,7 @@ $jhumel_faq      = array(
 	</section>
 
 	<section id="results" class="results">
-		<h2><?php esc_html_e( 'Drag to wash this driveway', 'jhumel' ); ?></h2>
+		<h2><?php esc_html_e( 'Compare the driveway', 'jhumel' ); ?></h2>
 		<div class="compare" data-compare>
 			<?php jhumel_print_sample_photo( 'driveway-after', __( 'The same driveway after washing: pale, even concrete.', 'jhumel' ), array( 1200, 750 ), 700, '(min-width: 48rem) 90vw, 100vw' ); ?>
 			<div class="compare__before"><?php jhumel_print_sample_photo( 'driveway-before', __( 'A driveway with black buildup, tire marks, an oil stain, and moss in the joints.', 'jhumel' ), array( 1200, 750 ), 700, '(min-width: 48rem) 90vw, 100vw' ); ?></div>
@@ -70,7 +70,14 @@ $jhumel_faq      = array(
 			<?php /* translators: %s: how much of the driveway is washed, from 0 to 100. */ ?>
 			<input type="range" min="0" max="100" value="45" step="1" aria-label="<?php esc_attr_e( 'How much of the driveway is washed', 'jhumel' ); ?>" data-template="<?php esc_attr_e( '%s percent washed', 'jhumel' ); ?>" data-needs-script>
 		</div>
-		<?php jhumel_print_sample_note( __( 'this drawing becomes a before and after photo of your own work, beside your real reviews.', 'jhumel' ) ); ?>
+		<div class="compare__buttons" data-needs-script>
+			<button type="button" class="btn btn--light" data-split="0"><?php esc_html_e( 'Show before', 'jhumel' ); ?></button>
+			<button type="button" class="btn btn--light" data-split="100"><?php esc_html_e( 'Show after', 'jhumel' ); ?></button>
+			<button type="button" class="back" data-split="45"><?php esc_html_e( 'Reset', 'jhumel' ); ?></button>
+			<p class="visually-hidden" role="status" data-role="split-status"></p>
+		</div>
+		<p class="compare__caption"><?php esc_html_e( 'This illustration shows how your own before and after photos could work.', 'jhumel' ); ?></p>
+		<?php jhumel_print_sample_note( __( 'your real customer reviews go here.', 'jhumel' ) ); ?>
 	</section>
 
 	<section id="surfaces" class="surfaces">
@@ -80,7 +87,7 @@ $jhumel_faq      = array(
 			<thead><tr><th scope="col"><?php esc_html_e( 'Surface', 'jhumel' ); ?></th><th scope="col"><?php esc_html_e( 'How we wash it', 'jhumel' ); ?></th><th scope="col"><?php esc_html_e( 'What comes off', 'jhumel' ); ?></th></tr></thead>
 			<tbody>
 				<?php foreach ( $jhumel_surfaces as $jhumel_surface ) : ?>
-					<tr><th scope="row"><?php echo esc_html( $jhumel_surface[0] ); ?></th><td><?php echo esc_html( $jhumel_surface[1] ); ?></td><td><?php echo esc_html( $jhumel_surface[2] ); ?></td></tr>
+					<tr><th scope="row"><?php echo esc_html( $jhumel_surface[0] ); ?></th><td><span class="cell-label" aria-hidden="true"><?php esc_html_e( 'How we wash it', 'jhumel' ); ?></span> <?php echo esc_html( $jhumel_surface[1] ); ?></td><td><span class="cell-label" aria-hidden="true"><?php esc_html_e( 'What comes off', 'jhumel' ); ?></span> <?php echo esc_html( $jhumel_surface[2] ); ?></td></tr>
 				<?php endforeach; ?>
 			</tbody>
 		</table>
@@ -89,21 +96,30 @@ $jhumel_faq      = array(
 	<?php
 	jhumel_print_sample_quote_form(
 		array(
-			'title'     => __( 'Get a free quote', 'jhumel' ),
-			'intro'     => __( 'Three quick questions, and then we call you with a price.', 'jhumel' ),
+			'title'     => __( 'Try a sample quote', 'jhumel' ),
+			'intro'     => __( 'Answer three questions, then see what the owner would receive.', 'jhumel' ),
 			'questions' => array(
-				__( 'What needs washing?', 'jhumel' ) => array( __( 'Driveway', 'jhumel' ), __( 'House siding', 'jhumel' ), __( 'Deck or fence', 'jhumel' ), __( 'Shop or parking lot', 'jhumel' ) ),
-				__( 'How big is it?', 'jhumel' )      => array( __( 'Small', 'jhumel' ), __( 'Medium', 'jhumel' ), __( 'Large', 'jhumel' ), __( 'Not sure', 'jhumel' ) ),
+				__( 'What needs washing?', 'jhumel' ) => array(
+					__( 'Driveway', 'jhumel' ) => __( 'Driveway', 'jhumel' ),
+					__( 'House siding', 'jhumel' ) => __( 'House siding', 'jhumel' ),
+					__( 'Deck or fence', 'jhumel' ) => __( 'Deck or fence', 'jhumel' ),
+					__( 'Shop or parking lot', 'jhumel' ) => __( 'Shop or parking lot', 'jhumel' ),
+				),
+				__( 'How much needs washing?', 'jhumel' ) => array(
+					__( 'One small area', 'jhumel' ) => __( 'One small area', 'jhumel' ),
+					__( 'One full surface', 'jhumel' ) => __( 'One full surface', 'jhumel' ),
+					__( 'Several areas', 'jhumel' ) => __( 'Several areas', 'jhumel' ),
+					__( 'Unsure', 'jhumel' ) => __( 'Size unsure', 'jhumel' ),
+				),
 			),
+			'areas'     => array( __( 'Sandry Point', 'jhumel' ), __( 'Coral Flats', 'jhumel' ), __( 'Port Ellery', 'jhumel' ), __( 'Gulfmere', 'jhumel' ) ),
 			'from'      => __( 'Brightstone website', 'jhumel' ),
-			/* translators: 1: customer's name, 2: what needs washing, 3: its size. */
-			'summary'   => __( '%1$s. %2$s, size: %3$s.', 'jhumel' ),
 		)
 	);
 	?>
 
 	<section id="work" class="photos">
-		<h2><?php esc_html_e( 'Homes, shops, and everything outside them', 'jhumel' ); ?></h2>
+		<h2><?php esc_html_e( 'Walls, brick and parking lots', 'jhumel' ); ?></h2>
 		<div>
 			<figure><?php jhumel_print_sample_photo( 'washing-wall', __( 'A worker in shorts and a T-shirt spraying the ground beside a weathered concrete wall.', 'jhumel' ), array( 1200, 707 ), 700, '(min-width: 48rem) 60vw, 100vw' ); ?><figcaption><?php esc_html_e( 'Walls and walkways', 'jhumel' ); ?></figcaption></figure>
 			<figure><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/samples/washing-brick.webp' ) ); ?>" alt="<?php esc_attr_e( 'A worker on a lift washing the upper part of a brick building.', 'jhumel' ); ?>" width="620" height="664" loading="lazy" decoding="async"><figcaption><?php esc_html_e( 'Brick, up high', 'jhumel' ); ?></figcaption></figure>
@@ -129,7 +145,6 @@ $jhumel_faq      = array(
 				<li><?php esc_html_e( 'Port Ellery', 'jhumel' ); ?></li>
 				<li><?php esc_html_e( 'Gulfmere', 'jhumel' ); ?></li>
 			</ul>
-			<p><?php esc_html_e( 'Not sure if we reach you?', 'jhumel' ); ?> <a href="tel:+15555550100"><?php esc_html_e( 'Call and ask', 'jhumel' ); ?></a></p>
 		</div>
 	</section>
 

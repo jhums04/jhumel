@@ -15,16 +15,17 @@ const lead = {
   email: 'maria@acme.dev',
   draft_subject: 'Your lead system quote',
   draft_body: 'Hi Maria,',
+  organizations: { is_demo: false },
 }
 
 beforeEach(() => {
   vi.mocked(sendFollowUp).mockReset()
 })
 
-function renderDraft() {
+function renderDraft(isDemo = false) {
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <LeadReplyDraft lead={lead} />
+      <LeadReplyDraft lead={{ ...lead, organizations: { is_demo: isDemo } }} />
     </QueryClientProvider>,
   )
 }
@@ -55,13 +56,14 @@ describe('LeadReplyDraft', () => {
     expect(screen.getByRole('button', { name: 'Sending...' })).toBeDisabled()
   })
 
-  it('explains that demo replies are logged, not emailed', async () => {
-    vi.mocked(sendFollowUp).mockResolvedValue(false)
-    renderDraft()
+  it('shows a demo reply in the browser and sends nothing', async () => {
+    renderDraft(true)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Send reply' }))
+    await userEvent.type(screen.getByLabelText('Message'), ' Thanks.')
+    await userEvent.click(screen.getByRole('button', { name: 'Preview reply' }))
 
-    expect(await screen.findByRole('status')).toHaveTextContent('Demo account: the reply was logged but not emailed.')
+    expect(screen.getByRole('status')).toHaveTextContent('Hi Maria, Thanks.')
+    expect(sendFollowUp).not.toHaveBeenCalled()
   })
 
   it('shows an error and keeps the edited draft when sending fails', async () => {

@@ -15,9 +15,10 @@ final class Settings {
 	public const OPTION_NAME = 'quote_form_settings';
 
 	/**
-	 * Values used before anything is saved. The services are placeholders to edit on the settings page.
+	 * Values used before anything is saved. Prices are not a setting: they live in catalog.json, and a price list saved
+	 * by an older version is ignored.
 	 *
-	 * @return array{webhook_url: string, webhook_secret: string, turnstile_site_key: string, turnstile_secret_key: string, services: list<array{key: string, label: string, price: int}>}
+	 * @return array{webhook_url: string, webhook_secret: string, turnstile_site_key: string, turnstile_secret_key: string}
 	 */
 	public static function defaults(): array {
 		return array(
@@ -25,40 +26,13 @@ final class Settings {
 			'webhook_secret'       => '',
 			'turnstile_site_key'   => '',
 			'turnstile_secret_key' => '',
-			'services'             => array(
-				array(
-					'key'   => 'automation',
-					'label' => 'One automated task',
-					'price' => 400,
-				),
-				array(
-					'key'   => 'lead_system',
-					'label' => 'Website with lead tracking',
-					'price' => 2500,
-				),
-				array(
-					'key'   => 'supabase_app',
-					'label' => 'Custom web app',
-					'price' => 1500,
-				),
-				array(
-					'key'   => 'wordpress_plugin',
-					'label' => 'Custom website feature',
-					'price' => 600,
-				),
-				array(
-					'key'   => 'rescue',
-					'label' => 'Repair or check of an existing app',
-					'price' => 300,
-				),
-			),
 		);
 	}
 
 	/**
 	 * All saved settings, with defaults for anything not saved yet.
 	 *
-	 * @return array{webhook_url: string, webhook_secret: string, turnstile_site_key: string, turnstile_secret_key: string, services: list<array{key: string, label: string, price: int}>}
+	 * @return array{webhook_url: string, webhook_secret: string, turnstile_site_key: string, turnstile_secret_key: string}
 	 */
 	public function all(): array {
 		return wp_parse_args( get_option( self::OPTION_NAME, array() ), self::defaults() );

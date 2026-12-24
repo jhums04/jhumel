@@ -8,16 +8,15 @@
 namespace QuoteForm\Submission;
 
 use QuoteForm\Form\FreePlan;
-use QuoteForm\Form\PriceEstimator;
+use QuoteForm\Form\Inquiry;
 use QuoteForm\Form\ProjectBrief;
-use QuoteForm\Settings\Settings;
 
 /**
  * Cleans the submitted fields and reports one message per invalid field.
  * Messages match the form's own browser-side checks.
  *
- * Three forms post here: the quote form (priced services from the settings page), the project brief (the
- * ProjectBrief choices plus a required description), and the free plan request (FreePlan, with no choices).
+ * The site's form is the project request (InquiryValidator). The two forms it replaced, the project brief and the free
+ * plan request, are still accepted, because a visitor may have one open from before the change.
  */
 final class SubmissionValidator {
 
@@ -28,73 +27,63 @@ final class SubmissionValidator {
 	private const DEFAULT_SOURCE     = 'website';
 
 	/**
-	 * Creates the validator.
-	 *
-	 * @param Settings $settings Saved settings, for the list of offered services.
-	 */
-	public function __construct( private Settings $settings ) {
-	}
-
-	/**
 	 * Validates decoded JSON from the form.
 	 *
 	 * @param array<string, mixed> $input Request body.
-	 * @return array{values: array{source: string, has_price: bool, services: list<string>, timeline: string, full_name: string, email: string, phone: ?string, company: ?string, message: ?string}, errors: array<string, string>}
+	 * @return array{values: array{source: string, services: list<string>, timeline: string, full_name: string, email: string, phone: ?string, company: ?string, message: ?string}, errors: array<string, string>}
 	 */
 	public function validate( array $input ): array {
-		$errors   = array();
-		$is_brief = ProjectBrief::FORM_TYPE === ( $input['form'] ?? null );
-		$is_plan  = FreePlan::FORM_TYPE === ( $input['form'] ?? null );
+		if ( Inquiry::FORM_TYPE === ( $input['form'] ?? null ) ) {
+			return ( new InquiryValidator() )->validate( $input );
+		}
+
+		$errors  = array();
+		$is_plan = FreePlan::FORM_TYPE === ( $input['form'] ?? null );
 
 		if ( $is_plan ) {
 			$input['services'] = FreePlan::SERVICES;
 			$input['timeline'] = FreePlan::TIMELINE;
 		}
 
-		$offered_services = $is_brief || $is_plan
-			? array_keys( ProjectBrief::services() )
-			: array_column( $this->settings->all()['services'], 'key' );
-		$services         = $this->service_keys( $input['services'] ?? null );
+		$fields   = new RequestFields( $input );
+		$services = $this->service_keys( $input['services'] ?? null );
 		if ( array() === $services ) {
-			$errors['services'] = $is_brief
-				? __( 'Choose at least one thing you need help with.', 'quote-form' )
-				: __( 'Choose at least one service.', 'quote-form' );
-		} elseif ( array_diff( $services, $offered_services ) !== array() ) {
+			$errors['services'] = __( 'Choose at least one thing you need help with.', 'quote-form' );
+		} elseif ( array_diff( $services, array_keys( ProjectBrief::services() ) ) !== array() ) {
 			$errors['services'] = __( 'Choose services from the list.', 'quote-form' );
 		}
 
-		$offered_timelines = $is_brief ? ProjectBrief::timelines() : PriceEstimator::TIMELINE_PERCENTAGES;
-		$timeline          = $this->text( $input, 'timeline' );
-		if ( ! array_key_exists( $timeline, $offered_timelines ) ) {
+		$timeline = $fields->text( 'timeline' );
+		if ( ! array_key_exists( $timeline, ProjectBrief::timelines() ) ) {
 			$errors['timeline'] = __( 'Choose a timeline.', 'quote-form' );
 		}
 
-		$full_name = $this->text( $input, 'full_name' );
+		$full_name = $fields->text( 'full_name' );
 		if ( '' === $full_name ) {
 			$errors['full_name'] = __( 'Enter your name.', 'quote-form' );
 		} elseif ( mb_strlen( $full_name ) > self::MAX_NAME_LENGTH ) {
 			$errors['full_name'] = $this->too_long_message( self::MAX_NAME_LENGTH );
 		}
 
-		$email = sanitize_email( $this->text( $input, 'email' ) );
+		$email = sanitize_email( $fields->text( 'email' ) );
 		if ( ! is_email( $email ) ) {
 			$errors['email'] = __( 'Enter an email address like name@example.com.', 'quote-form' );
 		}
 
-		$phone = $this->text( $input, 'phone' );
+		$phone = $fields->text( 'phone' );
 		if ( mb_strlen( $phone ) > self::MAX_PHONE_LENGTH ) {
 			$errors['phone'] = $this->too_long_message( self::MAX_PHONE_LENGTH );
 		}
 
-		$company = $this->text( $input, 'company' );
+		$company = $fields->text( 'company' );
 		if ( $is_plan && '' === $company ) {
 			$errors['company'] = __( 'Enter your business name.', 'quote-form' );
 		} elseif ( mb_strlen( $company ) > self::MAX_COMPANY_LENGTH ) {
 			$errors['company'] = $this->too_long_message( self::MAX_COMPANY_LENGTH );
 		}
 
-		$message = sanitize_textarea_field( $this->raw_string( $input, 'message' ) );
-		if ( $is_brief && '' === trim( $message ) ) {
+		$message = $fields->paragraph( 'message' );
+		if ( ! $is_plan && '' === $message ) {
 			$errors['message'] = __( 'Tell me a little about how the work happens today.', 'quote-form' );
 		} elseif ( mb_strlen( $message ) > self::MAX_MESSAGE_LENGTH ) {
 			$errors['message'] = $this->too_long_message( self::MAX_MESSAGE_LENGTH );
@@ -103,7 +92,6 @@ final class SubmissionValidator {
 		return array(
 			'values' => array(
 				'source'    => $is_plan ? FreePlan::SOURCE : self::DEFAULT_SOURCE,
-				'has_price' => ! $is_brief && ! $is_plan,
 				'services'  => $services,
 				'timeline'  => $timeline,
 				'full_name' => $full_name,
@@ -133,26 +121,6 @@ final class SubmissionValidator {
 		);
 
 		return array_values( array_unique( array_filter( $keys ) ) );
-	}
-
-	/**
-	 * A single-line text field, sanitized.
-	 *
-	 * @param array<string, mixed> $input Request body.
-	 * @param string               $key   Field name.
-	 */
-	private function text( array $input, string $key ): string {
-		return sanitize_text_field( $this->raw_string( $input, $key ) );
-	}
-
-	/**
-	 * A field's value when it is a string, otherwise an empty string.
-	 *
-	 * @param array<string, mixed> $input Request body.
-	 * @param string               $key   Field name.
-	 */
-	private function raw_string( array $input, string $key ): string {
-		return is_string( $input[ $key ] ?? null ) ? $input[ $key ] : '';
 	}
 
 	/**

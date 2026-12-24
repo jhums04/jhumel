@@ -5,11 +5,13 @@
  * Categories: jhumel
  * Inserter: no
  *
- * For small business owners and managers whose team loses time to repeat work. It sells what they get and keep, so it
- * names no tools. The automations are examples of what can be built, not client results, and the page says so.
+ * For owners who already have a website or an office process. It sells one defined task, so it names no tools. The examples are
+ * what can be built, not client results, and the page says so.
  *
  * @package Jhumel
  */
+
+use QuoteForm\Catalog;
 
 // In sorted order, which is what visitors see without JavaScript. "arrived" is the order the emails came in.
 $jhumel_emails = array(
@@ -51,77 +53,18 @@ $jhumel_emails = array(
 	),
 );
 
-$jhumel_problems = array(
-	__( 'Someone types the same details into two or three places.', 'jhumel' ),
-	__( 'New requests wait in an inbox until somebody has a minute.', 'jhumel' ),
-	__( 'Follow-ups happen when someone remembers.', 'jhumel' ),
-	__( 'Evenings and weekends pile up for Monday.', 'jhumel' ),
-	__( 'You find out something was missed when a customer calls about it.', 'jhumel' ),
-);
-
-$jhumel_by_hand   = array(
-	__( 'A request arrives at 9 at night. Nobody sees it until morning.', 'jhumel' ),
-	__( 'Someone copies the name, number, and job into a spreadsheet.', 'jhumel' ),
-	__( 'Someone writes a reply from scratch, between other jobs.', 'jhumel' ),
-	__( 'If the customer goes quiet, the follow-up depends on memory.', 'jhumel' ),
-);
-$jhumel_automated = array(
-	__( 'The request is saved the moment it arrives, at any hour.', 'jhumel' ),
-	__( 'The details go straight onto your list. Nobody types them again.', 'jhumel' ),
-	__( 'A reply is drafted, and your phone tells you. You check it and press send.', 'jhumel' ),
-	__( 'If the customer goes quiet, a follow-up is ready for you to approve.', 'jhumel' ),
-);
-
-$jhumel_benefits = array(
-	__( 'Your team gets time back', 'jhumel' )      => __( 'Details are entered once and used everywhere. Nobody copies an order from an email into a spreadsheet, and nobody hunts for the typo later.', 'jhumel' ),
-	__( 'Customers hear back sooner', 'jhumel' )    => __( 'A question sent on Saturday night gets handled on Saturday night, while that customer is still interested.', 'jhumel' ),
-	__( 'Nothing slips through', 'jhumel' )         => __( 'Every request is saved and stays on your list until someone deals with it. Each morning you see who is still waiting.', 'jhumel' ),
-	__( 'You stay in control', 'jhumel' )           => __( 'A person approves anything important before it goes out. You can read it, change it, or stop it.', 'jhumel' ),
-	__( 'You see what’s happening', 'jhumel' )      => __( 'A short message tells you what came in. If a step fails, you get a warning, so you hear about it before a customer does.', 'jhumel' ),
-	__( 'You have room to grow', 'jhumel' )         => __( 'A busy month brings more work without the same rise in admin.', 'jhumel' ),
-);
-
 $jhumel_examples = array(
-	__( 'Inbox sorting', 'jhumel' )     => array(
-		'story'  => __( 'The morning’s emails arrive. Each one is read and sorted: a new customer, a bill, a question, or junk. Simple questions already have an answer drafted.', 'jhumel' ),
-		'result' => __( 'You open the few that need you.', 'jhumel' ),
-	),
-	__( 'Invoice entry', 'jhumel' )     => array(
-		'story'  => __( 'A supplier emails an invoice. The number, date, and total are read from the file and added to your books or spreadsheet.', 'jhumel' ),
-		'result' => __( 'Anything that looks wrong waits for a person to check.', 'jhumel' ),
-	),
-	__( 'Lead follow-up', 'jhumel' )    => array(
-		'story'  => __( 'Someone asks for a quote, then goes quiet. A few days later a friendly follow-up is written, and your morning message says who it’s for.', 'jhumel' ),
-		'result' => __( 'You press send, or let it go.', 'jhumel' ),
-	),
-	__( 'Booking reminders', 'jhumel' ) => array(
-		'story'  => __( 'A job goes on your calendar. The customer gets a reminder the day before, and can confirm or ask for another time.', 'jhumel' ),
-		'result' => __( 'You hear about the changes, not every yes.', 'jhumel' ),
-	),
-);
-
-$jhumel_ownership = array(
-	__( 'Built around you', 'jhumel' )              => __( 'It follows the way your business already works. You don’t have to change your day to suit it.', 'jhumel' ),
-	__( 'In your own accounts', 'jhumel' )          => __( 'It runs under your name, not mine. If we stop working together, you keep it.', 'jhumel' ),
-	__( 'With a guide and the logins', 'jhumel' )   => __( 'You get a short guide in plain English, and every login it uses.', 'jhumel' ),
-	__( 'Open to change', 'jhumel' )                => __( 'It can be changed later, by me or by someone else.', 'jhumel' ),
-	__( 'No monthly fee to me', 'jhumel' )          => __( 'Monthly care is optional. Some automations have small running costs of their own, and I explain those before work starts.', 'jhumel' ),
-);
-
-$jhumel_steps = array(
-	__( 'Show me the task', 'jhumel' )    => __( 'Walk me through how it’s done today, on a call or in a screen recording.', 'jhumel' ),
-	__( 'Agree on a price', 'jhumel' )    => __( 'You get a written plan and a fixed price. If it isn’t worth automating, I’ll say so.', 'jhumel' ),
-	__( 'Try it on real work', 'jhumel' ) => __( 'You test it before it takes over, and tell me what it gets wrong.', 'jhumel' ),
-	__( 'Take it over', 'jhumel' )        => __( 'It starts doing the job, and you have the guide and the logins from day one.', 'jhumel' ),
+	__( 'Invoice entry', 'jhumel' )   => __( 'Flag unclear amounts before they reach your books.', 'jhumel' ),
+	__( 'Quote follow-up', 'jhumel' ) => __( 'Prepare a reminder for you to review.', 'jhumel' ),
+	__( 'Bookings', 'jhumel' )        => __( 'Prepare a reminder and flag requests to reschedule.', 'jhumel' ),
+	__( 'Inbox sorting', 'jhumel' )   => __( 'Separate new work from routine mail.', 'jhumel' ),
 );
 
 $jhumel_questions = array(
-	__( 'Will it replace my staff?', 'jhumel' )         => __( 'No. It takes the copying, sorting, and chasing, so your team has more time for customers and for work that needs judgement.', 'jhumel' ),
-	__( 'What if it makes a mistake?', 'jhumel' )       => __( 'Sometimes it will, which is why a person approves anything important. Whatever it isn’t sure about waits for you, and you get a warning if a step fails. We also test it on your real work before it takes over.', 'jhumel' ),
-	__( 'Do I need to be technical?', 'jhumel' )        => __( 'No. If you can answer an email, you can use it. You get a short guide, and I write it without jargon.', 'jhumel' ),
-	__( 'Does it work with what I already use?', 'jhumel' ) => __( 'Usually. Most email, calendar, spreadsheet, and accounting apps can be connected, such as Gmail and Google Sheets. Tell me which ones you use and I’ll check before you pay anything.', 'jhumel' ),
-	__( 'What does it cost to run?', 'jhumel' )         => __( 'It depends on the task. Some cost nothing extra. Others need a small subscription, or a small charge each time text is read or written. I list those costs in your plan, so you know them before you decide.', 'jhumel' ),
-	__( 'How does working with someone in the Philippines work?', 'jhumel' ) => __( 'You deal directly with me, not an agency. I set my hours around your time zone and reply within one business day.', 'jhumel' ),
+	__( 'Can I keep my tools?', 'jhumel' )     => __( 'Tell me what you use. I’ll check which connections are available before I quote.', 'jhumel' ),
+	__( 'What if a step fails?', 'jhumel' )    => __( 'I’ll show you where to see a failed item and how to review it before trying again.', 'jhumel' ),
+	__( 'What does it cost to run?', 'jhumel' ) => __( 'I’ll list any subscription, message and AI usage costs separately.', 'jhumel' ),
+	__( 'Who sends a reply?', 'jhumel' )       => __( 'You review and approve it.', 'jhumel' ),
 );
 ?>
 <!-- wp:html -->
@@ -129,15 +72,17 @@ $jhumel_questions = array(
 	<?php jhumel_print_window_light(); ?>
 	<div class="wrap">
 		<div class="hero__copy">
-			<h1><?php esc_html_e( 'Stop doing the same admin work twice', 'jhumel' ); ?></h1>
-			<p class="hero__lead"><?php esc_html_e( 'Small business automation, built around how you already work. Your team spends less time copying, sorting, and chasing, and you keep what I build.', 'jhumel' ); ?></p>
+			<h1><?php esc_html_e( 'Stop copying quote requests from one place to another.', 'jhumel' ); ?></h1>
+			<p class="hero__lead"><?php esc_html_e( 'I can connect your form, inbox and job list so the details arrive together and a reply is ready for you to check.', 'jhumel' ); ?></p>
 			<div class="actions">
-				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
-				<a class="link" href="#examples"><?php esc_html_e( 'See examples', 'jhumel' ); ?></a>
+				<a class="button" href="#contact"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
+				<a class="link" href="#inbox"><?php esc_html_e( 'Try the inbox example', 'jhumel' ); ?></a>
 			</div>
-			<p class="hero__note"><?php esc_html_e( 'From $400. You get a fixed price before I start.', 'jhumel' ); ?></p>
+			<p class="hero__note"><?php /* translators: 1: starting price, 2: how long it takes and what I need first. */ echo esc_html( sprintf( __( 'One automation starts at %1$s and %2$s', 'jhumel' ), Catalog::amount( 'automation' ), Catalog::load()['prerequisites']['automation'] ) ); ?></p>
 		</div>
-		<div class="inbox" data-inbox>
+		<div id="inbox" class="inbox" data-inbox>
+			<h2 class="inbox__heading"><?php esc_html_e( 'Which emails need you?', 'jhumel' ); ?></h2>
+			<p><?php esc_html_e( 'Six fictional emails. Try sorting them.', 'jhumel' ); ?></p>
 			<div class="inbox__top">
 				<p class="inbox__title" data-role="title" data-unsorted="<?php esc_attr_e( 'Six new emails', 'jhumel' ); ?>" data-sorted="<?php esc_attr_e( 'Two emails need you', 'jhumel' ); ?>" role="status"><?php esc_html_e( 'Two emails need you', 'jhumel' ); ?></p>
 				<button class="link" type="button" data-role="sort" data-needs-script data-unsorted="<?php esc_attr_e( 'Sort this inbox', 'jhumel' ); ?>" data-sorted="<?php esc_attr_e( 'Start again', 'jhumel' ); ?>"><?php esc_html_e( 'Start again', 'jhumel' ); ?></button>
@@ -150,156 +95,77 @@ $jhumel_questions = array(
 					</li>
 				<?php endforeach; ?>
 			</ul>
-			<p class="inbox__note"><?php esc_html_e( 'This is an example. The people in it are made up.', 'jhumel' ); ?></p>
 		</div>
-	</div>
-</section>
-
-<section class="section week">
-	<div class="wrap">
-		<h2><?php esc_html_e( 'Does this sound like your week?', 'jhumel' ); ?></h2>
-		<ul>
-			<?php foreach ( $jhumel_problems as $jhumel_problem ) : ?>
-				<li><?php echo esc_html( $jhumel_problem ); ?></li>
-			<?php endforeach; ?>
-		</ul>
 	</div>
 </section>
 
 <section id="before-and-after" class="section change">
 	<div class="wrap">
-		<h2><?php esc_html_e( 'One quote request, before and after', 'jhumel' ); ?></h2>
+		<?php jhumel_print_old_anchors( array( 'what-you-get' ) ); ?>
+		<h2><?php esc_html_e( 'A quote comes in after hours.', 'jhumel' ); ?></h2>
 		<div class="change__pair">
 			<div>
 				<h3><?php esc_html_e( 'By hand', 'jhumel' ); ?></h3>
-				<ol>
-					<?php foreach ( $jhumel_by_hand as $jhumel_step ) : ?>
-						<li><?php echo esc_html( $jhumel_step ); ?></li>
-					<?php endforeach; ?>
-				</ol>
+				<p><?php esc_html_e( 'The request waits in your inbox. Someone copies the details and writes a reply.', 'jhumel' ); ?></p>
 			</div>
 			<div class="change__after">
-				<h3><?php esc_html_e( 'With an automation', 'jhumel' ); ?></h3>
-				<ol>
-					<?php foreach ( $jhumel_automated as $jhumel_step ) : ?>
-						<li><?php echo esc_html( $jhumel_step ); ?></li>
-					<?php endforeach; ?>
-				</ol>
+				<h3><?php esc_html_e( 'With this setup', 'jhumel' ); ?></h3>
+				<p><?php esc_html_e( 'The request goes on your list. You get an alert and a draft to check. If nobody answers, a reminder comes back to you.', 'jhumel' ); ?></p>
 			</div>
 		</div>
-		<div class="next-step">
-			<p><?php esc_html_e( 'Which job would you hand over first?', 'jhumel' ); ?></p>
-			<div class="actions">
-				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
-				<a class="link" href="#prices"><?php esc_html_e( 'See prices', 'jhumel' ); ?></a>
-			</div>
-		</div>
-	</div>
-</section>
-
-<section id="what-you-get" class="section gains">
-	<div class="wrap">
-		<h2><?php esc_html_e( 'What you get', 'jhumel' ); ?></h2>
-		<dl>
-			<?php foreach ( $jhumel_benefits as $jhumel_title => $jhumel_text ) : ?>
-				<div><dt><?php echo esc_html( $jhumel_title ); ?></dt><dd><?php echo esc_html( $jhumel_text ); ?></dd></div>
-			<?php endforeach; ?>
-		</dl>
-	</div>
-</section>
-
-<section id="examples" class="section examples">
-	<div class="wrap">
-		<h2><?php esc_html_e( 'Four repetitive tasks, automated', 'jhumel' ); ?></h2>
-		<p class="section__intro"><?php esc_html_e( 'These are examples of what I can build, not client results. Yours would fit how you already work.', 'jhumel' ); ?></p>
-		<div class="stories">
-			<?php foreach ( $jhumel_examples as $jhumel_name => $jhumel_example ) : ?>
-				<div>
-					<h3><?php echo esc_html( $jhumel_name ); ?></h3>
-					<p><?php echo esc_html( $jhumel_example['story'] ); ?></p>
-					<p class="stories__result"><?php echo esc_html( $jhumel_example['result'] ); ?></p>
-				</div>
-			<?php endforeach; ?>
-		</div>
-		<div class="next-step">
-			<p><?php esc_html_e( 'Is your task not here? Tell me how it’s done today, and I’ll tell you if it’s worth automating.', 'jhumel' ); ?></p>
-			<div class="actions">
-				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
-			</div>
-		</div>
-	</div>
-</section>
-
-<section id="proof" class="section proof">
-	<div class="wrap">
-		<div>
-			<h2><?php esc_html_e( 'See one working', 'jhumel' ); ?></h2>
-			<p><?php esc_html_e( 'Lead Engine is my own demo project. Send it a test request and watch it get saved, marked, and answered with a draft.', 'jhumel' ); ?></p>
-			<div class="actions">
-				<a class="button" href="<?php echo esc_url( home_url( '/#demo' ) ); ?>"><?php esc_html_e( 'Try Lead Engine', 'jhumel' ); ?></a>
-				<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/lead-engine', home_url( '/#lead-engine' ) ) ); ?>"><?php esc_html_e( 'How Lead Engine works', 'jhumel' ); ?></a>
-			</div>
-		</div>
-		<div class="frame"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/case-reply.webp' ) ); ?>" alt="<?php esc_attr_e( 'A drafted reply in Lead Engine, ready for the owner to edit and send.', 'jhumel' ); ?>" width="1152" height="864" loading="lazy" decoding="async"></div>
-	</div>
-</section>
-
-<section id="yours" class="section yours">
-	<div class="wrap">
-		<h2><?php esc_html_e( 'It’s yours to keep', 'jhumel' ); ?></h2>
-		<dl>
-			<?php foreach ( $jhumel_ownership as $jhumel_title => $jhumel_text ) : ?>
-				<div><dt><?php echo esc_html( $jhumel_title ); ?></dt><dd><?php echo esc_html( $jhumel_text ); ?></dd></div>
-			<?php endforeach; ?>
-		</dl>
-	</div>
-</section>
-
-<section id="how-it-works" class="section handover">
-	<div class="wrap">
-		<h2><?php esc_html_e( 'How it works', 'jhumel' ); ?></h2>
-		<ol>
-			<?php foreach ( $jhumel_steps as $jhumel_title => $jhumel_text ) : ?>
-				<li><h3><?php echo esc_html( $jhumel_title ); ?></h3><p><?php echo esc_html( $jhumel_text ); ?></p></li>
-			<?php endforeach; ?>
-		</ol>
 	</div>
 </section>
 
 <section id="prices" class="section costs">
 	<div class="wrap">
-		<h2><?php esc_html_e( 'Prices', 'jhumel' ); ?></h2>
+		<div>
+			<?php jhumel_print_old_anchors( array( 'proof' ) ); ?>
+			<h2><?php esc_html_e( 'Start with one job.', 'jhumel' ); ?></h2>
+			<p class="costs__intro"><?php esc_html_e( 'If your current site works, I’ll start with the part that takes up your time.', 'jhumel' ); ?></p>
+			<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/lead-engine', home_url( '/#lead-engine' ) ) ); ?>"><?php esc_html_e( 'See Lead Engine', 'jhumel' ); ?></a>
+		</div>
 		<div>
 			<dl>
-				<div>
-					<dt><?php esc_html_e( 'One automation', 'jhumel' ); ?></dt>
-					<dd class="costs__price"><?php esc_html_e( 'from $400', 'jhumel' ); ?></dd>
-					<dd><?php esc_html_e( 'One task, from start to finish, connected to the apps you use.', 'jhumel' ); ?></dd>
-				</div>
-				<div>
-					<dt><?php esc_html_e( 'A full lead system', 'jhumel' ); ?></dt>
-					<dd class="costs__price"><?php esc_html_e( 'from $2,500', 'jhumel' ); ?></dd>
-					<dd><?php esc_html_e( 'A website, every request tracked in one list, and automatic follow-up.', 'jhumel' ); ?></dd>
-				</div>
+				<?php foreach ( array( 'automation', 'lead', 'care' ) as $jhumel_key ) : ?>
+					<?php $jhumel_offer = Catalog::offer( $jhumel_key ); ?>
+					<div>
+						<dt><?php echo esc_html( $jhumel_offer['name'] ); ?></dt>
+						<dd class="costs__price"><?php echo esc_html( Catalog::price_label( $jhumel_key ) ); ?></dd>
+						<dd><?php echo esc_html( 'care' === $jhumel_key ? $jhumel_offer['scope'] : "{$jhumel_offer['scope']} {$jhumel_offer['duration']}." ); ?></dd>
+					</div>
+				<?php endforeach; ?>
 			</dl>
-			<p><?php esc_html_e( 'You pay half to start and half before launch. Prices are in US dollars.', 'jhumel' ); ?></p>
-			<div class="actions">
-				<a class="button" href="#contact"><?php esc_html_e( 'Start a project', 'jhumel' ); ?></a>
-			</div>
+			<?php jhumel_print_price_terms(); ?>
 		</div>
 	</div>
 </section>
 
-<section id="questions" class="section questions">
+<section id="examples" class="section examples">
 	<div class="wrap">
-		<h2><?php esc_html_e( 'Questions people ask', 'jhumel' ); ?></h2>
-		<div>
-			<?php foreach ( $jhumel_questions as $jhumel_question => $jhumel_answer ) : ?>
-				<details><summary><?php echo esc_html( $jhumel_question ); ?></summary><p><?php echo esc_html( $jhumel_answer ); ?></p></details>
+		<h2><?php esc_html_e( 'Other tasks I can connect.', 'jhumel' ); ?></h2>
+		<p class="section__intro"><?php esc_html_e( 'These are examples of what I can build.', 'jhumel' ); ?></p>
+		<dl>
+			<?php foreach ( $jhumel_examples as $jhumel_name => $jhumel_text ) : ?>
+				<div><dt><?php echo esc_html( $jhumel_name ); ?></dt><dd><?php echo esc_html( $jhumel_text ); ?></dd></div>
 			<?php endforeach; ?>
+		</dl>
+		<p><?php esc_html_e( 'Passing jobs between crews?', 'jhumel' ); ?> <a href="<?php echo esc_url( jhumel_page_url( 'work/serviceops', home_url( '/#serviceops' ) ) ); ?>"><?php esc_html_e( 'See how ServiceOps handles it', 'jhumel' ); ?></a></p>
+	</div>
+</section>
+
+<section id="control" class="section split">
+	<div class="wrap">
+		<div>
+			<?php jhumel_print_old_anchors( array( 'yours', 'how-it-works' ) ); ?>
+			<h2><?php esc_html_e( 'You stay in control.', 'jhumel' ); ?></h2>
+		</div>
+		<div>
+			<p><?php esc_html_e( 'I’ll check your tools, agree on one task and test it with sample data. You’ll see how to change it or stop it. The accounts and the finished setup belong to you.', 'jhumel' ); ?></p>
 		</div>
 	</div>
 </section>
 
-<?php jhumel_print_contact( __( 'What does your team do by hand every week?', 'jhumel' ), __( 'Describe it the way you’d explain it to a new hire. I’ll tell you whether it’s worth automating, and what that would cost.', 'jhumel' ) ); ?>
+<?php jhumel_print_questions( $jhumel_questions ); ?>
+
+<?php jhumel_print_plan_form( 'contact', __( 'Get a free plan', 'jhumel' ), 'automation', 'task' ); ?>
 <!-- /wp:html -->

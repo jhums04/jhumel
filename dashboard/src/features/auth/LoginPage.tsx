@@ -1,6 +1,6 @@
 import { isAuthApiError, isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { useMutation } from '@tanstack/react-query'
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { Button } from '../../components/Button'
 import { env } from '../../lib/env'
@@ -11,6 +11,8 @@ type Credentials = {
   email: string
   password: string
 }
+
+const WALKTHROUGH_URL = 'https://bongancisojhumel.com/work/lead-engine/'
 
 // RequireAuth stores where the visitor was going. Only same-site paths are followed.
 function readRedirectPath(locationState: unknown): string {
@@ -52,6 +54,8 @@ export function LoginPage() {
   const location = useLocation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [isDemoFilled, setIsDemoFilled] = useState(false)
+  const signInButton = useRef<HTMLButtonElement>(null)
   const redirectPath = readRedirectPath(location.state)
 
   // No navigation on success: Supabase reports the new session, and the signed-in check below redirects.
@@ -76,7 +80,11 @@ export function LoginPage() {
     }
     setEmail(env.demoLogin.email)
     setPassword(env.demoLogin.password)
+    setIsDemoFilled(true)
+    signInButton.current?.focus()
   }
+
+  const isDemoSignIn = env.demoLogin !== null && signIn.variables?.email === env.demoLogin.email
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-16">
@@ -86,7 +94,16 @@ export function LoginPage() {
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           {signIn.isError && (
             <p role="alert" className="rounded-lg border border-error bg-error-background px-4 py-3 text-sm text-error">
-              {describeSignInError(signIn.error)}
+              {isDemoSignIn ? (
+                <>
+                  The demo couldn’t open.{' '}
+                  <a href={WALKTHROUGH_URL} className="underline">
+                    View the walkthrough instead.
+                  </a>
+                </>
+              ) : (
+                describeSignInError(signIn.error)
+              )}
             </p>
           )}
 
@@ -120,20 +137,22 @@ export function LoginPage() {
             />
           </div>
 
-          <Button type="submit" disabled={signIn.isPending} className="w-full">
+          <p role="status" className="text-sm font-semibold empty:hidden">
+            {isDemoFilled && 'Demo details filled. Choose Sign in.'}
+          </p>
+
+          <Button ref={signInButton} type="submit" disabled={signIn.isPending} className="w-full">
             {signIn.isPending ? 'Signing in...' : 'Sign in'}
           </Button>
         </form>
 
         {env.demoLogin !== null && (
-          <section aria-labelledby="demo-login-heading" className="mt-8 border-t border-gray-200 pt-6">
-            <h2 id="demo-login-heading" className="text-sm font-semibold">
-              Exploring the demo?
+          <section aria-labelledby="demo-login-heading" className="mt-8 rounded-xl border border-gray-200 bg-white p-5">
+            <h2 id="demo-login-heading" className="text-lg font-bold">
+              Just looking around?
             </h2>
-            <p className="mt-1 text-sm text-gray-600">
-              Sign in as <span className="font-mono">{env.demoLogin.email}</span> to see sample leads.
-            </p>
-            <Button variant="secondary" onClick={fillDemoLogin} className="mt-3">
+            <p className="mt-1 text-gray-600">Use the sample account to explore fictional requests.</p>
+            <Button variant="secondary" onClick={fillDemoLogin} className="mt-4 w-full">
               Fill in demo login
             </Button>
           </section>

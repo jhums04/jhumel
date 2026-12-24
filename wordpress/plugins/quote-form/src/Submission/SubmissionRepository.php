@@ -17,34 +17,46 @@ use RuntimeException;
 final class SubmissionRepository {
 
 	/**
-	 * Saves a new submission as pending. The payload is stored exactly as it will be sent to n8n.
+	 * Saves a new submission as pending. The payload is stored exactly as it will be sent to n8n. A second request with
+	 * the same external id changes nothing, even when both arrive at once.
 	 *
 	 * @param array{external_id: string, organization_slug: string} $payload The webhook body.
-	 * @return int The new row's id.
+	 * @return ?int The new row's id, or null when this submission is already saved.
 	 *
 	 * @throws RuntimeException When the database refuses the row, so the visitor is not told it was saved.
 	 */
-	public function create_pending( array $payload ): int {
+	public function create_pending( array $payload ): ?int {
 		global $wpdb;
 
-		$inserted = $wpdb->insert(
-			$this->table_name(),
-			array(
-				'external_id'       => $payload['external_id'],
-				'organization_slug' => $payload['organization_slug'],
-				'payload'           => wp_json_encode( $payload ),
-				'status'            => 'pending',
-				'attempts'          => 0,
-				'created_at'        => gmdate( 'Y-m-d H:i:s' ),
-			),
-			array( '%s', '%s', '%s', '%s', '%d', '%s' )
+		$inserted = $wpdb->query(
+			$wpdb->prepare(
+				"INSERT INTO %i (external_id, organization_slug, payload, status, attempts, created_at)
+				VALUES (%s, %s, %s, 'pending', 0, %s)
+				ON DUPLICATE KEY UPDATE id = id",
+				$this->table_name(),
+				$payload['external_id'],
+				$payload['organization_slug'],
+				wp_json_encode( $payload ),
+				gmdate( 'Y-m-d H:i:s' )
+			)
 		);
 
 		if ( false === $inserted ) {
 			throw new RuntimeException( 'Could not save the submission: ' . esc_html( $wpdb->last_error ) );
 		}
 
-		return (int) $wpdb->insert_id;
+		return 0 === $inserted ? null : (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Whether a submission is already saved.
+	 *
+	 * @param string $external_id The submission's UUID.
+	 */
+	public function has( string $external_id ): bool {
+		global $wpdb;
+
+		return null !== $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE external_id = %s', $this->table_name(), $external_id ) );
 	}
 
 	/**

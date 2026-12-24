@@ -5,28 +5,22 @@
  * Categories: jhumel
  * Inserter: no
  *
- * Follows one job from booking to payment. ServiceOps is a demo project, so the page claims no client results.
+ * Follows one job from the office to the crew to the invoice, for a manager with several crews. ServiceOps is a demo project, so
+ * the page claims no client results.
  *
  * @package Jhumel
  */
 
-$jhumel_calendar   = jhumel_screenshot( 'serviceops-calendar.webp', 1440, 900, __( 'A week calendar of jobs, each showing the service and the assigned technicians.', 'jhumel' ), __( 'The week at a glance. A technician can’t be booked on two jobs at once.', 'jhumel' ) );
-$jhumel_technician = jhumel_screenshot( 'serviceops-technician.webp', 780, 1688, __( 'The technician’s phone: today’s jobs with times, customers, and addresses.', 'jhumel' ), __( 'The technician sees today’s jobs, with nothing else to learn.', 'jhumel' ) );
-$jhumel_invoice    = jhumel_screenshot( 'serviceops-invoice.webp', 1440, 900, __( 'The invoice list with one unpaid invoice open beside it, offering a PDF and a payment link.', 'jhumel' ), __( 'Download the invoice, or copy a payment link to send.', 'jhumel' ) );
-$jhumel_payment    = jhumel_screenshot( 'serviceops-payment.webp', 780, 1688, __( 'The customer’s payment page for a 125 dollar invoice, with a Pay button.', 'jhumel' ), __( 'The customer pays by card, and the invoice marks itself paid.', 'jhumel' ) );
+$jhumel_calendar   = jhumel_screenshot( 'serviceops-calendar.webp', 1440, 900, __( 'A week calendar of jobs, each showing the service and the assigned technicians.', 'jhumel' ), __( 'The office calendar for one week.', 'jhumel' ) );
+$jhumel_technician = jhumel_screenshot( 'serviceops-technician.webp', 780, 1688, __( 'The technician’s phone: today’s jobs with times, customers, and addresses.', 'jhumel' ), __( 'What the technician sees on their phone.', 'jhumel' ) );
+$jhumel_invoice    = jhumel_screenshot( 'serviceops-invoice.webp', 1440, 900, __( 'The invoice list with one unpaid invoice open beside it, offering a PDF and a payment link.', 'jhumel' ), __( 'Unpaid demo invoice 1478, with its payment page one click away.', 'jhumel' ) );
+$jhumel_payment    = jhumel_screenshot( 'serviceops-payment.webp', 780, 1688, __( 'The customer’s payment page for a 125 dollar invoice, with a Pay button.', 'jhumel' ), __( 'Test mode. The customer’s view of the same invoice, 1478.', 'jhumel' ) );
 
 $jhumel_details = array(
-	__( 'App', 'jhumel' )      => __( 'Next.js and TypeScript, with separate views for the owner and the technicians.', 'jhumel' ),
-	__( 'Schedule', 'jhumel' ) => __( 'Supabase (Postgres). The database refuses overlapping jobs, so no screen can get it wrong.', 'jhumel' ),
-	__( 'Payments', 'jhumel' ) => __( 'Stripe. Each payment is recorded exactly once, even if Stripe sends the notice twice. The demo runs in test mode.', 'jhumel' ),
-	__( 'Invoices', 'jhumel' ) => __( 'The amount is locked when the invoice is issued, so customers always pay what they were sent.', 'jhumel' ),
-	__( 'Tests', 'jhumel' )    => __( 'Every change is tested automatically, with full walkthroughs in a real browser and accessibility checks.', 'jhumel' ),
-);
-
-$jhumel_next = array(
-	__( 'Repeat jobs, such as a tune-up every spring.', 'jhumel' ),
-	__( 'A text to the customer when the technician is on the way.', 'jhumel' ),
-	__( 'A page where customers can ask for a time themselves.', 'jhumel' ),
+	__( 'App', 'jhumel' )      => __( 'Next.js and TypeScript, with separate views for the office and the technicians.', 'jhumel' ),
+	__( 'Schedule', 'jhumel' ) => __( 'Supabase (Postgres). The database refuses overlapping jobs for the same technician.', 'jhumel' ),
+	__( 'Invoices', 'jhumel' ) => __( 'The amount is locked when an invoice is issued.', 'jhumel' ),
+	__( 'Payments', 'jhumel' ) => __( 'Stripe in test mode. No real money moves.', 'jhumel' ),
 );
 ?>
 <!-- wp:html -->
@@ -35,64 +29,67 @@ $jhumel_next = array(
 	<div class="wrap">
 		<div class="hero__copy">
 			<?php jhumel_print_project_trail( 'ServiceOps' ); ?>
-			<h1><?php esc_html_e( 'ServiceOps', 'jhumel' ); ?></h1>
-			<p class="hero__lead"><?php esc_html_e( 'It runs a repair company’s day: book the job, send the technician, get paid.', 'jhumel' ); ?></p>
+			<h1><?php esc_html_e( 'Follow one job from the office to the crew to the invoice.', 'jhumel' ); ?></h1>
+			<p class="hero__lead"><?php esc_html_e( 'I built ServiceOps for a fictional plumbing and heating company. The same handoff happens when a roofing office assigns an inspection or a cleaning crew finishes a job.', 'jhumel' ); ?></p>
 			<div class="actions">
-				<a class="button" href="https://service-ops-nine.vercel.app/"><?php esc_html_e( 'Try ServiceOps', 'jhumel' ); ?></a>
+				<?php jhumel_print_external_link( 'https://service-ops-nine.vercel.app/', __( 'Try ServiceOps', 'jhumel' ), 'button' ); ?>
+				<a class="link" href="#views"><?php esc_html_e( 'See how the handoff works', 'jhumel' ); ?></a>
 			</div>
-			<p class="hero__note"><?php esc_html_e( 'This is my own demo project, not client work. The company, people, and numbers are made up, and no real money moves.', 'jhumel' ); ?></p>
+			<p class="hero__note"><?php esc_html_e( 'All figures are examples. Payments run in test mode. Other visitors can see what you type, so please don’t enter real details.', 'jhumel' ); ?></p>
 		</div>
 		<div class="stage"><div class="frame"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/serviceops-dashboard.webp' ) ); ?>" alt="<?php esc_attr_e( 'The ServiceOps dashboard: money received, unpaid invoices, upcoming and completed jobs, and a chart.', 'jhumel' ); ?>" width="1440" height="900" decoding="async"></div></div>
 	</div>
 </section>
 
-<section class="section brief">
+<section id="views" class="section job" data-gallery>
 	<div class="wrap">
-		<div>
-			<h2><?php esc_html_e( 'The problem', 'jhumel' ); ?></h2>
-			<p><?php esc_html_e( 'A small plumbing or heating company keeps its schedule in one place, addresses in another, and invoices in a third. Technicians call the office to ask where to go next.', 'jhumel' ); ?></p>
-		</div>
-		<div>
-			<h2><?php esc_html_e( 'What I built', 'jhumel' ); ?></h2>
-			<p><?php esc_html_e( 'One system for customers, jobs, and invoices. The owner works from a computer, technicians get a simple phone screen, and customers pay from a link.', 'jhumel' ); ?></p>
-		</div>
-	</div>
-</section>
-
-<section class="section job" data-gallery>
-	<div class="wrap">
-		<h2><?php esc_html_e( 'One job, from booking to paid', 'jhumel' ); ?></h2>
+		<h2><?php esc_html_e( 'Choose a view.', 'jhumel' ); ?></h2>
 		<div class="job__office">
 			<?php jhumel_print_screenshot_link( $jhumel_calendar ); ?>
 			<div>
-				<h3><?php esc_html_e( 'The office books it', 'jhumel' ); ?></h3>
-				<p><?php esc_html_e( 'The owner picks a customer, a time, and a technician. If that technician is already busy, the booking is refused.', 'jhumel' ); ?></p>
+				<h3><?php esc_html_e( 'Office', 'jhumel' ); ?></h3>
+				<p><?php esc_html_e( 'Open the calendar, pick a technician and check the day’s jobs.', 'jhumel' ); ?></p>
 			</div>
 		</div>
 		<div class="job__phones">
 			<div>
 				<div class="phone"><div class="phone__screen"><?php jhumel_print_screenshot_link( $jhumel_technician ); ?></div></div>
-				<h3><?php esc_html_e( 'The technician goes', 'jhumel' ); ?></h3>
-				<p><?php esc_html_e( 'Their phone shows today’s jobs in order, with the time, the customer, and the address.', 'jhumel' ); ?></p>
+				<h3><?php esc_html_e( 'Technician', 'jhumel' ); ?></h3>
+				<p><?php esc_html_e( 'Open Today and choose a job to see the address and instructions.', 'jhumel' ); ?></p>
 			</div>
 			<div>
+				<p class="job__warning"><strong><?php esc_html_e( 'Test mode.', 'jhumel' ); ?></strong> <?php esc_html_e( 'Please don’t enter real card details.', 'jhumel' ); ?></p>
 				<div class="phone"><div class="phone__screen"><?php jhumel_print_screenshot_link( $jhumel_payment ); ?></div></div>
-				<h3><?php esc_html_e( 'The customer pays', 'jhumel' ); ?></h3>
-				<p><?php esc_html_e( 'They open a link and pay by card. The invoice marks itself paid.', 'jhumel' ); ?></p>
+				<h3><?php esc_html_e( 'Customer', 'jhumel' ); ?></h3>
+				<p><?php esc_html_e( 'From an unpaid demo invoice, choose Open payment page to preview what the customer sees.', 'jhumel' ); ?></p>
 			</div>
 		</div>
+
+		<h2 class="job__second"><?php esc_html_e( 'What’s still open?', 'jhumel' ); ?></h2>
 		<div class="job__office job__office--after">
 			<?php jhumel_print_screenshot_link( $jhumel_invoice ); ?>
 			<div>
-				<h3><?php esc_html_e( 'The owner sees what’s owed', 'jhumel' ); ?></h3>
-				<p><?php esc_html_e( 'Each unpaid invoice has a PDF and a payment link ready to send.', 'jhumel' ); ?></p>
+				<p><?php esc_html_e( 'The office can see outstanding invoices and which jobs still need an assignment.', 'jhumel' ); ?></p>
+				<p><?php esc_html_e( 'This is invoice 1478, the same one the customer sees above.', 'jhumel' ); ?></p>
 			</div>
 		</div>
 	</div>
 	<?php jhumel_print_screenshot_viewer(); ?>
 </section>
 
-<?php jhumel_print_project_details( $jhumel_details, $jhumel_next ); ?>
+<section id="crews" class="section split split--pale">
+	<div class="wrap">
+		<h2><?php esc_html_e( 'For several crews or locations.', 'jhumel' ); ?></h2>
+		<div>
+			<p><?php esc_html_e( 'Where does a job change hands? Tell me who takes the request, who assigns it and which tools you want to keep. I’ll suggest one handoff to fix first.', 'jhumel' ); ?></p>
+			<?php jhumel_print_custom_note(); ?>
+			<div class="actions">
+				<a class="button" href="<?php echo esc_url( jhumel_plan_url() ); ?>"><?php esc_html_e( 'Get a free plan', 'jhumel' ); ?></a>
+				<a class="link" href="<?php echo esc_url( jhumel_page_url( 'work/lead-engine', home_url( '/#lead-engine' ) ) ); ?>"><?php esc_html_e( 'See Lead Engine', 'jhumel' ); ?></a>
+			</div>
+		</div>
+	</div>
+</section>
 
-<?php jhumel_print_project_end( jhumel_page_url( 'work/lead-engine', home_url( '/#lead-engine' ) ), __( 'See Lead Engine', 'jhumel' ) ); ?>
+<?php jhumel_print_project_details( $jhumel_details ); ?>
 <!-- /wp:html -->

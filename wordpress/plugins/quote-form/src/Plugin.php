@@ -43,8 +43,7 @@ final class Plugin {
 		$form_shortcode        = new FormShortcode( $settings, $this->plugin_file );
 		$retry_scheduler       = new RetryScheduler( $repository, $dispatcher );
 		$submission_controller = new SubmissionController(
-			$settings,
-			new SubmissionValidator( $settings ),
+			new SubmissionValidator(),
 			new TurnstileVerifier( $settings ),
 			new RateLimiter(),
 			$repository,

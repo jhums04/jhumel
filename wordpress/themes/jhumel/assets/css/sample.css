@@ -117,6 +117,39 @@ html:not(.js) [data-needs-script] {
 	background: var(--tint);
 }
 
+/* What a call button would do on a real site */
+.call-preview {
+	max-width: min(24rem, calc(100vw - 2rem));
+	padding: 1.75rem 1.5rem;
+	border: 0;
+	border-radius: var(--radius-large);
+	color: var(--ink);
+	font-size: 1.125rem;
+}
+
+.call-preview::backdrop {
+	background: rgba(10, 25, 32, 0.6);
+}
+
+.call-preview .btn {
+	margin-top: 1.25rem;
+}
+
+.skip-link {
+	position: fixed;
+	z-index: 30;
+	top: 0;
+	left: 0;
+	padding: 0.875rem 1rem;
+	background: #fff;
+	color: var(--ink);
+	transform: translateY(-110%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
 /* The sample notice stays on screen, so nobody mistakes this for a real company. */
 .sample-bar {
 	position: fixed;
@@ -191,6 +224,10 @@ html:not(.js) [data-needs-script] {
 }
 
 .call {
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -365,32 +402,19 @@ main > section.quote {
 	outline-offset: 2px;
 }
 
-.quote label[for] {
-	display: block;
+.quote__customer {
 	margin-top: 1.25rem;
 	color: var(--ink);
-	font-weight: 500;
-}
-
-.quote input[type="text"] {
-	width: 100%;
-	min-height: 3.375rem;
-	margin-top: 0.375rem;
-	padding-inline: 1rem;
-	border: 2px solid var(--field);
-	border-radius: var(--radius);
-	color: var(--ink);
-	font: inherit;
-}
-
-.quote input[aria-invalid] {
-	border-color: #b3261e;
 }
 
 .quote__error {
 	margin-top: 0.5rem;
 	color: #b3261e;
 	font-weight: 500;
+}
+
+.quote__error:empty {
+	margin: 0;
 }
 
 .quote__buttons {
@@ -501,7 +525,11 @@ main > section.quote {
 	margin-bottom: env(safe-area-inset-bottom);
 }
 
-.call-bar a {
+.call-bar button {
+	width: 100%;
+	border: 0;
+	font-family: inherit;
+	cursor: pointer;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -518,7 +546,7 @@ main > section.quote {
 /* On a phone the fixed bar is the one call button. */
 @media (max-width: 47.99rem) {
 	.top .call,
-	.hero [href^="tel:"] {
+	.hero [data-preview-call] {
 		display: none;
 	}
 }

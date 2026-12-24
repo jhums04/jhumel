@@ -22,6 +22,7 @@ function jhumel_enqueue_assets(): void {
 		jhumel_enqueue_style( 'jhumel-sample', 'assets/css/sample.css' );
 		jhumel_enqueue_style( "jhumel-sample-{$sample}", "assets/css/sample-{$sample}.css" );
 		jhumel_enqueue_script( 'jhumel-sample-quote', 'assets/js/sample-quote.js' );
+		jhumel_enqueue_script( 'jhumel-sample-call', 'assets/js/sample-call.js' );
 		jhumel_enqueue_script( "jhumel-sample-{$sample}", "assets/js/sample-{$sample}.js" );
 		return;
 	}
@@ -32,12 +33,13 @@ function jhumel_enqueue_assets(): void {
 	if ( is_front_page() ) {
 		jhumel_enqueue_style( 'jhumel-home', 'assets/css/home.css' );
 		jhumel_enqueue_script( 'jhumel-request-demo', 'assets/js/request-demo.js' );
-		jhumel_enqueue_script( 'jhumel-demo-panel', 'assets/js/demo-panel.js' );
+		jhumel_enqueue_script( 'jhumel-sample-request', 'assets/js/sample-request.js' );
 	}
 
 	if ( is_page( 'local-business' ) ) {
 		jhumel_enqueue_style( 'jhumel-local-business', 'assets/css/local-business.css' );
 		jhumel_enqueue_script( 'jhumel-phone-story', 'assets/js/phone-story.js' );
+		jhumel_enqueue_script( 'jhumel-plan-choices', 'assets/js/plan-choices.js' );
 	}
 
 	if ( is_page( 'automation' ) ) {

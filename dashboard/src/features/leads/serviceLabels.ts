@@ -1,5 +1,5 @@
-// Mirrors the quote form plugin: priced services from its settings (Settings.php) and the
-// project brief's choices (ProjectBrief.php).
+// Mirrors the quote form plugin: the project brief's choices (ProjectBrief.php), the offers in catalog.json, and
+// the keys of services no longer offered, so older leads stay readable.
 const serviceLabels: Partial<Record<string, string>> = {
   systems_crm: 'Systems and CRMs',
   automation_ai: 'Automations and AI',
@@ -8,7 +8,12 @@ const serviceLabels: Partial<Record<string, string>> = {
   dashboards: 'Dashboards and reporting',
   solution_design: 'Solution design',
   other: 'Something else',
-  automation: 'n8n automation workflow',
+  starter: 'Starter website',
+  main: 'Main website',
+  lead: 'Lead system',
+  automation: 'One automation',
+  care: 'Monthly care',
+  custom: 'Custom project',
   lead_system: 'Full lead-to-CRM system',
   supabase_app: 'React + Supabase web app',
   wordpress_plugin: 'Custom WordPress plugin',
@@ -16,8 +21,8 @@ const serviceLabels: Partial<Record<string, string>> = {
 }
 
 const timelineLabels: Partial<Record<string, string>> = {
-  standard: 'Standard, no rush',
-  rush: 'Rush, as soon as possible',
+  standard: 'No rush',
+  rush: 'As soon as possible',
 }
 
 // Mirrors the leads.budget check constraint. Only briefs sent before the brief dropped its budget question have one.

@@ -28,7 +28,6 @@
 }
 
 /* A white card stands on the lower edge of the photo. */
-
 .hero {
 	padding-inline: 0.5rem;
 }
@@ -103,32 +102,7 @@
 	margin-top: 0.25rem;
 }
 
-.how ol {
-	display: grid;
-	gap: 1.75rem;
-	margin-top: 2rem;
-	list-style: none;
-	counter-reset: how;
-}
-
-.how li {
-	counter-increment: how;
-}
-
-.how li::before {
-	content: counter(how);
-	color: var(--link);
-	font-size: 2.5rem;
-	font-weight: 600;
-	line-height: 1.2;
-}
-
-.how li p {
-	margin-top: 0.25rem;
-}
-
 /* The price calculator */
-
 .price p {
 	margin-top: 1rem;
 	font-size: 1.125rem;
@@ -332,11 +306,6 @@
 		flex-wrap: wrap;
 		margin-top: 1.75rem;
 	}
-
-	.how ol {
-		grid-template-columns: repeat(3, 1fr);
-		gap: 2.5rem;
-	}
 }
 
 @media (min-width: 64rem) {
@@ -370,5 +339,18 @@
 	.services__photo img {
 		object-fit: cover;
 		object-position: 35% 50%;
+	}
+}
+
+/* Footer: the company on the left, who made the sample and took the photos on the right */
+.bottom {
+	display: grid;
+	gap: 0.75rem 2rem;
+	line-height: 1.5;
+}
+
+@media (min-width: 48rem) {
+	.bottom {
+		grid-template-columns: minmax(13.5rem, 1fr) minmax(0, 2fr);
 	}
 }

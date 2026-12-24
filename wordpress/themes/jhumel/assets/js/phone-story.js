@@ -14,7 +14,6 @@
 	const story = document.querySelector( '[data-phone-story]' );
 	const answers = Array.from( story.querySelectorAll( '[data-story-answer]' ) );
 	const trades = Array.from( story.querySelectorAll( '[data-trade]' ) );
-	const lead = story.querySelector( '[data-role="lead"]' );
 	const sampleLink = story.querySelector( '[data-role="sample-link"]' );
 	const alertText = story.querySelector( '[data-role="alert-text"]' );
 	const status = story.querySelector( '[data-role="status"]' );
@@ -61,7 +60,6 @@
 		link.setAttribute( 'aria-current', 'true' );
 		window.history.replaceState( null, '', link.href );
 
-		lead.textContent = trade.lead;
 		sampleLink.textContent = trade.sample.label;
 		sampleLink.href = trade.sample.url;
 		story.querySelector( '[data-story-answer="place"]' ).textContent = trade.place;

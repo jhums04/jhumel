@@ -1,28 +1,22 @@
 /**
- * The hero's example request: "Send request" makes the alert arrive on the phone again and the light brighten.
- * The alert is on the phone from the start, so the picture makes sense before anyone presses the button.
+ * The hero's example request: "Show the owner's alert" makes the alert arrive on the phone, and "Try again" clears it.
+ * Without this script the alert is simply there.
  */
 ( function () {
 	'use strict';
 
-	const ANIMATION_CLASS = 'is-arriving';
-
 	const hero = document.querySelector( '[data-request-demo]' );
 	const phone = hero.querySelector( '[data-phone]' );
+	const button = hero.querySelector( '[data-role="toggle"]' );
 	const status = hero.querySelector( '[data-role="status"]' );
 
-	function sendRequest() {
-		hero.classList.remove( ANIMATION_CLASS );
-		// Reading the size makes the browser notice the class is gone, so the animation starts again.
-		void hero.offsetWidth;
-		hero.classList.add( ANIMATION_CLASS );
+	button.addEventListener( 'click', () => {
+		const isShown = hero.classList.toggle( 'is-arriving' );
 
-		phone.scrollIntoView( { block: 'nearest' } );
-		status.textContent = '';
-		window.requestAnimationFrame( () => {
-			status.textContent = status.dataset.message;
-		} );
-	}
-
-	hero.querySelector( '[data-role="send"]' ).addEventListener( 'click', sendRequest );
+		button.textContent = isShown ? button.dataset.resetLabel : button.dataset.showLabel;
+		status.textContent = isShown ? status.dataset.message : '';
+		if ( isShown ) {
+			phone.scrollIntoView( { block: 'nearest' } );
+		}
+	} );
 } )();

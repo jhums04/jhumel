@@ -14,51 +14,45 @@ const JHUMEL_DEFAULT_TRADE = 'window-cleaning';
 /**
  * Every trade, by the key used in the address.
  *
- * @return array<string, array{name: string, owners: string, place: string, job: string, alert: string}>
+ * @return array<string, array{name: string, place: string, job: string, alert: string}>
  */
 function jhumel_trades(): array {
 	return array(
-		'window-cleaning'  => array(
-			'name'   => __( 'Window cleaning', 'jhumel' ),
-			'owners' => __( 'window cleaners', 'jhumel' ),
-			'place'  => __( 'Two-story house', 'jhumel' ),
-			'job'    => __( '18 windows', 'jhumel' ),
-			'alert'  => __( 'Maria, two-story house, 18 windows. Free this Friday.', 'jhumel' ),
-		),
 		'roofing'          => array(
-			'name'   => __( 'Roofing', 'jhumel' ),
-			'owners' => __( 'roofers', 'jhumel' ),
-			'place'  => __( 'Two-story house', 'jhumel' ),
-			'job'    => __( 'Leaking roof', 'jhumel' ),
-			'alert'  => __( 'Maria, two-story house, leaking roof. Free this Friday.', 'jhumel' ),
+			'name'  => __( 'Roofing', 'jhumel' ),
+			'place' => __( 'Two-story house', 'jhumel' ),
+			'job'   => __( 'Leaking roof', 'jhumel' ),
+			'alert' => __( 'Maria · Two-story house · Leaking roof · Available Friday', 'jhumel' ),
 		),
 		'pressure-washing' => array(
-			'name'   => __( 'Pressure washing', 'jhumel' ),
-			'owners' => __( 'pressure washers', 'jhumel' ),
-			'place'  => __( 'One-story house', 'jhumel' ),
-			'job'    => __( 'Driveway and deck', 'jhumel' ),
-			'alert'  => __( 'Maria, one-story house, driveway and deck. Free this Friday.', 'jhumel' ),
+			'name'  => __( 'Pressure washing', 'jhumel' ),
+			'place' => __( 'One-story house', 'jhumel' ),
+			'job'   => __( 'Driveway and deck', 'jhumel' ),
+			'alert' => __( 'Maria · One-story house · Driveway and deck · Available Friday', 'jhumel' ),
+		),
+		'window-cleaning'  => array(
+			'name'  => __( 'Window cleaning', 'jhumel' ),
+			'place' => __( 'Two-story house', 'jhumel' ),
+			'job'   => __( '18 windows', 'jhumel' ),
+			'alert' => __( 'Maria · Two-story house · 18 windows · Available Friday', 'jhumel' ),
 		),
 		'landscaping'      => array(
-			'name'   => __( 'Landscaping', 'jhumel' ),
-			'owners' => __( 'landscapers', 'jhumel' ),
-			'place'  => __( 'Front and back yard', 'jhumel' ),
-			'job'    => __( 'Weekly mowing', 'jhumel' ),
-			'alert'  => __( 'Maria, front and back yard, weekly mowing. Free this Friday.', 'jhumel' ),
+			'name'  => __( 'Landscaping', 'jhumel' ),
+			'place' => __( 'Front and back yard', 'jhumel' ),
+			'job'   => __( 'Weekly mowing', 'jhumel' ),
+			'alert' => __( 'Maria · Front and back yard · Weekly mowing · Available Friday', 'jhumel' ),
 		),
 		'plumbing'         => array(
-			'name'   => __( 'Plumbing', 'jhumel' ),
-			'owners' => __( 'plumbers', 'jhumel' ),
-			'place'  => __( 'Apartment', 'jhumel' ),
-			'job'    => __( 'Leaking kitchen sink', 'jhumel' ),
-			'alert'  => __( 'Maria, apartment, leaking kitchen sink. Free this Friday.', 'jhumel' ),
+			'name'  => __( 'Plumbing', 'jhumel' ),
+			'place' => __( 'Apartment', 'jhumel' ),
+			'job'   => __( 'Leaking kitchen sink', 'jhumel' ),
+			'alert' => __( 'Maria · Apartment · Leaking kitchen sink · Available Friday', 'jhumel' ),
 		),
 		'house-cleaning'   => array(
-			'name'   => __( 'House cleaning', 'jhumel' ),
-			'owners' => __( 'house cleaners', 'jhumel' ),
-			'place'  => __( 'Three bedrooms', 'jhumel' ),
-			'job'    => __( 'Every two weeks', 'jhumel' ),
-			'alert'  => __( 'Maria, three bedrooms, every two weeks. Free this Friday.', 'jhumel' ),
+			'name'  => __( 'House cleaning', 'jhumel' ),
+			'place' => __( 'Three bedrooms', 'jhumel' ),
+			'job'   => __( 'Every two weeks', 'jhumel' ),
+			'alert' => __( 'Maria · Three bedrooms · Every two weeks · Available Friday', 'jhumel' ),
 		),
 	);
 }
@@ -74,17 +68,17 @@ function jhumel_chosen_trade(): ?string {
 }
 
 /**
- * The first line on /local-business/, for one trade or for all of them.
+ * Heading above the form on /local-business/. Trades with a sample site get their own.
  *
  * @param string|null $trade Trade key.
  */
-function jhumel_local_business_lead( ?string $trade ): string {
-	if ( null === $trade ) {
-		return __( 'I build simple, fast websites for window cleaners, roofers, pressure washers, and every other local service business.', 'jhumel' );
-	}
-
-	/* translators: %s: who the websites are for, such as "roofers". */
-	return sprintf( __( 'I build simple, fast websites for %s and other local service businesses.', 'jhumel' ), jhumel_trades()[ $trade ]['owners'] );
+function jhumel_plan_title( ?string $trade ): string {
+	return match ( $trade ) {
+		'roofing'          => __( 'Your roofing website plan', 'jhumel' ),
+		'pressure-washing' => __( 'Your pressure washing website plan', 'jhumel' ),
+		'window-cleaning'  => __( 'Your window cleaning website plan', 'jhumel' ),
+		default            => __( 'Get a free plan', 'jhumel' ),
+	};
 }
 
 /**

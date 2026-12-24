@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests for the submitted fields of all three forms.
+ * Tests for the submitted fields of both forms.
  *
  * @package QuoteForm
  */
@@ -8,8 +8,6 @@
 namespace QuoteForm\Tests;
 
 use PHPUnit\Framework\TestCase;
-use QuoteForm\Form\PriceEstimator;
-use QuoteForm\Settings\Settings;
 use QuoteForm\Submission\SubmissionValidator;
 
 /**
@@ -18,12 +16,12 @@ use QuoteForm\Submission\SubmissionValidator;
 final class SubmissionValidatorTest extends TestCase {
 
 	/**
-	 * Validates a form's fields against the default settings.
+	 * Validates a form's fields.
 	 *
 	 * @param array<string, mixed> $input Request body.
 	 */
 	private function validate( array $input ): array {
-		return ( new SubmissionValidator( new Settings() ) )->validate( $input );
+		return ( new SubmissionValidator() )->validate( $input );
 	}
 
 	/**
@@ -45,7 +43,7 @@ final class SubmissionValidatorTest extends TestCase {
 	}
 
 	/**
-	 * The phone number is optional; the service and timeline are filled in, and there is no price.
+	 * The phone number is optional; the service and timeline are filled in.
 	 */
 	public function test_accepts_a_free_plan_request_without_a_phone(): void {
 		$result = $this->validate( $this->plan_request() );
@@ -55,7 +53,6 @@ final class SubmissionValidatorTest extends TestCase {
 		$this->assertSame( array( 'websites' ), $result['values']['services'] );
 		$this->assertSame( 'standard', $result['values']['timeline'] );
 		$this->assertNull( $result['values']['phone'] );
-		$this->assertFalse( $result['values']['has_price'] );
 	}
 
 	/**
@@ -96,9 +93,9 @@ final class SubmissionValidatorTest extends TestCase {
 	}
 
 	/**
-	 * The demo's quote form keeps its price and its source, and does not need a company.
+	 * The old priced form's services are refused, so an old price can never be recalculated.
 	 */
-	public function test_quote_form_leads_keep_their_price_and_source(): void {
+	public function test_rejects_services_of_the_removed_quote_form(): void {
 		$result = $this->validate(
 			array(
 				'form'      => 'quote',
@@ -106,12 +103,11 @@ final class SubmissionValidatorTest extends TestCase {
 				'timeline'  => 'standard',
 				'full_name' => 'Maria',
 				'email'     => 'maria@example.com',
+				'message'   => 'Hello',
 			)
 		);
 
-		$this->assertSame( array(), $result['errors'] );
-		$this->assertSame( 'website', $result['values']['source'] );
-		$this->assertTrue( $result['values']['has_price'] );
+		$this->assertSame( array( 'services' ), array_keys( $result['errors'] ) );
 	}
 
 	/**
@@ -129,15 +125,5 @@ final class SubmissionValidatorTest extends TestCase {
 
 		$this->assertSame( array( 'services', 'message' ), array_keys( $result['errors'] ) );
 		$this->assertSame( 'website', $result['values']['source'] );
-		$this->assertFalse( $result['values']['has_price'] );
-	}
-
-	/**
-	 * The full lead system starts at 2,500 dollars.
-	 */
-	public function test_default_price_of_the_lead_system(): void {
-		$prices = array_column( Settings::defaults()['services'], 'price', 'key' );
-
-		$this->assertSame( 2500.0, ( new PriceEstimator( $prices ) )->estimate( array( 'lead_system' ), 'standard' ) );
 	}
 }

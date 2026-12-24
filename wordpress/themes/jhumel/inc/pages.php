@@ -5,6 +5,8 @@
  * @package Jhumel
  */
 
+use QuoteForm\Catalog;
+
 add_action( 'wp_head', 'jhumel_output_meta_tags', 1 );
 add_filter( 'pre_get_document_title', 'jhumel_document_title' );
 add_filter( 'wp_robots', 'jhumel_hide_sample_from_search' );
@@ -13,55 +15,57 @@ add_action( 'template_redirect', 'jhumel_redirect_parent_pages' );
 
 /**
  * Title, description, and link preview picture for each page, by slug. The homepage is ''. Pictures are in
- * assets/images/social, and each one shows its page's headline.
+ * assets/images/social. Most show their page's headline.
  *
  * @return array<string, array{title: string, description: string, image: string}>
  */
 function jhumel_page_descriptions(): array {
 	return array(
 		''                 => array(
-			'title'       => __( 'Jhumel Builds | Websites and Automations for Small Businesses', 'jhumel' ),
-			'description' => __( 'A freelance software engineer who builds websites and automations for small businesses. Fixed prices in writing, and three working demos to try.', 'jhumel' ),
+			'title'       => __( 'Home Service Websites and Quote Follow-up | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'I build websites and follow-up tools for roofers, pressure washers and window cleaners. Try a sample and ask for a free plan.', 'jhumel' ),
 			'image'       => 'home.jpg',
 		),
 		'local-business'   => array(
 			'title'       => __( 'Websites for Local Service Businesses | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'Websites for roofers, pressure washers, window cleaners, and other local businesses. From $900, ready 2 weeks after I have your photos, and yours to keep.', 'jhumel' ),
+			/* translators: %s: starting price, such as $1,200. */
+			'description' => sprintf( __( 'Compare website packages from %s. Try roofing, pressure washing and window cleaning examples and see what reaches your phone.', 'jhumel' ), Catalog::amount( 'starter' ) ),
 			'image'       => 'local-business.jpg',
 		),
 		'automation'       => array(
-			'title'       => __( 'Small Business Automation You Own | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'Automate repetitive tasks like sorting email, entering invoices, and customer follow-up. Built around how you work, and yours to keep. From $400.', 'jhumel' ),
+			'title'       => __( 'Quote Follow-up and Office Automation | Jhumel Builds', 'jhumel' ),
+			/* translators: %s: starting price, such as $1,200. */
+			'description' => sprintf( __( 'See how one request can reach your list and become a draft you approve. One defined automation starts at %s.', 'jhumel' ), Catalog::amount( 'automation' ) ),
 			'image'       => 'automation.jpg',
 		),
 		'lead-engine'      => array(
-			'title'       => __( 'Lead Engine: Quote Requests, Tracked | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'A demo project you can try: every quote request is saved, scored, sent to the owner’s phone, and answered with a draft. See how it works.', 'jhumel' ),
+			'title'       => __( 'Quote Request Tracking Demo | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'Follow a fictional request from form to alert, draft and decision in my Lead Engine demo.', 'jhumel' ),
 			'image'       => 'lead-engine.jpg',
 		),
 		'serviceops'       => array(
-			'title'       => __( 'ServiceOps: Jobs, Schedules, and Invoices | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'A demo project you can try: booking, a phone screen for technicians, invoices, and card payments for a repair company, all in one place.', 'jhumel' ),
+			'title'       => __( 'Crew Scheduling and Invoice Demo | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'See how an office assigns a job, a technician checks the details and a customer previews a test invoice.', 'jhumel' ),
 			'image'       => 'serviceops.jpg',
 		),
-		'roofing'          => array(
-			'title'       => __( 'Tallpine Roofing | Sample Site by Jhumel Builds', 'jhumel' ),
-			'description' => __( 'A sample roofing website by Jhumel Builds. Tallpine Roofing is not a real company.', 'jhumel' ),
+		'window-cleaning'  => array(
+			'title'       => __( 'Window Cleaning Website Sample | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'Try a fictional window count and quote form, then ask for a plan for your own business.', 'jhumel' ),
 			'image'       => 'local-business.jpg',
 		),
 		'pressure-washing' => array(
-			'title'       => __( 'Brightstone Pressure Washing | Sample Site by Jhumel Builds', 'jhumel' ),
-			'description' => __( 'A sample pressure washing website by Jhumel Builds. Brightstone Pressure Washing is not a real company.', 'jhumel' ),
+			'title'       => __( 'Pressure Washing Website Sample | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'Try a driveway comparison and sample request for a fictional pressure washing company.', 'jhumel' ),
 			'image'       => 'local-business.jpg',
 		),
-		'window-cleaning'  => array(
-			'title'       => __( 'Clearline Window Co. | Sample Site by Jhumel Builds', 'jhumel' ),
-			'description' => __( 'A sample window cleaning website by Jhumel Builds. Clearline Window Co. is not a real company.', 'jhumel' ),
+		'roofing'          => array(
+			'title'       => __( 'Roofing Website Sample | Jhumel Builds', 'jhumel' ),
+			'description' => __( 'Try a fictional roof inspection request and preview the information an owner receives.', 'jhumel' ),
 			'image'       => 'local-business.jpg',
 		),
 		'privacy-policy'   => array(
 			'title'       => __( 'Privacy Policy | Jhumel Builds', 'jhumel' ),
-			'description' => __( 'What the forms on this site collect, why, where it goes, and how to have it deleted.', 'jhumel' ),
+			'description' => __( 'See how I handle project inquiries, what appears in public demos and how to contact me about your information.', 'jhumel' ),
 			'image'       => 'home.jpg',
 		),
 	);
@@ -86,6 +90,10 @@ function jhumel_current_page_description(): ?array {
  * @param string $title Title WordPress would build itself when this is empty.
  */
 function jhumel_document_title( string $title ): string {
+	if ( is_404() ) {
+		return __( 'Page Not Found | Jhumel Builds', 'jhumel' );
+	}
+
 	return jhumel_current_page_description()['title'] ?? $title;
 }
 
@@ -94,6 +102,10 @@ function jhumel_document_title( string $title ): string {
  */
 function jhumel_output_meta_tags(): void {
 	$page = jhumel_current_page_description();
+
+	if ( is_404() ) {
+		jhumel_print_meta_tag( 'name', 'description', __( 'Find website examples, prices and automation services from Jhumel Builds.', 'jhumel' ) );
+	}
 
 	if ( null === $page ) {
 		return;

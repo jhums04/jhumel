@@ -19,99 +19,87 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"textColor":"gray-600"} -->
-	<p class="has-gray-600-color has-text-color">Last updated 23 December 2026. Plain language, no legalese.</p>
+	<p class="has-gray-600-color has-text-color">Last updated 24 December 2026.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Who I am</h2>
+	<!-- wp:html -->
+	<nav class="jump-links" aria-label="On this page"><a href="#project-requests">Project requests</a><a href="#demos">Demos</a><a href="#retention">Retention</a><a href="#your-choices">Your choices</a></nav>
+	<!-- /wp:html -->
+
+	<!-- wp:heading {"anchor":"who","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+	<h2 id="who" class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Who handles your request?</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>This site belongs to Jhumel Builds, the freelance business of Jhumel, a software engineer in the Philippines. If you have a question about your data, email <?php jhumel_print_email_link(); ?>.</p>
+	<p>I’m Jhumel Bonganciso. I run Jhumel Builds from the Philippines. For privacy questions, email <?php jhumel_print_email_link(); ?>.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">What I collect</h2>
+	<!-- wp:heading {"anchor":"project-requests","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+	<h2 id="project-requests" class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Private project requests</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>When you send a form, I receive what you type: your name, email, and, if you fill them in, your phone number, company, and message. I also receive the services and timeline you picked and the price estimate the form showed you.</p>
+	<p>I use your name, email, request and any business details you choose to share to answer you, prepare a quote and follow up on that request. I also receive the page you sent it from and any trade, package or service you chose. I don’t sell your details or add you to a marketing list.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph -->
-	<p>To stop spam, the forms use Cloudflare Turnstile, which checks that a person is sending the form. Your IP address is used to limit how many requests one visitor can send per hour; it is stored only in a scrambled form and only for that hour.</p>
+	<p>The optional details are your business name, website, trade, city or service area, the size of your operation, whether you have several locations, when you’d like to start, your budget, the tools you use and where work slows down. Requests sent before 24 December 2026 may also include a phone number.</p>
+	<!-- /wp:paragraph -->
+
+	<!-- wp:paragraph -->
+	<p>To stop spam, the form uses Cloudflare Turnstile, which checks that a person is sending it. Your IP address is used to limit how many requests one visitor can send per hour. It is stored only in a scrambled form and only for that hour.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph -->
 	<p>This site has no analytics, no advertising trackers, and no tracking cookies.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Why I collect it</h2>
+	<!-- wp:heading {"anchor":"handling","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+	<h2 id="handling" class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">How I handle it</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>To answer your request, prepare a quote, and follow up with you. I do not sell your data, and I do not add you to a mailing list.</p>
+	<p>WordPress receives the request and keeps a copy, so it isn’t lost if the next step is down. I use n8n to move it to my private Supabase records. OpenAI helps me review the request and prepare a draft. OpenAI’s API terms say this data is not used to train their models. I check the reply before I send it through Gmail. Telegram alerts me privately with your name, email, company and what you need.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Where it goes</h2>
+	<!-- wp:paragraph -->
+	<p>WordPress and n8n run on my own server. If a request can’t be moved after several tries, the website emails me your name and email address so I can answer you directly.</p>
+	<!-- /wp:paragraph -->
+
+	<!-- wp:heading {"anchor":"demos","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+	<h2 id="demos" class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Samples and shared demos</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>Your request passes through a few services, each doing one job:</p>
+	<p>The three trade quote examples run in your browser. They don’t send your answers to me. The sample request on the homepage runs in your browser too. It uses made-up details, and nothing is sent or stored.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph -->
-	<p><strong>This website</strong> (WordPress, on my own server) keeps a copy of your request so it is never lost if the next step is briefly down.</p>
+	<p>Lead Engine uses fictional requests in a shared demo. Anyone with demo access may see those examples, and others can see it when you move a card. The demo is reset every night.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph -->
-	<p><strong>n8n</strong> (on my own server) moves your request into my lead system. It keeps a technical log of each step, which is deleted automatically after 14 days.</p>
+	<p>In ServiceOps, other visitors can see what you type. The payment example uses test mode. Please don’t enter real details or real card details.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:paragraph -->
-	<p><strong>Supabase</strong> stores your request in my lead database. Only I can see leads sent through the contact form.</p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:paragraph -->
-	<p><strong>OpenAI</strong> reads your request to rate how well it fits my services and to draft my first reply. OpenAI's API terms say this data is not used to train their models. I read and edit every reply before it is sent.</p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:paragraph -->
-	<p><strong>Telegram</strong> sends me a private alert with your name, contact details, and a summary of your request.</p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:paragraph -->
-	<p><strong>Gmail</strong> is used when I email you back.</p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">The live demo</h2>
+	<!-- wp:heading {"anchor":"retention","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+	<h2 id="retention" class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">How long I keep information</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>The demo form is a public showcase, so please use a test name and email. When you send it, your first name, company, chosen services, estimate, and AI rating appear in a public Telegram channel that anyone can watch. Your email, phone, and message are never posted there.</p>
+	<p>I keep a real request for as long as we are talking or working together, and delete it within two years of our last contact. The n8n log of each step is deleted automatically after 14 days. The scrambled IP address is kept for up to one hour.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:paragraph -->
-	<p>Demo requests are visible to anyone who logs in with the shared demo account, and all demo data is deleted every night. I never email anyone who uses the demo form.</p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">How long I keep it</h2>
+	<!-- wp:heading {"anchor":"your-choices","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+	<h2 id="your-choices" class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Your choices</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph -->
-	<p>I keep a real request for as long as we are talking or working together, and delete it within two years of our last contact. You can ask me to delete it sooner at any time.</p>
+	<p>Email me to ask for a copy, a correction or deletion of your information. I will reply within 30 days, usually much sooner. You can also ask me to stop contacting you at any time. I handle personal data in line with the Philippine Data Privacy Act of 2012.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-	<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--50)">Your choices</h2>
-	<!-- /wp:heading -->
-
-	<!-- wp:paragraph -->
-	<p>Email me to ask for a copy of your data, to correct it, or to delete it. I will reply within 30 days, usually much sooner. I handle personal data in line with the Philippine Data Privacy Act of 2012.</p>
-	<!-- /wp:paragraph -->
+	<!-- wp:html -->
+	<p><a class="button" href="<?php echo esc_url( 'mailto:' . JHUMEL_EMAIL ); ?>">Email Jhumel</a></p>
+	<!-- /wp:html -->
 </div>
 <!-- /wp:group -->

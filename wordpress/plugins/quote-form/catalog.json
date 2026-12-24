@@ -1,0 +1,55 @@
+{
+	"version": "jb-2026-12-24",
+	"currency": "USD",
+	"offers": {
+		"starter": {
+			"name": "Starter website",
+			"amount_cents": 120000,
+			"price_basis": "fixed",
+			"scope": "One page with a tap-to-call button and a quote request form.",
+			"duration": "2 weeks"
+		},
+		"main": {
+			"name": "Main website",
+			"amount_cents": 240000,
+			"price_basis": "fixed",
+			"scope": "3 to 5 pages, a quote form with instant phone alerts and Google Business Profile setup.",
+			"duration": "2 weeks"
+		},
+		"lead": {
+			"name": "Lead system",
+			"amount_cents": 350000,
+			"price_basis": "minimum",
+			"scope": "A website, one list for every quote request and automatic follow-up prepared for your approval.",
+			"duration": "3 to 4 weeks"
+		},
+		"automation": {
+			"name": "One automation",
+			"amount_cents": 75000,
+			"price_basis": "minimum",
+			"scope": "One defined task, such as following up on quotes or reminding customers about bookings.",
+			"duration": "About 1 week"
+		},
+		"care": {
+			"name": "Monthly care",
+			"amount_cents": 9900,
+			"price_basis": "monthly",
+			"scope": "Optional hosting, backups and up to 30 minutes of small edits each month.",
+			"duration": "Monthly"
+		},
+		"custom": {
+			"name": "Custom project",
+			"amount_cents": null,
+			"price_basis": "scoped",
+			"scope": "For work across crews, locations or existing tools, I’ll confirm the scope, cost and timing in writing.",
+			"duration": "Timing agreed after scoping"
+		}
+	},
+	"introductory_main": "I offer a $1,500 introductory price to my first three eligible Main website clients. I’ll confirm your price in writing.",
+	"prerequisites": {
+		"website": "Starter and Main take 2 weeks once I have your deposit, photos, business details and access.",
+		"automation": "takes about 1 week once I have your deposit, details, access and any photos I need."
+	},
+	"terms": "Prices are in US dollars. You pay half to start and half before launch. You own the finished work. The timeline starts when I have your deposit, photos, business details and access. Please send feedback within two business days. If feedback comes later, the launch moves by the same delay.",
+	"ongoing_costs": "I’ll list any ongoing costs before you decide. Your own accounts cover the domain, paid tools and usage. Hosting is included with monthly care. Without care, you arrange hosting and backups."
+}

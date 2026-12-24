@@ -40,7 +40,6 @@ final class SettingsSanitizer {
 			'webhook_secret'       => $this->sanitize_webhook_secret( (string) ( $input['webhook_secret'] ?? '' ), $current['webhook_secret'] ),
 			'turnstile_site_key'   => sanitize_text_field( (string) ( $input['turnstile_site_key'] ?? '' ) ),
 			'turnstile_secret_key' => $this->keep_secret_when_blank( sanitize_text_field( (string) ( $input['turnstile_secret_key'] ?? '' ) ), $current['turnstile_secret_key'] ),
-			'services'             => $this->sanitize_services( $input['services'] ?? array(), $current['services'] ),
 		);
 	}
 
@@ -103,55 +102,6 @@ final class SettingsSanitizer {
 	 */
 	private function keep_secret_when_blank( string $secret, string $current_secret ): string {
 		return '' === $secret ? $current_secret : $secret;
-	}
-
-	/**
-	 * Validates the whole services list. Any invalid row keeps the previous list, so prices never half-update.
-	 *
-	 * @param mixed                                               $rows             Submitted rows.
-	 * @param list<array{key: string, label: string, price: int}> $current_services Saved services.
-	 * @return list<array{key: string, label: string, price: int}>
-	 */
-	private function sanitize_services( mixed $rows, array $current_services ): array {
-		if ( ! is_array( $rows ) ) {
-			return $current_services;
-		}
-
-		$services = array();
-
-		foreach ( $rows as $row ) {
-			$key   = sanitize_key( (string) ( $row['key'] ?? '' ) );
-			$label = sanitize_text_field( (string) ( $row['label'] ?? '' ) );
-			$price = trim( (string) ( $row['price'] ?? '' ) );
-
-			if ( '' === $key && '' === $label && '' === $price ) {
-				continue;
-			}
-
-			if ( '' === $key || '' === $label ) {
-				$this->add_error( 'services', __( 'Every service needs a key and a label. The previous services were kept.', 'quote-form' ) );
-				return $current_services;
-			}
-
-			if ( ! ctype_digit( $price ) ) {
-				$this->add_error( 'services', __( 'Prices must be whole numbers of US dollars, 0 or more. The previous services were kept.', 'quote-form' ) );
-				return $current_services;
-			}
-
-			if ( in_array( $key, array_column( $services, 'key' ), true ) ) {
-				/* translators: %s: the duplicated service key. */
-				$this->add_error( 'services', sprintf( __( 'The service key "%s" is used twice. The previous services were kept.', 'quote-form' ), $key ) );
-				return $current_services;
-			}
-
-			$services[] = array(
-				'key'   => $key,
-				'label' => $label,
-				'price' => (int) $price,
-			);
-		}
-
-		return $services;
 	}
 
 	/**
